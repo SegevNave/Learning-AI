@@ -8,12 +8,11 @@ with the decisions agreed for version 1:
   the whole past questionnaire = one source).
 - strong: at least 2 sources, and no contradiction from any source.
 - medium: answer from policies, contradicted only by a questionnaire older than
-  those policies; or one source from a past questionnaire, no contradiction;
-  or one source that matches the question's terminology.
+  those policies; or exactly one source (a policy or the past questionnaire),
+  no contradiction.
 - weak: contradicted by a policy (covers both "answer from a questionnaire,
-  contradicted by a policy" and policies contradicting each other); any other
-  contradiction case the sheet does not cover; or one source that does not
-  match the question's terminology.
+  contradicted by a policy" and policies contradicting each other); or any
+  other contradiction case the sheet does not cover.
 - A claim's strength is computed per claim; the answer's strength is that of its
   weakest claim. If no claim has any verified source, the answer is "none".
 """
@@ -26,7 +25,6 @@ RANK = {"none": 0, "weak": 1, "medium": 2, "strong": 3}
 
 def claim_strength(supporting: list[CheckedCitation],
                    contradicting: list[CheckedCitation],
-                   matches_terminology: bool,
                    docs: dict[str, SourceDoc]) -> tuple[str, str]:
     """Return (strength, reason) for one claim."""
     sup = {docs[c.document].name: docs[c.document] for c in supporting if c.found}
@@ -48,11 +46,7 @@ def claim_strength(supporting: list[CheckedCitation],
     if len(sup) >= 2:
         return "strong", f"{len(sup)} sources, no contradiction"
     only = next(iter(sup.values()))
-    if only.kind == "questionnaire":
-        return "medium", "one source (past questionnaire), no contradiction"
-    if matches_terminology:
-        return "medium", "one source, matches the question's terminology"
-    return "weak", "one source, does not match the question's terminology"
+    return "medium", f"one source ({only.kind}), no contradiction"
 
 
 def answer_strength(claim_strengths: list[str]) -> str:

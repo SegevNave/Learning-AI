@@ -27,8 +27,11 @@ class Result:
 
 
 def call_model(client: anthropic.Anthropic, system_prompt: str,
-               answer_model: type[BaseModel], qid: str, question: str):
-    """One structured-output call. Returns (parsed, usage dict, error message)."""
+               answer_model: type[BaseModel], question: str):
+    """One structured-output call. Returns (parsed, usage dict, error message).
+
+    Only the question text is sent; the question ID stays in code for the output file.
+    """
     try:
         resp = client.messages.parse(
             model=config.MODEL,
@@ -38,7 +41,7 @@ def call_model(client: anthropic.Anthropic, system_prompt: str,
                 "text": system_prompt,
                 "cache_control": {"type": "ephemeral"},  # sources are identical for every question
             }],
-            messages=[{"role": "user", "content": f"Question {qid}:\n{question}"}],
+            messages=[{"role": "user", "content": question}],
             output_format=answer_model,
             output_config={"effort": config.EFFORT},
         )
@@ -83,7 +86,7 @@ def process(qid: str, question: str, parsed, usage: dict, error: str | None,
     for n, claim in enumerate(parsed.claims, start=1):
         sup = [check_citation(c.document, c.location, c.quote, docs) for c in claim.supporting]
         con = [check_citation(c.document, c.location, c.quote, docs) for c in claim.contradicting]
-        strength, reason = claim_strength(sup, con, claim.matches_question_terminology, docs)
+        strength, reason = claim_strength(sup, con, docs)
         strengths.append(strength)
         for c in sup + con:
             if c.problem:
@@ -92,7 +95,6 @@ def process(qid: str, question: str, parsed, usage: dict, error: str | None,
             "text": claim.text,
             "strength": strength,
             "reason": reason,
-            "matches_question_terminology": claim.matches_question_terminology,
             "supporting": [c.to_dict() for c in sup],
             "contradicting": [c.to_dict() for c in con],
         })

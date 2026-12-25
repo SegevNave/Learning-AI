@@ -82,8 +82,8 @@ class TestStrength(unittest.TestCase):
     def cite(self, doc, loc, quote):
         return check_citation(doc, loc, quote, self.docs)
 
-    def strength(self, sup, con=(), terms=True):
-        return claim_strength(list(sup), list(con), terms, self.docs)[0]
+    def strength(self, sup, con=()):
+        return claim_strength(list(sup), list(con), self.docs)[0]
 
     def test_two_sources_no_contradiction_is_strong(self):
         sup = [self.cite(ENCRYPTION, "2.1", "encrypted at rest using AES-256"),
@@ -93,8 +93,11 @@ class TestStrength(unittest.TestCase):
     def test_two_quotes_same_document_count_once(self):
         sup = [self.cite(BACKUP, "4.1", "retained for 35 days"),
                self.cite(BACKUP, "4.1", "deleted automatically")]
-        self.assertEqual(self.strength(sup, terms=True), "medium")
-        self.assertEqual(self.strength(sup, terms=False), "weak")
+        self.assertEqual(self.strength(sup), "medium")
+
+    def test_single_policy_source_is_medium(self):
+        sup = [self.cite(BACKUP, "4.1", "retained for 35 days")]
+        self.assertEqual(self.strength(sup), "medium")
 
     def test_policy_contradicted_by_older_questionnaire_is_medium(self):
         sup = [self.cite(BACKUP, "4.1", "retained for 35 days")]
@@ -124,16 +127,16 @@ class TestStrength(unittest.TestCase):
         docs[PAST] = SourceDoc(old.name, old.kind, date(2027, 1, 1), old.text, old.locations)
         sup = [self.cite(BACKUP, "4.1", "retained for 35 days")]
         con = [self.cite(PAST, "Q14", "retained for 14 days")]
-        self.assertEqual(claim_strength(sup, con, True, docs)[0], "weak")
+        self.assertEqual(claim_strength(sup, con, docs)[0], "weak")
 
     def test_single_questionnaire_source_is_medium(self):
         sup = [self.cite(PAST, "Q10", "revoked within 4 hours")]
-        self.assertEqual(self.strength(sup, terms=False), "medium")
+        self.assertEqual(self.strength(sup), "medium")
 
     def test_unverified_quote_does_not_count(self):
         sup = [self.cite(BACKUP, "4.1", "retained for 35 days"),
                self.cite(ENCRYPTION, "2.1", "this sentence is not in the policy")]
-        self.assertEqual(self.strength(sup, terms=False), "weak")
+        self.assertEqual(self.strength(sup), "medium")  # one verified source, not two
         self.assertEqual(self.strength([sup[1]]), "none")
 
     def test_unverified_contradiction_is_ignored(self):

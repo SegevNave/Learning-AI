@@ -44,7 +44,7 @@ def main() -> None:
 
     def run(item):
         qid, question = item
-        parsed, usage, error = call_model(client, system_prompt, answer_model, qid, question)
+        parsed, usage, error = call_model(client, system_prompt, answer_model, question)
         result = process(qid, question, parsed, usage, error, docs)
         print(f"  {qid}: {result.strength}" + (f" ({result.error})" if result.error else ""))
         return result

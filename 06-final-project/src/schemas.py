@@ -23,15 +23,14 @@ def build_answer_model(document_names: list[str]) -> type[BaseModel]:
 
     class Claim(BaseModel):
         text: str = Field(description="One factual statement made in the answer.")
-        supporting: list[Citation] = Field(description="Sources that state this claim.")
+        supporting: list[Citation] = Field(
+            description="Sources that state this claim: each source location at most once, "
+            "with one quote that covers the claim."
+        )
         contradicting: list[Citation] = Field(
             description="Sources that state something different from this claim "
-            "(for example a different number or period). Empty if none."
-        )
-        matches_question_terminology: bool = Field(
-            description="True if the supporting source uses the same terms and framing "
-            "as the question, so it clearly answers what was asked. False if matching "
-            "the source to the question required interpretation."
+            "(a different number, period, yes/no, or scope). Different wording, or "
+            "fewer details, is not a contradiction. Empty if none."
         )
 
     class QuestionAnswer(BaseModel):
