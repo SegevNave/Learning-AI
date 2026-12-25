@@ -1,0 +1,157 @@
+"""Offline tests (no API calls) for the quote check and the strength formula.
+
+Run from the repository root, with the repo's .venv active:
+    python -m unittest discover -s 06-final-project/tests -v
+"""
+
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+from sources import SourceDoc, load_sources  # noqa: E402
+from strength import answer_strength, claim_strength  # noqa: E402
+from verify import check_citation  # noqa: E402
+
+BACKUP = "04-backup-and-disaster-recovery-policy.md"
+ENCRYPTION = "03-encryption-and-data-protection-policy.md"
+PAST = "2025-brightwater-security-questionnaire.xlsx"
+
+
+class TestSources(unittest.TestCase):
+    def setUp(self):
+        self.docs = {d.name: d for d in load_sources()}
+
+    def test_all_sources_loaded_with_dates(self):
+        self.assertEqual(len(self.docs), 7)
+        self.assertEqual(self.docs[BACKUP].date, date(2026, 3, 16))
+        self.assertEqual(self.docs[PAST].date, date(2025, 11, 18))
+        self.assertEqual(self.docs[PAST].kind, "questionnaire")
+
+
+class TestVerify(unittest.TestCase):
+    def setUp(self):
+        self.docs = {d.name: d for d in load_sources()}
+
+    def check(self, doc, loc, quote):
+        return check_citation(doc, loc, quote, self.docs)
+
+    def test_exact_quote_in_right_section(self):
+        c = self.check(BACKUP, "4.1", "All backups of Tier-1 systems are retained for 35 days")
+        self.assertTrue(c.found and c.in_location, c.problem)
+
+    def test_section_prefix_and_parent_section(self):
+        c = self.check(BACKUP, "Section 4", "retained for 35 days")
+        self.assertTrue(c.found and c.in_location, c.problem)
+
+    def test_whitespace_and_markdown_ignored(self):
+        c = self.check(BACKUP, "6.1", "Recovery Point Objective (RPO):   6 hours")
+        self.assertTrue(c.found and c.in_location, c.problem)
+
+    def test_changed_word_fails(self):
+        c = self.check(BACKUP, "4.1", "All backups of Tier-1 systems are retained for 30 days")
+        self.assertFalse(c.found)
+
+    def test_case_matters(self):
+        c = self.check(BACKUP, "4.1", "all backups of tier-1 systems are retained for 35 days")
+        self.assertFalse(c.found)
+
+    def test_quote_in_document_but_wrong_section(self):
+        c = self.check(BACKUP, "2.1", "retained for 35 days")
+        self.assertTrue(c.found)
+        self.assertFalse(c.in_location)
+
+    def test_questionnaire_row(self):
+        c = self.check(PAST, "Q14", "Backups of production systems are retained for 14 days")
+        self.assertTrue(c.found and c.in_location, c.problem)
+
+    def test_header_effective_date(self):
+        c = self.check(BACKUP, "header", "Effective date | 2026-03-16")
+        self.assertTrue(c.found and c.in_location, c.problem)
+
+    def test_unknown_document(self):
+        self.assertFalse(self.check("made-up-policy.md", "1", "anything").found)
+
+
+class TestStrength(unittest.TestCase):
+    def setUp(self):
+        self.docs = {d.name: d for d in load_sources()}
+
+    def cite(self, doc, loc, quote):
+        return check_citation(doc, loc, quote, self.docs)
+
+    def strength(self, sup, con=()):
+        return claim_strength(list(sup), list(con), self.docs)[0]
+
+    def test_two_sources_no_contradiction_is_strong(self):
+        sup = [self.cite(ENCRYPTION, "2.1", "encrypted at rest using AES-256"),
+               self.cite(PAST, "Q17", "encrypted at rest using AES-256")]
+        self.assertEqual(self.strength(sup), "strong")
+
+    def test_two_quotes_same_document_count_once(self):
+        sup = [self.cite(BACKUP, "4.1", "retained for 35 days"),
+               self.cite(BACKUP, "4.1", "deleted automatically")]
+        self.assertEqual(self.strength(sup), "medium")
+
+    def test_single_policy_source_is_medium(self):
+        sup = [self.cite(BACKUP, "4.1", "retained for 35 days")]
+        self.assertEqual(self.strength(sup), "medium")
+
+    def test_policy_contradicted_by_older_questionnaire_is_medium(self):
+        sup = [self.cite(BACKUP, "4.1", "retained for 35 days")]
+        con = [self.cite(PAST, "Q14", "retained for 14 days")]
+        self.assertEqual(self.strength(sup, con), "medium")
+
+    def test_any_contradiction_caps_at_medium(self):
+        # Decision C: 2 sources + older contradicting questionnaire -> medium, not strong.
+        sup = [self.cite(BACKUP, "4.1", "retained for 35 days"),
+               self.cite(ENCRYPTION, "5.1", "Data in backups expires within the backup retention period")]
+        con = [self.cite(PAST, "Q14", "retained for 14 days")]
+        self.assertEqual(self.strength(sup, con), "medium")
+
+    def test_questionnaire_contradicted_by_policy_is_weak(self):
+        sup = [self.cite(PAST, "Q14", "retained for 14 days")]
+        con = [self.cite(BACKUP, "4.1", "retained for 35 days")]
+        self.assertEqual(self.strength(sup, con), "weak")
+
+    def test_policy_contradicted_by_policy_is_weak(self):
+        sup = [self.cite(BACKUP, "4.1", "retained for 35 days")]
+        con = [self.cite(ENCRYPTION, "4.1", "retained for 90 days")]
+        self.assertEqual(self.strength(sup, con), "weak")
+
+    def test_policy_contradicted_by_newer_questionnaire_is_weak(self):
+        docs = dict(self.docs)
+        old = docs[PAST]
+        docs[PAST] = SourceDoc(old.name, old.kind, date(2027, 1, 1), old.text, old.locations)
+        sup = [self.cite(BACKUP, "4.1", "retained for 35 days")]
+        con = [self.cite(PAST, "Q14", "retained for 14 days")]
+        self.assertEqual(claim_strength(sup, con, docs)[0], "weak")
+
+    def test_single_questionnaire_source_is_medium(self):
+        sup = [self.cite(PAST, "Q10", "revoked within 4 hours")]
+        self.assertEqual(self.strength(sup), "medium")
+
+    def test_unverified_quote_does_not_count(self):
+        sup = [self.cite(BACKUP, "4.1", "retained for 35 days"),
+               self.cite(ENCRYPTION, "2.1", "this sentence is not in the policy")]
+        self.assertEqual(self.strength(sup), "medium")  # one verified source, not two
+        self.assertEqual(self.strength([sup[1]]), "none")
+
+    def test_unverified_contradiction_is_ignored(self):
+        sup = [self.cite(BACKUP, "4.1", "retained for 35 days"),
+               self.cite(ENCRYPTION, "5.1", "backup retention period")]
+        con = [self.cite(PAST, "Q14", "retained for 7 days")]  # not in the source
+        self.assertEqual(self.strength(sup, con), "strong")
+
+    def test_answer_strength(self):
+        self.assertEqual(answer_strength(["strong", "medium"]), "medium")
+        self.assertEqual(answer_strength(["strong", "weak", "medium"]), "weak")
+        self.assertEqual(answer_strength(["strong", "none"]), "weak")
+        self.assertEqual(answer_strength(["none", "none"]), "none")
+        self.assertEqual(answer_strength([]), "none")
+
+
+if __name__ == "__main__":
+    unittest.main()
