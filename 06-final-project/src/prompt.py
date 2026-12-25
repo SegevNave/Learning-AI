@@ -25,9 +25,13 @@ claim. Do not split a claim into one citation per list item: if the facts are in
 a list, quote the list items together, or quote the sentence that introduces them.
 - For every claim, before writing its citations, look through the past \
 questionnaire for a question on the same topic and record it in \
-past_questionnaire_check. If its answer states the same fact, cite it under \
-supporting. If it states a different fact, cite it under contradicting (see the \
-definition of a contradiction below).
+past_questionnaire_check, with its relation to the claim:
+  - same: the past answer states the same fact. Cite it under supporting.
+  - different: the past answer states a different fact on the same specific \
+point (a contradiction, see the definition below). Cite it under contradicting.
+  - not_mentioned: the past answer covers the topic but not this specific point. \
+Do not cite it for this claim.
+  If no past question covers the topic, set related_question and relation to null.
 - Policy sections may refer to other sections ("these systems", "as defined in \
 section 2.1"). Follow those references and cite the section that holds the fact.
 - A contradiction is when two sources state a different fact: a different \

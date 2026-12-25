@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from pydantic import ValidationError  # noqa: E402
 
-from consistency import past_questionnaire_warning  # noqa: E402
+from consistency import past_questionnaire_warnings  # noqa: E402
 from schemas import build_answer_model  # noqa: E402
 from sources import SourceDoc, load_sources  # noqa: E402
 from strength import answer_strength, claim_strength  # noqa: E402
@@ -180,7 +180,17 @@ class TestSchema(unittest.TestCase):
 
     def test_check_fields(self):
         check = self.Model.model_json_schema()["$defs"]["PastQuestionnaireCheck"]
-        self.assertEqual(set(check["required"]), {"related_question", "same_fact", "note"})
+        self.assertEqual(set(check["required"]), {"related_question", "relation", "note"})
+        self.assertNotIn("same_fact", check["properties"])
+
+    def test_relation_has_exactly_three_values_or_null(self):
+        claim = _claim({"related_question": "Q11", "relation": "same", "note": ""})
+        for value in ("same", "different", "not_mentioned", None):
+            claim["past_questionnaire_check"]["relation"] = value
+            self.Model.model_validate(self.payload(claim))
+        claim["past_questionnaire_check"]["relation"] = "similar"
+        with self.assertRaises(ValidationError):
+            self.Model.model_validate(self.payload(claim))
 
     def test_terminology_field_removed(self):
         self.assertNotIn("matches_question_terminology", self.claim_schema["properties"])
@@ -190,13 +200,13 @@ class TestSchema(unittest.TestCase):
                 "claims": [claim], "gaps": []}
 
     def test_valid_answer_parses(self):
-        claim = _claim({"related_question": "Q11", "same_fact": True, "note": "Same fact."},
+        claim = _claim({"related_question": "Q11", "relation": "same", "note": "Same fact."},
                        [{"document": PAST, "location": "Q11", "quote": "No."}])
         parsed = self.Model.model_validate(self.payload(claim))
         self.assertEqual(parsed.claims[0].past_questionnaire_check.related_question, "Q11")
 
     def test_null_related_question_allowed(self):
-        claim = _claim({"related_question": None, "same_fact": False, "note": "No related question."})
+        claim = _claim({"related_question": None, "relation": None, "note": "No related question."})
         self.Model.model_validate(self.payload(claim))
 
     def test_missing_check_is_rejected(self):
@@ -213,26 +223,58 @@ class TestPastQuestionnaireConsistency(unittest.TestCase):
     def cite(self, doc, loc, quote):
         return check_citation(doc, loc, quote, self.docs).to_dict()
 
-    def warn(self, check, supporting):
-        return past_questionnaire_warning(1, check, supporting, self.docs)
+    def warn(self, related, relation, supporting=(), contradicting=()):
+        check = {"related_question": related, "relation": relation, "note": ""}
+        return past_questionnaire_warnings(1, check, list(supporting), list(contradicting), self.docs)
 
-    def test_same_fact_without_past_citation_warns(self):
-        sup = [self.cite("02-access-control-policy.md", "4.2", "Engineers do not have standing access")]
-        w = self.warn({"related_question": "Q11", "same_fact": True, "note": ""}, sup)
-        self.assertIsNotNone(w)
-        self.assertIn("Q11", w)
+    def policy(self):
+        return self.cite("02-access-control-policy.md", "4.2", "Engineers do not have standing access")
 
-    def test_same_fact_with_past_citation_ok(self):
-        sup = [self.cite("02-access-control-policy.md", "4.2", "Engineers do not have standing access"),
-               self.cite(PAST, "Q11", "Production access is granted just-in-time")]
-        self.assertIsNone(self.warn({"related_question": "Q11", "same_fact": True, "note": ""}, sup))
+    # relation "same"
+    def test_same_without_past_citation_warns(self):
+        w = self.warn("Q11", "same", [self.policy()])
+        self.assertEqual(len(w), 1)
+        self.assertIn("Q11", w[0])
+        self.assertIn("supporting", w[0])
 
-    def test_not_same_fact_ok(self):
+    def test_same_with_that_past_citation_ok(self):
+        sup = [self.policy(), self.cite(PAST, "Q11", "Production access is granted just-in-time")]
+        self.assertEqual(self.warn("Q11", "same", sup), [])
+
+    def test_same_with_a_different_past_question_warns(self):
+        sup = [self.policy(), self.cite(PAST, "Q8", "Only personnel in the Support Tier 2 and SRE roles")]
+        self.assertEqual(len(self.warn("Q11", "same", sup)), 1)
+
+    def test_same_cited_only_as_contradicting_warns(self):
+        con = [self.cite(PAST, "Q11", "Production access is granted just-in-time")]
+        self.assertEqual(len(self.warn("Q11", "same", [self.policy()], con)), 1)
+
+    # relation "different"
+    def test_different_without_contradicting_citation_warns(self):
         sup = [self.cite(BACKUP, "4.1", "retained for 35 days")]
-        self.assertIsNone(self.warn({"related_question": "Q14", "same_fact": False, "note": ""}, sup))
+        w = self.warn("Q14", "different", sup)
+        self.assertEqual(len(w), 1)
+        self.assertIn("contradicting", w[0])
+
+    def test_different_with_that_contradicting_citation_ok(self):
+        sup = [self.cite(BACKUP, "4.1", "retained for 35 days")]
+        con = [self.cite(PAST, "Q14", "retained for 14 days")]
+        self.assertEqual(self.warn("Q14", "different", sup, con), [])
+
+    def test_different_cited_as_supporting_warns(self):
+        sup = [self.cite(PAST, "Q14", "retained for 14 days")]
+        self.assertEqual(len(self.warn("Q14", "different", sup)), 1)
+
+    # no warning cases
+    def test_not_mentioned_ok(self):
+        self.assertEqual(self.warn("Q13", "not_mentioned", [self.policy()]), [])
 
     def test_no_related_question_ok(self):
-        self.assertIsNone(self.warn({"related_question": None, "same_fact": False, "note": ""}, []))
+        self.assertEqual(self.warn(None, None, [self.policy()]), [])
+
+    def test_location_spelling_is_normalised(self):
+        sup = [self.policy(), self.cite(PAST, "q11", "Production access is granted just-in-time")]
+        self.assertEqual(self.warn("Q11", "same", sup), [])
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ import anthropic
 from pydantic import BaseModel, ValidationError
 
 import config
-from consistency import past_questionnaire_warning
+from consistency import past_questionnaire_warnings
 from sources import SourceDoc
 from strength import answer_strength, claim_strength
 from verify import check_citation
@@ -101,10 +101,9 @@ def process(qid: str, question: str, parsed, usage: dict, error: str | None,
             "supporting": [c.to_dict() for c in sup],
             "contradicting": [c.to_dict() for c in con],
         }
-        warning = past_questionnaire_warning(
-            n, claim_dict["past_questionnaire_check"], claim_dict["supporting"], docs)
-        if warning:
-            result.warnings.append(warning)
+        result.warnings += past_questionnaire_warnings(
+            n, claim_dict["past_questionnaire_check"],
+            claim_dict["supporting"], claim_dict["contradicting"], docs)
         result.claims.append(claim_dict)
 
     result.strength = "none" if parsed.no_source_found else answer_strength(strengths)

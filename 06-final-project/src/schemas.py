@@ -26,10 +26,14 @@ def build_answer_model(document_names: list[str]) -> type[BaseModel]:
             description="ID of the past questionnaire question that covers the same topic "
             "as this claim (for example 'Q11'), or null if none does."
         )
-        same_fact: bool = Field(
-            description="True if that past answer states the same fact as this claim "
-            "(the wording may differ). False if it states a different fact, or if there "
-            "is no related question."
+        relation: Literal["same", "different", "not_mentioned"] | None = Field(
+            description="How that past answer relates to this claim. "
+            "same: it addresses the same specific point and states the same fact "
+            "(wording may differ). "
+            "different: it addresses the same specific point and states a different fact "
+            "(a different number, period, yes/no or scope); this is a contradiction. "
+            "not_mentioned: it covers the same topic but does not address this specific point. "
+            "null when related_question is null."
         )
         note: str = Field(description="One short sentence explaining the decision.")
 
