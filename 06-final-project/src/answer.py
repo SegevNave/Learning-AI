@@ -6,6 +6,7 @@ import anthropic
 from pydantic import BaseModel, ValidationError
 
 import config
+from consistency import past_questionnaire_warnings
 from sources import SourceDoc
 from strength import answer_strength, claim_strength
 from verify import check_citation
@@ -20,6 +21,7 @@ class Result:
     claims: list[dict] = field(default_factory=list)
     claims_discarded: list[dict] = field(default_factory=list)  # draft claims dropped by the no-source rule
     gaps: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)  # consistency checks; JSON only
     strength: str = "error"
     model_no_source_found: bool = False
     error: str | None = None
@@ -91,13 +93,22 @@ def process(qid: str, question: str, parsed, usage: dict, error: str | None,
         for c in sup + con:
             if c.problem:
                 code_gaps.append(f"Automated check (claim {n}): {c.problem}.")
-        result.claims.append({
+            if c.citation_corrected:
+                code_gaps.append(f"Automated check (claim {n}): citation corrected; the quote is not in "
+                                 f"{c.original_document} §{c.original_location}, but in "
+                                 f"{c.document} §{c.location}.")
+        claim_dict = {
             "text": claim.text,
             "strength": strength,
             "reason": reason,
+            "past_questionnaire_check": claim.past_questionnaire_check.model_dump(),
             "supporting": [c.to_dict() for c in sup],
             "contradicting": [c.to_dict() for c in con],
-        })
+        }
+        result.warnings += past_questionnaire_warnings(
+            n, claim_dict["past_questionnaire_check"],
+            claim_dict["supporting"], claim_dict["contradicting"], docs)
+        result.claims.append(claim_dict)
 
     result.strength = "none" if parsed.no_source_found else answer_strength(strengths)
 

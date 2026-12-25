@@ -1,0 +1,1808 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "input": "06-final-project/eval/input-questions.xlsx",
+  "created": "20261225-141945",
+  "results": [
+    {
+      "id": "1",
+      "question": "what data classification levels do you maintain and how do you regard to customer information?",
+      "understanding": "The customer asks which data classification levels SuperFiction uses and how customer information is classified. I read 'customer information' as customer chatbot conversation data and end-user personal data.",
+      "answer": "We classify all data into four levels: Public, Internal, Confidential and Restricted. Customer chatbot conversation transcripts and end-user personal data are classified as Restricted, our highest level. Restricted data receives the highest level of protection and may be stored only in our Tier-1 systems.",
+      "claims": [
+        {
+          "text": "SuperFiction classifies all data into four levels: Public, Internal, Confidential and Restricted.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q5",
+            "relation": "same",
+            "note": "Q5 states the same four levels with the same names."
+          },
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "3.1",
+              "quote": "All SuperFiction data is classified into one of four levels: Public, Internal, Confidential and Restricted.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q5",
+              "quote": "We use four levels: Public, Internal, Confidential and Restricted.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "Customer chatbot conversation transcripts and end-user personal data are classified as Restricted, our highest level.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q5",
+            "relation": "same",
+            "note": "Q5 classifies customer chatbot transcripts and end-user personal data as Restricted, the highest level, in the same way."
+          },
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "3.2",
+              "quote": "Restricted: customer chatbot conversation transcripts, end-user personal data, authentication secrets and encryption keys.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q5",
+              "quote": "Customer chatbot transcripts and end-user personal data are classified as Restricted, our highest level",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "Restricted data receives the highest level of protection and may be stored only in our Tier-1 systems.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q5",
+            "relation": "same",
+            "note": "Q5 says Restricted data may only be stored in designated production systems; the policy names Tier-1 systems, which is a close match but the scope wording differs slightly."
+          },
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "3.2",
+              "quote": "Restricted data receives the highest level of protection.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "01-information-security-policy.md",
+              "location": "3.3",
+              "quote": "Restricted data may be stored only in Tier-1 systems (section 2.3).",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q5",
+              "quote": "may only be stored in designated production systems",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "Q5 (answered 2025-11-18) says Restricted data may only be stored in 'designated production systems', while the Information Security Policy (effective 2026-01-12, more recent) says 'Tier-1 systems'. The Tier-1 list includes the Okta identity provider and the admin console, so the scope wording differs. The answer follows the policy; confirm whether this changes how the answer should be worded.",
+        "The policy says data with no assigned level is treated as Confidential (section 3.1). This was not included in the answer because it was not asked for; confirm whether the customer needs it.",
+        "The sources do not state how non-customer data, such as contracts or source code, is handled beyond the level definitions, so the answer does not cover it."
+      ],
+      "warnings": [],
+      "strength": "strong",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 28,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 3222
+      }
+    },
+    {
+      "id": "2",
+      "question": "do you use MFA on your systems?",
+      "understanding": "Whether SuperFiction requires multi-factor authentication (MFA) for access to its systems. I read 'your systems' as the internal systems used by personnel.",
+      "answer": "Yes. Multi-factor authentication is mandatory for all SuperFiction personnel on all systems, through Okta single sign-on.",
+      "claims": [
+        {
+          "text": "Multi-factor authentication is mandatory for all SuperFiction personnel on all systems, through Okta single sign-on.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q7",
+            "relation": "same",
+            "note": "Q7 states the same requirement: MFA mandatory for all personnel on all systems through Okta SSO."
+          },
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "3.2",
+              "quote": "Multi-factor authentication (MFA) is mandatory for all personnel on all systems.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q7",
+              "quote": "MFA is mandatory for all personnel on all systems, through Okta SSO.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "'Your systems' is ambiguous. The answer covers internal systems used by personnel. It does not cover MFA for customer users of the admin console; the sources say customers sign in with SAML 2.0 SSO or with email and password plus mandatory MFA (Q12, Access Control Policy 3.5). Confirm whether the customer should be told this too.",
+        "The sources do not state whether MFA applies to service accounts or automated access, so confirm before sending if the customer asks about them.",
+        "Sources agree on this point, so there is no conflict to resolve."
+      ],
+      "warnings": [],
+      "strength": "strong",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 17,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 1637
+      }
+    },
+    {
+      "id": "3",
+      "question": "are the company's laptops encrypted? If so, on what platform?",
+      "understanding": "You are asking whether SuperFiction's company laptops use disk encryption and, if so, which platform is used.",
+      "answer": "Yes. All company laptops use full-disk encryption (FileVault) and are managed through Kandji.",
+      "claims": [
+        {
+          "text": "All company laptops use full-disk encryption (FileVault).",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "past_questionnaire_check": {
+            "related_question": null,
+            "relation": null,
+            "note": "No past questionnaire question covers laptop or endpoint encryption."
+          },
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.4",
+              "quote": "All company laptops are managed through Kandji and use full-disk encryption (FileVault).",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "All company laptops are managed through Kandji.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "past_questionnaire_check": {
+            "related_question": null,
+            "relation": null,
+            "note": "No past questionnaire question covers laptop device management."
+          },
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.4",
+              "quote": "All company laptops are managed through Kandji and use full-disk encryption (FileVault).",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The policy states the requirement but does not say how encryption is verified on each laptop; the security lead should confirm with IT that all current laptops are enrolled in Kandji and have FileVault enabled before sending.",
+        "The policy does not say whether the requirement applies to devices other than laptops, such as desktops or phones, so the answer is limited to laptops.",
+        "No past questionnaire answer covers laptop encryption, so this would be a new commitment to the customer."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 26,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 1070
+      }
+    },
+    {
+      "id": "4",
+      "question": "do you use safes to protect classified printed documents?",
+      "understanding": "You are asking whether SuperFiction uses physical safes to protect printed documents classified as Confidential or Restricted.",
+      "answer": "No source found – needs human review",
+      "claims": [],
+      "claims_discarded": [],
+      "gaps": [
+        "None of the documents mention physical safes, secure storage cabinets, or printed documents.",
+        "Section 3.3 of the Information Security Policy restricts copies of Restricted data to Tier-1 systems and says it must not be copied to laptops, personal storage, email, chat tools or non-production environments, but it does not mention paper or printouts.",
+        "Please confirm the physical document storage practice with the Head of Security before answering the customer.",
+        "The model found no relevant material in the sources."
+      ],
+      "warnings": [],
+      "strength": "none",
+      "model_no_source_found": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 21,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 415
+      }
+    },
+    {
+      "id": "5",
+      "question": "is there a watchman in the company's office during nights?",
+      "understanding": "The question asks whether SuperFiction has a watchman (physical security guard) staffing its office at night.",
+      "answer": "No source found – needs human review",
+      "claims": [],
+      "claims_discarded": [],
+      "gaps": [
+        "The documents do not mention physical security, office guards, or night-time staffing of the office; the security lead should confirm this with facilities or operations before answering.",
+        "The model found no relevant material in the sources."
+      ],
+      "warnings": [],
+      "strength": "none",
+      "model_no_source_found": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 21,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 115
+      }
+    },
+    {
+      "id": "6",
+      "question": "How long are backups retained?",
+      "understanding": "The customer asks how long SuperFiction keeps backups before they are deleted. The current backup policy sets a retention period for Tier-1 systems, which I have used.",
+      "answer": "Backups of our Tier-1 systems are retained for 35 days and are then deleted automatically.",
+      "claims": [
+        {
+          "text": "Backups of Tier-1 systems are retained for 35 days and are then deleted automatically.",
+          "strength": "medium",
+          "reason": "policy answer contradicted by an older questionnaire",
+          "past_questionnaire_check": {
+            "related_question": "Q14",
+            "relation": "different",
+            "note": "Q14 states 14 days for production backups, which conflicts with the newer 35-day policy period."
+          },
+          "supporting": [
+            {
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "4.1",
+              "quote": "All backups of Tier-1 systems are retained for 35 days, and are then deleted automatically.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": [
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q14",
+              "quote": "Backups of production systems are retained for 14 days and are then deleted automatically.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ]
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "Conflict: Q14 of the past questionnaire (answered 2025-11-18) says production backups are retained for 14 days, while the Backup and Disaster Recovery Policy (effective 2026-03-16) says 35 days. The answer uses the newer policy. Confirm the 35-day period is in effect and consider correcting Q14 before it is sent again.",
+        "The policy sets the 35-day period only for Tier-1 systems. Other systems are backed up at the discretion of their owners, so the answer does not cover them. Confirm whether the customer's data is in scope for Tier-1 systems.",
+        "The question does not ask about deleted transcripts still held in backups. Section 4.2 of the policy covers that separately if the customer asks."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 1603
+      }
+    },
+    {
+      "id": "7",
+      "question": "When our contract ends, how long until all of our data, including backups, is fully deleted?",
+      "understanding": "The customer asks how long after their contract ends until all their data, including backups, is fully deleted. Production deletion is covered by the 30-day commitment; backup expiry is covered by the 35-day backup retention period.",
+      "answer": "When your contract ends, we delete all of your data from our production systems within 30 days. Data in our backups then expires within our backup retention period of 35 days, after which it is deleted automatically.",
+      "claims": [
+        {
+          "text": "When a customer contract ends, all of the customer's data is deleted from production systems within 30 days.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q22",
+            "relation": "same",
+            "note": "Q22 states the same 30-day production deletion period after contract end."
+          },
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "5.1",
+              "quote": "is deleted from production systems within 30 days",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q22",
+              "quote": "All of your data is deleted from production systems within 30 days of the end of the contract.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "Data in backups expires within the 35-day backup retention period and is then deleted automatically.",
+          "strength": "medium",
+          "reason": "policy answer contradicted by an older questionnaire",
+          "past_questionnaire_check": {
+            "related_question": "Q14",
+            "relation": "different",
+            "note": "Q14 states backups of production systems are retained for 14 days, which conflicts with the current 35-day period; the policy is more recent."
+          },
+          "supporting": [
+            {
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "4.1",
+              "quote": "All backups of Tier-1 systems are retained for 35 days, and are then deleted automatically.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "5.1",
+              "quote": "Data in backups expires within the backup retention period",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": [
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q14",
+              "quote": "Backups of production systems are retained for 14 days and are then deleted automatically.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ]
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "Conflict: the questionnaire answered 2025-11-18 (Q14) says backups are retained for 14 days, while the Backup and Disaster Recovery Policy (effective 2026-03-16) says 35 days. The answer uses the more recent policy. Check whether the customer was previously told 14 days and whether that needs correcting.",
+        "The sources do not state a single end-to-end date for full deletion including backups. The 35-day backup period is not stated relative to contract end, so it is unclear whether it runs from the backup date or from contract end. The answer does not combine the two periods into one number.",
+        "Backup retention in the policy covers Tier-1 systems. The sources do not explicitly confirm that all customer data sits in Tier-1 systems, though the transcript store and databases are listed as Tier-1.",
+        "The past answer to Q22 does not mention backups, so the backup timeline rests on the policies only."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 32,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 3184
+      }
+    },
+    {
+      "id": "8",
+      "question": "For which systems do administrators need hardware security keys?",
+      "understanding": "You are asking which systems require administrators to use FIDO2 hardware security keys. The most recent source (Access Control Policy, effective 2026-02-02) applies this to Tier-1 systems, while the 2025-11-18 questionnaire (Q7) applies it to production systems.",
+      "answer": "Administrators with administrative access to our Tier-1 systems must use FIDO2 hardware security keys (YubiKey). Our Tier-1 systems are the production chatbot platform, the transcript store, the LLM gateway service, the customer admin console and the identity provider (Okta).",
+      "claims": [
+        {
+          "text": "Administrators with administrative access to Tier-1 systems must use FIDO2 hardware security keys (YubiKey).",
+          "strength": "medium",
+          "reason": "policy answer contradicted by an older questionnaire",
+          "past_questionnaire_check": {
+            "related_question": "Q7",
+            "relation": "different",
+            "note": "Q7 covers the same requirement but applies it to administrators of production systems, a different scope from Tier-1 systems."
+          },
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "3.2",
+              "quote": "Personnel with administrative access to Tier-1 systems must use FIDO2 hardware security keys (YubiKey).",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": [
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q7",
+              "quote": "administrators of production systems must use FIDO2 hardware security keys",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ]
+        },
+        {
+          "text": "Our Tier-1 systems are the production chatbot platform, the transcript store, the LLM gateway service, the customer admin console and the identity provider (Okta).",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q9",
+            "relation": "not_mentioned",
+            "note": "Q9 refers to production (Tier-1) systems for access reviews but does not list the Tier-1 systems."
+          },
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "2.3",
+              "quote": "The following are designated Tier-1 systems, because they store or process Restricted data (as defined in section 3.2):",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The past questionnaire (Q7) refers to administrators of production systems, while the Access Control Policy (section 3.2, effective 2026-02-02) refers to administrators of Tier-1 systems. The policy is more recent, so the answer uses Tier-1 systems. Confirm the scope before sending, since the two may not be identical.",
+        "The Tier-1 list in section 2.3 of the Information Security Policy is quoted by its introductory sentence only; the individual system names are taken from the numbered list in that section.",
+        "Okta is a Tier-1 system under section 2.3 but is an identity provider rather than a production environment, so confirm whether it should be included in the answer.",
+        "Q7 also states that SMS-based MFA is not allowed and that MFA applies to all personnel on all systems. This was not part of the question and was left out of the answer."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 22,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 2497
+      }
+    },
+    {
+      "id": "9",
+      "question": "Who on your side can access our chatbot transcripts, and how are they protected at rest?",
+      "understanding": "You are asking which SuperFiction personnel can access customer chatbot transcripts, and how those transcripts are protected at rest (encryption). I read \"on your side\" as SuperFiction staff, not your own admin console users.",
+      "answer": "Only personnel in the Support Tier 2 and SRE roles can access customer chatbot transcripts. Every access must be linked to a support ticket or an active incident and is recorded in an audit log. Transcripts are encrypted at rest using AES-256.",
+      "claims": [
+        {
+          "text": "Only personnel in the Support Tier 2 and SRE roles can access customer chatbot transcripts.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q8",
+            "relation": "same",
+            "note": "Q8 states the same roles for transcript access."
+          },
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "quote": "Access to customer conversation transcripts (Restricted data) is limited to the Support Tier 2 and SRE roles.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q8",
+              "quote": "Only personnel in the Support Tier 2 and SRE roles.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "Every access must be linked to a support ticket or an active incident and is recorded in an audit log.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q8",
+            "relation": "same",
+            "note": "Q8 states the same ticket or incident linkage and audit logging."
+          },
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "quote": "Each access must be linked to a customer support ticket or an active incident, and every access is recorded in an audit log.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q8",
+              "quote": "Every access must be linked to a support ticket or an active incident and is recorded in an audit log.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "Transcripts are encrypted at rest using AES-256.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q17",
+            "relation": "same",
+            "note": "Q17 states that transcripts are encrypted at rest with AES-256."
+          },
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.1",
+              "quote": "All Confidential and Restricted data is encrypted at rest using AES-256.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q17",
+              "quote": "All Confidential and Restricted data, including transcripts, databases and backups, is encrypted at rest using AES-256.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "Transcripts are Restricted data under section 3.2 of the Information Security Policy, which is why the encryption rule for Restricted data applies to them. The answer relies on that classification, which is not cited as a separate claim.",
+        "The sources do not say how many people hold the Support Tier 2 and SRE roles.",
+        "Access Control Policy section 4.2 says engineers have just-in-time production access, which may not be limited to the Support Tier 2 and SRE roles. Confirm whether production engineers outside those roles can reach transcripts.",
+        "The answer does not address encryption key management, which is covered in Encryption and Data Protection Policy section 2.3 and was not asked about.",
+        "Q8 and Access Control Policy section 4.3 say customers can request a report of personnel access to their transcripts. This was not included because it was not asked."
+      ],
+      "warnings": [],
+      "strength": "strong",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 33,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 3514
+      }
+    },
+    {
+      "id": "10",
+      "question": "Where is our data stored, and will you notify us before a new subprocessor starts processing it?",
+      "understanding": "You want to know the geographic regions where customer data is stored, and whether customers get advance notice before a new subprocessor starts processing their data.",
+      "answer": "Customer data, including conversation transcripts, is stored in the AWS eu-west-1 (Ireland) region, and backups are copied to eu-central-1 (Frankfurt). Customer data is not stored outside the European Union. Yes, we notify customers at least 30 days before a new subprocessor begins processing their data, and customers may object during that period.",
+      "claims": [
+        {
+          "text": "Customer data, including conversation transcripts, is stored in the AWS eu-west-1 (Ireland) region.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q20",
+            "relation": "same",
+            "note": "Q20 gives the same primary storage region."
+          },
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "3.1",
+              "quote": "Customer data, including conversation transcripts, is stored in the AWS eu-west-1 (Ireland) region.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q20",
+              "quote": "Customer data is stored in the AWS eu-west-1 (Ireland) region",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "Backups are copied to the AWS eu-central-1 (Frankfurt) region.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q20",
+            "relation": "same",
+            "note": "Q20 states backups are held in eu-central-1 (Frankfurt)."
+          },
+          "supporting": [
+            {
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "3",
+              "quote": "copied automatically to a second region, eu-central-1 (Frankfurt)",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q20",
+              "quote": "with backups in eu-central-1 (Frankfurt)",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "Customer data is not stored outside the European Union.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q20",
+            "relation": "same",
+            "note": "Q20 makes the same statement about storage outside the EU."
+          },
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "3.1",
+              "quote": "Customer data is not stored outside the European Union.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q20",
+              "quote": "Customer data is not stored outside the European Union.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "We notify customers at least 30 days before a new subprocessor begins processing their data, and customers may object during that period.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q29",
+            "relation": "not_mentioned",
+            "note": "Q29 covers the AI model providers but does not address advance notice of new subprocessors."
+          },
+          "supporting": [
+            {
+              "document": "06-ai-and-third-party-model-providers-policy.md",
+              "location": "2.3",
+              "quote": "Customers are notified at least 30 days before a new subprocessor begins processing their data, and may object during that period.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "Section 2.3 of the AI and Third-Party Model Providers Policy sits under approved model providers. It is unclear whether the 30-day notice applies to all subprocessors, such as AWS or Okta, or only to model providers. Please confirm before answering for non-AI subprocessors.",
+        "No past questionnaire answer addresses subprocessor notice, so this commitment comes only from the newer policy (effective 2026-04-06). Please confirm the company actually operates this process.",
+        "The answer covers storage locations only. Where model providers process data (EU regions per the policy) and the location of processing were not part of the question and were left out.",
+        "The policy says the subprocessor list is public, but the notice mechanism (for example, how customers are notified) is not described."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 34,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 3372
+      }
+    },
+    {
+      "id": "11",
+      "question": "How quickly do you cut off a former employee's access to everything?",
+      "understanding": "You are asking how quickly we revoke all of a former employee's access after they leave SuperFiction.",
+      "answer": "When an employee leaves SuperFiction, all of their access is revoked within 4 hours of their departure, through automated deprovisioning in Okta.",
+      "claims": [
+        {
+          "text": "When an employee leaves SuperFiction, all of their access is revoked within 4 hours of their departure, through automated deprovisioning in Okta.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q10",
+            "relation": "same",
+            "note": "Q10 gives the same 4-hour revocation window and the same Okta deprovisioning method."
+          },
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.5",
+              "quote": "When personnel leave SuperFiction, all access is revoked within 4 hours of their departure, through automated deprovisioning in Okta.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q10",
+              "quote": "All access is revoked within 4 hours of an employee's departure, through automated deprovisioning in Okta.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The question asks about 'everything', but the policy only states that access is removed through Okta. Section 3.1 of the Access Control Policy says applications that do not support Okta SSO need a Head of Security exception, so access to such non-SSO applications may not be covered by the Okta deprovisioning. Please confirm with engineering that all accounts, including any non-SSO tools and cloud accounts, are revoked within 4 hours.",
+        "The policy does not say how access is removed when a person changes roles rather than leaves (section 4.5 allows 5 business days). This question is about departures, so it is not included in the answer."
+      ],
+      "warnings": [],
+      "strength": "strong",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 25,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 1207
+      }
+    },
+    {
+      "id": "12",
+      "question": "Do your developers have permanent admin rights in your live environment?",
+      "understanding": "You are asking whether SuperFiction's developers (engineers) hold permanent, always-on admin rights in the live production environment. I read this as asking about standing production access.",
+      "answer": "No. Engineers do not have standing access to our production environment. Production access is granted just-in-time through AWS IAM Identity Center, for a maximum of 8 hours, must be linked to a ticket, and is logged.",
+      "claims": [
+        {
+          "text": "Engineers do not have standing access to the production environment.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q11",
+            "relation": "same",
+            "note": "Q11 answers the same question with the same fact: no standing production access."
+          },
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.2",
+              "quote": "Engineers do not have standing access to the production environment.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q11",
+              "quote": "No. Production access is granted just-in-time through AWS IAM Identity Center, for at most 8 hours, must be linked to a ticket, and is logged.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "Production access is granted just-in-time through AWS IAM Identity Center, for a maximum of 8 hours, must be linked to a ticket, and is logged.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q11",
+            "relation": "same",
+            "note": "Q11 states the same access mechanism, 8-hour limit, ticket linkage and logging, with 'at most' in place of 'maximum'."
+          },
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.2",
+              "quote": "Production access is granted just-in-time through AWS IAM Identity Center for a maximum of 8 hours, must be linked to a ticket, and is logged.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q11",
+              "quote": "Production access is granted just-in-time through AWS IAM Identity Center, for at most 8 hours, must be linked to a ticket, and is logged.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The sources speak about engineers and production access generally. They do not explicitly say that administrator-level roles are also just-in-time; please confirm this with the Head of Security.",
+        "Policies refer to administrative accounts for Tier-1 systems (SF-POL-002 section 5.1 and section 3.2, which requires FIDO2 keys for administrators). Nothing states whether those admin accounts are standing or just-in-time, so the answer should not be extended to them without checking.",
+        "The break-glass AWS root account is used only in emergencies (SF-POL-002 section 5.1). The answer does not address it, and it should be checked if the customer asks about emergency access.",
+        "Policy and questionnaire sources agree, and the policy is more recent (effective 2026-02-02 versus the questionnaire answered 2025-11-18), so no conflict was found."
+      ],
+      "warnings": [],
+      "strength": "strong",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 25,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 2184
+      }
+    },
+    {
+      "id": "13",
+      "question": "If your main cloud region goes down, how long until our chatbots are back online, and how much recent data could we lose?",
+      "understanding": "You are asking how long it would take to restore our chatbots if our primary cloud region became unavailable (target recovery time), and how much recent data could be lost (recovery point). I am treating both as targets for the production chatbot platform.",
+      "answer": "If our primary region becomes unavailable, our target recovery time objective for the production chatbot platform is 12 hours. Our recovery point objective is 6 hours, so in the worst case up to 6 hours of the most recent data could be lost.",
+      "claims": [
+        {
+          "text": "The recovery time objective (RTO) for the production chatbot platform is 12 hours.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q16",
+            "relation": "not_mentioned",
+            "note": "Q16 covers the disaster recovery plan and failover testing but does not state a recovery time."
+          },
+          "supporting": [
+            {
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.1",
+              "quote": "12 hours",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "The recovery point objective (RPO) for the production chatbot platform is 6 hours, so up to 6 hours of the most recent data could be lost.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q16",
+            "relation": "not_mentioned",
+            "note": "Q16 covers the disaster recovery plan and failover testing but does not state a recovery point or data loss window."
+          },
+          "supporting": [
+            {
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.1",
+              "quote": "6 hours",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "RTO and RPO are recovery objectives (targets), not guaranteed times. The sources contain no results from recent restore or failover tests showing these targets are met; the restore test results and failover summaries are available only under NDA (Q15, Q16).",
+        "Section 2.1 of the backup policy says S3 buckets holding transcripts are backed up daily, which could mean up to 24 hours of transcript data is lost, not 6. Confirm whether the 6-hour RPO applies to transcripts.",
+        "The objectives apply to the production chatbot platform. The sources do not state RTO or RPO for other systems, such as the admin console or transcript store, separately.",
+        "Section 6.2 says recovery is to eu-central-1 (Frankfurt) if eu-west-1 (Ireland) is unavailable. Confirm that the customer's question about a main-region outage matches this scenario, and that the 12-hour recovery target includes the time to fail over.",
+        "The 2025 questionnaire (Q16) does not give these figures. The policy values are from a newer document (effective 2026-03-16), so they are the current position, but the security lead should confirm they are approved for external sharing."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 40,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 3163
+      }
+    },
+    {
+      "id": "14",
+      "question": "do you use input and output filtering to protect against prompt injection and data leakage?",
+      "understanding": "Whether SuperFiction filters the inputs and outputs of its chatbot's model requests to protect against prompt injection and data leakage.",
+      "answer": "Yes. All requests to our models pass through our LLM gateway, which filters inputs for known prompt injection patterns and filters outputs for leaked system prompts and personal data.",
+      "claims": [
+        {
+          "text": "All requests to our models pass through our LLM gateway.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q30",
+            "relation": "same",
+            "note": "Q30 states that all model requests pass through the LLM gateway, which is the same fact."
+          },
+          "supporting": [
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q30",
+              "quote": "All model requests pass through our LLM gateway",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "06-ai-and-third-party-model-providers-policy.md",
+              "location": "4.1",
+              "quote": "All requests to model providers pass through the SuperFiction LLM gateway.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "The LLM gateway filters inputs for known prompt injection patterns.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q30",
+            "relation": "same",
+            "note": "Q30 states that the gateway filters inputs for known prompt injection patterns, which is the same fact."
+          },
+          "supporting": [
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q30",
+              "quote": "filters inputs for known prompt injection patterns",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "06-ai-and-third-party-model-providers-policy.md",
+              "location": "5.1",
+              "quote": "applies input filtering for known prompt injection patterns",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "The LLM gateway filters outputs for leaked system prompts and personal data.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q30",
+            "relation": "same",
+            "note": "Q30 states that the gateway filters outputs for leaked system prompts and personal data, which is the same fact."
+          },
+          "supporting": [
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q30",
+              "quote": "filters outputs for leaked system prompts and personal data",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "06-ai-and-third-party-model-providers-policy.md",
+              "location": "5.1",
+              "quote": "output filtering for leaked system prompts and personal data",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The sources describe filtering for known prompt injection patterns only. The answer does not say that this stops all prompt injection or data leakage, and the security lead should confirm the customer does not read it that way.",
+        "Q30 also describes an automated evaluation suite for model changes, which was left out because the question did not ask about it.",
+        "The wording differs between Q30 and policy section 5.1, but both state the same facts, so this is not a contradiction. The policy is the more recent source (effective 2026-04-06, versus the questionnaire answered 2025-11-18)."
+      ],
+      "warnings": [],
+      "strength": "strong",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 30,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 2483
+      }
+    },
+    {
+      "id": "15",
+      "question": "what is your policy regarding adopting new model providers?",
+      "understanding": "You are asking what SuperFiction's process is for adding a new third-party AI/LLM model provider or access channel.",
+      "answer": "Before we use a new model provider or access channel, it must first pass a vendor risk assessment by our security team and be approved by our Security Committee.",
+      "claims": [
+        {
+          "text": "A new model provider or access channel may be used only after a vendor risk assessment by the security team and approval by the Security Committee.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q29",
+            "relation": "not_mentioned",
+            "note": "Q29 covers which providers are used and their contract terms, but does not describe how new providers are approved."
+          },
+          "supporting": [
+            {
+              "document": "06-ai-and-third-party-model-providers-policy.md",
+              "location": "2.2",
+              "quote": "A new model provider or access channel may be used only after a vendor risk assessment by the security team and approval by the Security Committee.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "Section 2.3 of the AI and Third-Party Model Providers Policy requires that customers be notified at least 30 days before a new subprocessor begins processing their data and may object during that period. This is related to adoption but was not part of the question, so it is not in the answer; the security lead should decide whether to mention it.",
+        "The policy does not define the criteria or scope of the vendor risk assessment, or who must approve it beyond the Security Committee.",
+        "Q29 describes only the current providers. Confirm whether the answer should also state that the current providers were approved under this process."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 22,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 1382
+      }
+    },
+    {
+      "id": "16",
+      "question": "How often do you perform penetration testing, and who performs it?",
+      "understanding": "The customer asks how often SuperFiction runs penetration tests and who carries them out.",
+      "answer": "An independent external firm performs penetration testing of our production chatbot platform and customer admin console at least once a year, and after any major architectural change.",
+      "claims": [
+        {
+          "text": "Penetration testing of the production chatbot platform and customer admin console is performed at least once a year and after any major architectural change.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q27",
+            "relation": "same",
+            "note": "Q27 gives the same frequency and triggers for the same systems."
+          },
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "5.3",
+              "quote": "performs a penetration test of the production chatbot platform and the customer admin console at least annually, and after any major architectural change",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q27",
+              "quote": "at least once a year, and after major architectural changes",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "The penetration testing is performed by an independent external firm.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q27",
+            "relation": "same",
+            "note": "Q27 states the same testing party."
+          },
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "5.3",
+              "quote": "An independent external firm performs a penetration test of the production chatbot platform and the customer admin console",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q27",
+              "quote": "An independent external firm tests our chatbot platform and admin console",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "Testing covers only the production chatbot platform and customer admin console; the sources do not say whether other systems are tested.",
+        "The sources do not name the external firm, and do not state whether the firm is changed between tests.",
+        "The policy and past answer are consistent, so no contradiction was found."
+      ],
+      "warnings": [],
+      "strength": "strong",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 24,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 1670
+      }
+    },
+    {
+      "id": "17",
+      "question": "What are your timelines for fixing vulnerabilities?",
+      "understanding": "The customer asks for the time SuperFiction takes to fix vulnerabilities by severity level. I treat this as the remediation timelines for Critical, High, Medium and Low vulnerabilities.",
+      "answer": "Critical vulnerabilities are fixed within 7 days, High within 30 days and Medium within 90 days of identification. Low-severity vulnerabilities are fixed at the discretion of the system owner.",
+      "claims": [
+        {
+          "text": "Critical vulnerabilities are fixed within 7 days of identification.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q28",
+            "relation": "same",
+            "note": "Q28 gives the same 7-day timeline for Critical vulnerabilities."
+          },
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "quote": "Critical: 7 days",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q28",
+              "quote": "Critical vulnerabilities are fixed within 7 days, High within 30 days, and Medium within 90 days of identification.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "High vulnerabilities are fixed within 30 days of identification.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q28",
+            "relation": "same",
+            "note": "Q28 gives the same 30-day timeline for High vulnerabilities."
+          },
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "quote": "High: 30 days",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q28",
+              "quote": "Critical vulnerabilities are fixed within 7 days, High within 30 days, and Medium within 90 days of identification.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "Medium vulnerabilities are fixed within 90 days of identification.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q28",
+            "relation": "same",
+            "note": "Q28 gives the same 90-day timeline for Medium vulnerabilities."
+          },
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "quote": "Medium: 90 days",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q28",
+              "quote": "Critical vulnerabilities are fixed within 7 days, High within 30 days, and Medium within 90 days of identification.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "Low-severity vulnerabilities are fixed at the discretion of the system owner.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q28",
+            "relation": "not_mentioned",
+            "note": "Q28 covers remediation timelines but does not address Low-severity vulnerabilities."
+          },
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "quote": "Low: at the system owner's discretion",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "Low-severity vulnerabilities have no fixed timeline; the policy leaves them to the system owner's discretion. Confirm whether the customer accepts this or whether a deadline should be stated.",
+        "The policy allows exceptions to these timelines if approved by the Head of Security and recorded in the risk register. The answer does not mention exceptions; confirm whether this should be disclosed.",
+        "The timelines are counted from identification of the vulnerability, as the policy states. The questionnaire (answered 2025-11-18) and the policy (effective 2026-01-12) agree, so the policy is used as the current source.",
+        "The policy's timelines are described as applying to production infrastructure scanning and dependency scanning; confirm that they cover all systems in scope for this customer."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 24,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 3008
+      }
+    },
+    {
+      "id": "18",
+      "question": "Is data encrypted in transit?",
+      "understanding": "Whether data is encrypted while in transit, covering public networks and traffic between internal services.",
+      "answer": "Yes. All data in transit over public networks is encrypted using TLS 1.2 or higher, and TLS 1.0 and 1.1 are disabled on all public endpoints. Traffic between internal services within our production environment is also encrypted with TLS.",
+      "claims": [
+        {
+          "text": "All data in transit over public networks is encrypted using TLS 1.2 or higher.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q18",
+            "relation": "same",
+            "note": "Q18 states the same TLS 1.2 or higher requirement for public network traffic."
+          },
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.2",
+              "quote": "All data in transit over public networks is encrypted using TLS 1.2 or higher.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q18",
+              "quote": "We use TLS 1.2 or higher for all traffic over public networks",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "TLS 1.0 and 1.1 are disabled on all public endpoints.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q18",
+            "relation": "same",
+            "note": "Q18 states that TLS 1.0 and 1.1 are disabled, which matches the policy."
+          },
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.2",
+              "quote": "TLS 1.0 and 1.1 are disabled on all public endpoints.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q18",
+              "quote": "TLS 1.0 and 1.1 are disabled.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "Traffic between internal services within our production environment is also encrypted with TLS.",
+          "strength": "medium",
+          "reason": "policy answer contradicted by an older questionnaire",
+          "past_questionnaire_check": {
+            "related_question": "Q18",
+            "relation": "different",
+            "note": "Q18 applies internal encryption to all internal services without limiting it to production, while the newer policy limits it to the production environment, so the scope differs."
+          },
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.2",
+              "quote": "Traffic between internal services within the production environment is also encrypted with TLS.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": [
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q18",
+              "quote": "Traffic between internal services is also encrypted.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ]
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "Q18 (answered 2025-11-18) says traffic between internal services is encrypted, without limiting it to production. The newer encryption policy (effective 2026-01-26) limits this to the production environment. The answer follows the policy. Confirm whether internal traffic outside production, such as staging, is encrypted before sending.",
+        "The policy does not state which TLS version applies to internal traffic; it only says TLS. Confirm the minimum version for internal connections if the customer asks.",
+        "The question asks about data in transit generally. The answer covers public-network and production-internal traffic only, and does not address other transfer paths such as traffic to or from end users' devices beyond the TLS statement, or data sent to model providers, which is covered by the AI policy and not verified here."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 17,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 3021
+      }
+    },
+    {
+      "id": "19",
+      "question": "How long do you retain chatbot conversation transcripts by default, and can we change this?",
+      "understanding": "The customer asks what the default retention period is for chatbot conversation transcripts and whether they can change it.",
+      "answer": "By default, we retain chatbot conversation transcripts for 90 days and then delete them automatically. Yes, you can change this: you can set a retention period between 30 and 365 days in the admin console.",
+      "claims": [
+        {
+          "text": "By default, chatbot conversation transcripts are retained for 90 days and then deleted automatically.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q21",
+            "relation": "same",
+            "note": "Q21 gives the same 90-day default and automatic deletion."
+          },
+          "supporting": [
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q21",
+              "quote": "By default, transcripts are kept for 90 days and then deleted automatically.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "4.1",
+              "quote": "By default, conversation transcripts are retained for 90 days from the date of the conversation and then deleted automatically.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "Customers can change the transcript retention period to any period between 30 and 365 days in the admin console.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q21",
+            "relation": "same",
+            "note": "Q21 states the same 30 to 365 day range set in the admin console."
+          },
+          "supporting": [
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q21",
+              "quote": "You can set a retention period anywhere between 30 and 365 days in the admin console",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "4.1",
+              "quote": "Customers can configure a retention period between 30 and 365 days in the admin console.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The policy says the 90 days run from the date of the conversation; the past questionnaire answer does not specify the start date. The answer follows the policy.",
+        "Section 4.2 of the Backup and Disaster Recovery Policy says transcripts deleted from production remain in backups until those backups expire, and section 4.1 sets backup retention at 35 days. This is not in the answer because it was not asked, but the security lead should decide whether the customer needs to know it.",
+        "Both sources agree, so there is no contradiction. The policy (effective 2026-01-26) is more recent than the questionnaire (answered 2025-11-18)."
+      ],
+      "warnings": [],
+      "strength": "strong",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 32,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 2046
+      }
+    },
+    {
+      "id": "20",
+      "question": "How quickly will you notify us of a data breach affecting our data?",
+      "understanding": "You are asking how quickly SuperFiction will notify you after a security breach affecting your data. I read 'breach' as a confirmed data breach, which is how our policy defines it.",
+      "answer": "We will notify your designated security contact within 48 hours of confirming a data breach affecting your data.",
+      "claims": [
+        {
+          "text": "We will notify your designated security contact within 48 hours of confirming a data breach affecting your data.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q25",
+            "relation": "same",
+            "note": "Q25 gives the same 48-hour notification period from confirmation of a breach affecting the customer's data."
+          },
+          "supporting": [
+            {
+              "document": "05-incident-response-policy.md",
+              "location": "5.2",
+              "quote": "SuperFiction notifies the customer's designated security contact within 48 hours of confirming the breach",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q25",
+              "quote": "We will notify your designated security contact within 48 hours of confirming a breach affecting your data",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The 48-hour period runs from confirmation of a data breach. The policies define a suspected breach (SEV2) separately, and no source sets a customer notification time for suspected breaches. Confirm whether this is acceptable to state.",
+        "The sources do not say when confirmation itself happens or how quickly it must follow detection, so the total time from an incident to customer notice is not defined.",
+        "The question does not ask about update frequency. Q25 and Incident Response Policy section 5.2 also commit to updates at least every 24 hours until resolution. Include this only if the customer asks for it.",
+        "Incident Response Policy section 5.3 sets a 72-hour deadline for DPO notification to a supervisory authority under GDPR. That is a regulator deadline, not a customer deadline, so it is not included in the answer.",
+        "The questionnaire (answered 2025-11-18) and the Incident Response Policy (effective 2026-02-16) agree, so there is no conflict to resolve."
+      ],
+      "warnings": [],
+      "strength": "strong",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 26,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 1463
+      }
+    },
+    {
+      "id": "21",
+      "question": "What is your minimum password length?",
+      "understanding": "You are asking for the minimum length required for passwords used at SuperFiction. The sources do not say whether this applies to customers' admin console passwords or only to internal use.",
+      "answer": "Where passwords are used at SuperFiction, they must be at least 14 characters long.",
+      "claims": [
+        {
+          "text": "Where passwords are used, SuperFiction requires them to be at least 14 characters long.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q12",
+            "relation": "not_mentioned",
+            "note": "Q12 covers email and password sign-in to the admin console with MFA but does not address password length."
+          },
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "3.3",
+              "quote": "Where passwords are used, they must be at least 14 characters long.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The Access Control Policy section 3.3 applies to SuperFiction's internal use of passwords. It does not state whether the same minimum applies to customer passwords for the admin console (Q12 describes email and password sign-in for customers, with MFA required), so confirm before stating this to a customer.",
+        "The past questionnaire does not mention password length, so this answer is new relative to the 2025-11-18 response and should be checked against it.",
+        "Section 3.3 also says passwords are not rotated periodically and are stored in 1Password. The question did not ask about this, so it was left out of the answer."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 15,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 1000
+      }
+    },
+    {
+      "id": "22",
+      "question": "After how many minutes of inactivity do sessions in the customer admin console time out?",
+      "understanding": "The customer asks after how many minutes of inactivity sessions in the customer admin console time out.",
+      "answer": "Sessions in the SuperFiction customer admin console time out after 15 minutes of inactivity.",
+      "claims": [
+        {
+          "text": "Sessions in the customer admin console time out after 15 minutes of inactivity.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "past_questionnaire_check": {
+            "related_question": null,
+            "relation": null,
+            "note": "No past questionnaire question covers session timeouts."
+          },
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "3.4",
+              "quote": "Sessions in the customer admin console and internal tools time out after 15 minutes of inactivity.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "No past questionnaire question covers session timeouts, so this answer relies only on the Access Control Policy.",
+        "Section 3.4 applies the same 15-minute timeout to internal tools; the answer covers only the customer admin console, as asked.",
+        "Section 3.4 also states that Okta sessions expire after 12 hours. This is not part of the question, so it is left out of the answer; confirm whether the customer needs it."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 31,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 866
+      }
+    },
+    {
+      "id": "23",
+      "question": "How soon after a SEV1 or SEV2 incident is a post-mortem completed?",
+      "understanding": "The customer asks how long after a SEV1 or SEV2 incident we complete a post-mortem. The policy measures the 10 business days from when the incident is resolved, not from when it was detected.",
+      "answer": "We complete a written post-mortem within 10 business days of resolving every SEV1 and SEV2 incident.",
+      "claims": [
+        {
+          "text": "We complete a written post-mortem within 10 business days of resolving every SEV1 and SEV2 incident.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q24",
+            "relation": "not_mentioned",
+            "note": "Q24 covers the incident response process and lists post-incident review as a phase, but gives no timing for post-mortems."
+          },
+          "supporting": [
+            {
+              "document": "05-incident-response-policy.md",
+              "location": "7.1",
+              "quote": "A written post-mortem is completed within 10 business days of resolving every SEV1 and SEV2 incident.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The policy counts the 10 business days from resolution of the incident. It does not say when the clock starts if the customer asks from detection or confirmation, so confirm the intended wording before sending.",
+        "The past questionnaire (Q24) does not give a post-mortem timeline, so there is no earlier answer to compare against.",
+        "The policy does not state whether post-mortems are shared with customers. The answer does not address this."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 34,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 1113
+      }
+    },
+    {
+      "id": "24",
+      "question": "How often does your incident response team run a tabletop exercise?",
+      "understanding": "The customer is asking how often the incident response team holds a tabletop exercise, which is a practice drill of the response process.",
+      "answer": "Our incident response team runs a tabletop exercise at least once a year.",
+      "claims": [
+        {
+          "text": "Our incident response team runs a tabletop exercise at least once a year.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "past_questionnaire_check": {
+            "related_question": "Q24",
+            "relation": "not_mentioned",
+            "note": "Q24 covers the incident response process and phases but does not mention tabletop exercises."
+          },
+          "supporting": [
+            {
+              "document": "05-incident-response-policy.md",
+              "location": "7.2",
+              "quote": "The incident response team runs a tabletop exercise at least annually.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The policy sets a minimum of once per year (\"at least annually\"). Confirm whether the team actually runs it more often or on a fixed schedule before stating a frequency.",
+        "The policy also says at least one scenario each year involves a model provider incident or prompt injection attack. This was not included in the answer because the question did not ask about scenarios.",
+        "The past questionnaire does not cover tabletop exercises, so this answer has no prior answer to compare against."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 24,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 842
+      }
+    },
+    {
+      "id": "25",
+      "question": "How many conversation turns are sent to the model provider with each request?",
+      "understanding": "You are asking how many prior conversation turns SuperFiction includes when it sends a chatbot request to a third-party model provider.",
+      "answer": "Each request sent to a model provider includes at most the last 20 conversation turns, limited to the conversation context needed for the current response.",
+      "claims": [
+        {
+          "text": "Each request sent to a model provider includes at most the last 20 conversation turns.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "past_questionnaire_check": {
+            "related_question": null,
+            "relation": null,
+            "note": "No past questionnaire question covers how much conversation context is sent to model providers."
+          },
+          "supporting": [
+            {
+              "document": "06-ai-and-third-party-model-providers-policy.md",
+              "location": "4.3",
+              "quote": "Only the conversation context needed for the current response is sent to the provider, limited to the last 20 conversation turns.",
+              "found": true,
+              "in_location": true,
+              "problem": null
+            }
+          ],
+          "contradicting": []
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The policy sets a limit ('limited to the last 20 conversation turns'), so the answer is a maximum; confirm whether requests always include exactly 20 turns or fewer in shorter conversations.",
+        "The policy does not define what counts as a 'conversation turn' (for example, whether a user message and a bot reply count as one turn or two).",
+        "The policy is effective 2026-04-06 and the past questionnaire (2025-11-18) does not address this point, so there is no earlier answer to compare against."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 25,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15585,
+        "output_tokens": 1097
+      }
+    }
+  ]
+}

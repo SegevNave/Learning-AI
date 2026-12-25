@@ -21,8 +21,29 @@ def build_answer_model(document_names: list[str]) -> type[BaseModel]:
             "Short: one sentence or phrase that supports or contradicts the claim."
         )
 
+    class PastQuestionnaireCheck(BaseModel):
+        related_question: str | None = Field(
+            description="ID of the past questionnaire question that covers the same topic "
+            "as this claim (for example 'Q11'), or null if none does."
+        )
+        relation: Literal["same", "different", "not_mentioned"] | None = Field(
+            description="How that past answer relates to this claim. "
+            "same: it addresses the same specific point and states the same fact "
+            "(wording may differ). "
+            "different: it addresses the same specific point and states a different fact "
+            "(a different number, period, yes/no or scope); this is a contradiction. "
+            "not_mentioned: it covers the same topic but does not address this specific point. "
+            "null when related_question is null."
+        )
+        note: str = Field(description="One short sentence explaining the decision.")
+
     class Claim(BaseModel):
         text: str = Field(description="One factual statement made in the answer.")
+        # Filled before the citations, so the model checks the past questionnaire first.
+        past_questionnaire_check: PastQuestionnaireCheck = Field(
+            description="Fill this before the citations: look for a past questionnaire "
+            "question on the same topic as this claim."
+        )
         supporting: list[Citation] = Field(
             description="Sources that state this claim: each source location at most once, "
             "with one quote that covers the claim."

@@ -35,6 +35,8 @@ def _format_citation(c: dict) -> str:
     line = f'  {mark} {c["document"]} §{c["location"]}: "{c["quote"]}"'
     if c["problem"]:
         line += f"  [{c['problem']}]"
+    if c.get("citation_corrected"):
+        line += f"  [corrected: cited as {c['original_document']} §{c['original_location']}]"
     return line
 
 
