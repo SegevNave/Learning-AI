@@ -7,7 +7,8 @@ MODEL = "claude-haiku-5-5"   # change here to switch models
 EFFORT = "medium"            # low | medium | high | xhigh | max
 MAX_TOKENS = 16000
 MAX_WORKERS = 4              # questions answered in parallel (after the first)
-JUDGE_EFFORT = "low"         # effort for the required-facts judge in scripts/score.py (same MODEL)
+JUDGE_MODEL = "claude-haiku-5-5"  # judge in scripts/score.py (required facts, extra claims)
+JUDGE_EFFORT = "low"         # effort for the judge
 
 # --- Paths ---------------------------------------------------------------
 PROJECT_DIR = Path(__file__).resolve().parent.parent

@@ -99,7 +99,7 @@ class TestVerify(unittest.TestCase):
             self.assertTrue(c.punctuation_trimmed, mark)
 
     def test_only_one_final_mark_is_ignored(self):
-        c = self.check(PAST, "Q21", "between 30 and 365 days in the admin console.,")
+        c = self.check(PAST, "Q21", "anywhere between 30 and 365 days in the admin console.,")
         self.assertFalse(c.found)
 
     def test_other_final_marks_are_not_ignored(self):
@@ -118,6 +118,48 @@ class TestVerify(unittest.TestCase):
     def test_trimmed_quote_still_needs_right_section(self):
         c = self.check(BACKUP, "2.1", "retained for 35 days.")
         self.assertTrue(c.found)
+        self.assertFalse(c.in_location)
+
+    # --- v1.5: wrong-document citations are corrected when the quote is unique ---
+
+    def test_wrong_document_is_corrected(self):
+        quote = "All backups of Tier-1 systems are retained for 35 days"
+        c = self.check(ENCRYPTION, "4.1", quote)
+        self.assertTrue(c.found and c.in_location, c.problem)
+        self.assertTrue(c.citation_corrected)
+        self.assertEqual((c.document, c.location), (BACKUP, "4.1"))
+        self.assertEqual((c.original_document, c.original_location), (ENCRYPTION, "4.1"))
+
+    def test_corrected_location_is_the_deepest_section(self):
+        c = self.check(ENCRYPTION, "4", "Recovery Point Objective (RPO): 6 hours")
+        self.assertTrue(c.citation_corrected)
+        self.assertEqual((c.document, c.location), (BACKUP, "6.1"))
+
+    def test_correction_also_ignores_final_mark(self):
+        c = self.check(ENCRYPTION, "4.1", "retained for 35 days, and are then deleted automatically;")
+        self.assertTrue(c.found and c.citation_corrected)
+        self.assertEqual(c.document, BACKUP)
+
+    def test_quote_not_found_anywhere_fails(self):
+        c = self.check(ENCRYPTION, "4.1", "All backups of Tier-1 systems are retained for 30 days")
+        self.assertFalse(c.found)
+        self.assertFalse(c.citation_corrected)
+        self.assertEqual(c.document, ENCRYPTION)
+        self.assertIn("not found", c.problem)
+
+    def test_quote_found_in_several_documents_fails(self):
+        c = self.check(PAST, "q1", "FICTIONAL COMPANY. Created for a learning project.")
+        self.assertFalse(c.found)
+        self.assertFalse(c.citation_corrected)
+
+    def test_correct_document_is_not_marked_corrected(self):
+        c = self.check(BACKUP, "4.1", "All backups of Tier-1 systems are retained for 35 days")
+        self.assertFalse(c.citation_corrected)
+        self.assertIsNone(c.original_document)
+
+    def test_right_document_wrong_section_is_not_corrected(self):
+        c = self.check(BACKUP, "2.1", "retained for 35 days")
+        self.assertFalse(c.citation_corrected)
         self.assertFalse(c.in_location)
 
 

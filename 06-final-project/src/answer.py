@@ -93,6 +93,10 @@ def process(qid: str, question: str, parsed, usage: dict, error: str | None,
         for c in sup + con:
             if c.problem:
                 code_gaps.append(f"Automated check (claim {n}): {c.problem}.")
+            if c.citation_corrected:
+                code_gaps.append(f"Automated check (claim {n}): citation corrected; the quote is not in "
+                                 f"{c.original_document} §{c.original_location}, but in "
+                                 f"{c.document} §{c.location}.")
         claim_dict = {
             "text": claim.text,
             "strength": strength,

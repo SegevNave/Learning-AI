@@ -76,7 +76,8 @@ def main() -> None:
     print(f"Quotes: {sum(c['found'] for c in cites)} verified, "
           f"{sum(not c['found'] for c in cites)} failed, "
           f"{sum(c['found'] and c['punctuation_trimmed'] for c in cites)} passed only "
-          "after ignoring a final . , ; or :")
+          "after ignoring a final . , ; or :, "
+          f"{sum(c.get('citation_corrected', False) for c in cites)} corrected to another document")
     warnings = sum(len(r.warnings) for r in results)
     print(f"Consistency warnings: {warnings}"
           + (f" (in questions {', '.join(r.id for r in results if r.warnings)})" if warnings else ""))
