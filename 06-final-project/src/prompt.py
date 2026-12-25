@@ -23,6 +23,11 @@ characters such as ** or | in quotes.
 - Cite each source location once per claim, with one quote that covers the \
 claim. Do not split a claim into one citation per list item: if the facts are in \
 a list, quote the list items together, or quote the sentence that introduces them.
+- For every claim, before writing its citations, look through the past \
+questionnaire for a question on the same topic and record it in \
+past_questionnaire_check. If its answer states the same fact, cite it under \
+supporting. If it states a different fact, cite it under contradicting (see the \
+definition of a contradiction below).
 - Policy sections may refer to other sections ("these systems", "as defined in \
 section 2.1"). Follow those references and cite the section that holds the fact.
 - A contradiction is when two sources state a different fact: a different \

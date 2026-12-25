@@ -11,6 +11,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
+from pydantic import ValidationError  # noqa: E402
+
+from consistency import past_questionnaire_warning  # noqa: E402
+from schemas import build_answer_model  # noqa: E402
 from sources import SourceDoc, load_sources  # noqa: E402
 from strength import answer_strength, claim_strength  # noqa: E402
 from verify import check_citation  # noqa: E402
@@ -151,6 +155,84 @@ class TestStrength(unittest.TestCase):
         self.assertEqual(answer_strength(["strong", "none"]), "weak")
         self.assertEqual(answer_strength(["none", "none"]), "none")
         self.assertEqual(answer_strength([]), "none")
+
+
+def _claim(check, supporting=None):
+    return {
+        "text": "Engineers do not have standing access to production.",
+        "past_questionnaire_check": check,
+        "supporting": supporting if supporting is not None else [],
+        "contradicting": [],
+    }
+
+
+class TestSchema(unittest.TestCase):
+    def setUp(self):
+        self.docs = {d.name: d for d in load_sources()}
+        self.Model = build_answer_model(list(self.docs))
+        self.claim_schema = self.Model.model_json_schema()["$defs"]["Claim"]
+
+    def test_check_is_required_and_comes_before_citations(self):
+        props = list(self.claim_schema["properties"])
+        self.assertIn("past_questionnaire_check", self.claim_schema["required"])
+        self.assertLess(props.index("past_questionnaire_check"), props.index("supporting"))
+        self.assertLess(props.index("past_questionnaire_check"), props.index("contradicting"))
+
+    def test_check_fields(self):
+        check = self.Model.model_json_schema()["$defs"]["PastQuestionnaireCheck"]
+        self.assertEqual(set(check["required"]), {"related_question", "same_fact", "note"})
+
+    def test_terminology_field_removed(self):
+        self.assertNotIn("matches_question_terminology", self.claim_schema["properties"])
+
+    def payload(self, claim):
+        return {"understanding": "u", "no_source_found": False, "answer": "a",
+                "claims": [claim], "gaps": []}
+
+    def test_valid_answer_parses(self):
+        claim = _claim({"related_question": "Q11", "same_fact": True, "note": "Same fact."},
+                       [{"document": PAST, "location": "Q11", "quote": "No."}])
+        parsed = self.Model.model_validate(self.payload(claim))
+        self.assertEqual(parsed.claims[0].past_questionnaire_check.related_question, "Q11")
+
+    def test_null_related_question_allowed(self):
+        claim = _claim({"related_question": None, "same_fact": False, "note": "No related question."})
+        self.Model.model_validate(self.payload(claim))
+
+    def test_missing_check_is_rejected(self):
+        claim = _claim(None)
+        del claim["past_questionnaire_check"]
+        with self.assertRaises(ValidationError):
+            self.Model.model_validate(self.payload(claim))
+
+
+class TestPastQuestionnaireConsistency(unittest.TestCase):
+    def setUp(self):
+        self.docs = {d.name: d for d in load_sources()}
+
+    def cite(self, doc, loc, quote):
+        return check_citation(doc, loc, quote, self.docs).to_dict()
+
+    def warn(self, check, supporting):
+        return past_questionnaire_warning(1, check, supporting, self.docs)
+
+    def test_same_fact_without_past_citation_warns(self):
+        sup = [self.cite("02-access-control-policy.md", "4.2", "Engineers do not have standing access")]
+        w = self.warn({"related_question": "Q11", "same_fact": True, "note": ""}, sup)
+        self.assertIsNotNone(w)
+        self.assertIn("Q11", w)
+
+    def test_same_fact_with_past_citation_ok(self):
+        sup = [self.cite("02-access-control-policy.md", "4.2", "Engineers do not have standing access"),
+               self.cite(PAST, "Q11", "Production access is granted just-in-time")]
+        self.assertIsNone(self.warn({"related_question": "Q11", "same_fact": True, "note": ""}, sup))
+
+    def test_not_same_fact_ok(self):
+        sup = [self.cite(BACKUP, "4.1", "retained for 35 days")]
+        self.assertIsNone(self.warn({"related_question": "Q14", "same_fact": False, "note": ""}, sup))
+
+    def test_no_related_question_ok(self):
+        self.assertIsNone(self.warn({"related_question": None, "same_fact": False, "note": ""}, []))
 
 
 if __name__ == "__main__":

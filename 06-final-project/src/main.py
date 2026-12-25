@@ -71,6 +71,9 @@ def main() -> None:
         totals.update(r.usage)
     counts = Counter(r.strength for r in results)
     print("\nStrength:", ", ".join(f"{k} {counts[k]}" for k in ("strong", "medium", "weak", "none", "error") if counts[k]))
+    warnings = sum(len(r.warnings) for r in results)
+    print(f"Consistency warnings: {warnings}"
+          + (f" (in questions {', '.join(r.id for r in results if r.warnings)})" if warnings else ""))
     print("Tokens:", ", ".join(f"{k} {v}" for k, v in totals.items()))
     print(f"Wrote {out_xlsx}\nWrote {out_json}")
 
