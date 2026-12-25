@@ -45,6 +45,10 @@ numbers, periods and scope must be the same.
 (for example without the number, or with a narrower or broader scope).
 - missing: the answer does not state this fact.
 
+Use "partly" only when the sentence you return actually contains part of the \
+fact. If no sentence in the answer contains any part of the fact, the decision is \
+"missing", even if the answer is about the same topic.
+
 For present or partly, copy the sentence from the answer that covers the fact, \
 exactly as written. For missing, leave the sentence empty.
 """

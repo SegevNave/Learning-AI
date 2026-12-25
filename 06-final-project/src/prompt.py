@@ -13,9 +13,11 @@ answer can become a commitment the company does not meet.
 How to answer:
 - Write the answer as SuperFiction, in the first person plural ("We ..."), \
 concise and factual, ready to send to a customer.
-- Answer only what the question asks. Do not add related information that was \
-not asked for, even if it is true and in the sources: every extra claim is an \
-extra commitment to the customer.
+- Answer what the question asks, completely. Include the conditions, limits, \
+exceptions and controls that belong to the fact being asked about (for example: \
+what is not permitted, how access is approved, how it is logged, how often \
+something is updated). Do not add facts about other topics that the question did \
+not ask about: every extra claim is an extra commitment to the customer.
 - Break the answer into claims. For each claim, cite every document that supports \
 it, with an exact quote copied character for character from the cited location. \
 Do not paraphrase, shorten or fix quotes. Do not include Markdown formatting \

@@ -71,6 +71,12 @@ def main() -> None:
         totals.update(r.usage)
     counts = Counter(r.strength for r in results)
     print("\nStrength:", ", ".join(f"{k} {counts[k]}" for k in ("strong", "medium", "weak", "none", "error") if counts[k]))
+    cites = [c for r in results for cl in r.claims + r.claims_discarded
+             for c in cl["supporting"] + cl["contradicting"]]
+    print(f"Quotes: {sum(c['found'] for c in cites)} verified, "
+          f"{sum(not c['found'] for c in cites)} failed, "
+          f"{sum(c['found'] and c['punctuation_trimmed'] for c in cites)} passed only "
+          "after ignoring a final . , ; or :")
     warnings = sum(len(r.warnings) for r in results)
     print(f"Consistency warnings: {warnings}"
           + (f" (in questions {', '.join(r.id for r in results if r.warnings)})" if warnings else ""))

@@ -78,6 +78,48 @@ class TestVerify(unittest.TestCase):
     def test_unknown_document(self):
         self.assertFalse(self.check("made-up-policy.md", "1", "anything").found)
 
+    # Final punctuation rule (v1.4)
+    def test_exact_quote_is_not_marked_trimmed(self):
+        c = self.check(BACKUP, "4.1", "retained for 35 days")
+        self.assertTrue(c.found and c.in_location)
+        self.assertFalse(c.punctuation_trimmed)
+
+    def test_final_full_stop_where_source_has_comma_passes(self):
+        # Source (past Q21): "... in the admin console, and delete individual transcripts ..."
+        c = self.check(PAST, "Q21",
+                       "You can set a retention period anywhere between 30 and 365 days in the admin console.")
+        self.assertTrue(c.found and c.in_location, c.problem)
+        self.assertTrue(c.punctuation_trimmed)
+
+    def test_final_comma_semicolon_colon_pass(self):
+        # Source: "... retained for 35 days, and are then deleted automatically."
+        for mark in ",;:":
+            c = self.check(BACKUP, "4.1", f"and are then deleted automatically{mark}")
+            self.assertTrue(c.found and c.in_location, f"{mark!r}: {c.problem}")
+            self.assertTrue(c.punctuation_trimmed, mark)
+
+    def test_only_one_final_mark_is_ignored(self):
+        c = self.check(PAST, "Q21", "between 30 and 365 days in the admin console.,")
+        self.assertFalse(c.found)
+
+    def test_other_final_marks_are_not_ignored(self):
+        for mark in "!?)":
+            self.assertFalse(self.check(BACKUP, "4.1", f"retained for 35 days{mark}").found, mark)
+
+    def test_punctuation_in_the_middle_must_still_match(self):
+        # Source: "All backups of Tier-1 systems are retained for 35 days, and are then deleted automatically."
+        self.assertTrue(self.check(BACKUP, "4.1", "retained for 35 days, and are then deleted").found)
+        self.assertFalse(self.check(BACKUP, "4.1", "retained for 35 days and are then deleted").found)
+        self.assertFalse(self.check(BACKUP, "4.1", "retained for 35 days; and are then deleted.").found)
+
+    def test_quote_of_only_punctuation_fails(self):
+        self.assertFalse(self.check(BACKUP, "4.1", ".").found)
+
+    def test_trimmed_quote_still_needs_right_section(self):
+        c = self.check(BACKUP, "2.1", "retained for 35 days.")
+        self.assertTrue(c.found)
+        self.assertFalse(c.in_location)
+
 
 class TestStrength(unittest.TestCase):
     def setUp(self):

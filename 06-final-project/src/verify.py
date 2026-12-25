@@ -19,6 +19,24 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+_END_PUNCTUATION = ".,;:"
+
+
+def _contains(text: str, quote: str) -> tuple[bool, bool]:
+    """Return (found, found_only_after_trimming).
+
+    A single full stop, comma, semicolon or colon at the end of the quote is
+    ignored. Everything else in the quote must match exactly.
+    """
+    if quote in text:
+        return True, False
+    if len(quote) > 1 and quote[-1] in _END_PUNCTUATION:
+        trimmed = quote[:-1].rstrip()
+        if trimmed and trimmed in text:
+            return True, True
+    return False, False
+
+
 def normalize_location(location: str) -> str:
     loc = location.strip().lower()
     loc = re.sub(r"^(section|sec\.?|§)\s*", "", loc)
@@ -33,6 +51,7 @@ class CheckedCitation:
     found: bool                 # quote appears word for word in the cited document
     in_location: bool           # ...and inside the cited section / question
     problem: str | None = None  # human-readable reason when either check fails
+    punctuation_trimmed: bool = False  # found only after ignoring final . , ; or :
 
     def to_dict(self) -> dict:
         return self.__dict__.copy()
@@ -46,18 +65,21 @@ def check_citation(document: str, location: str, quote: str,
                                f"unknown document '{document}'")
 
     q = normalize(quote)
-    if not q:
+    if not re.search(r"\w", q):  # empty, or only punctuation: nothing to verify
         return CheckedCitation(document, location, quote, False, False, "empty quote")
 
-    if q not in normalize(doc.text):
+    found, trimmed = _contains(normalize(doc.text), q)
+    if not found:
         return CheckedCitation(document, location, quote, False, False,
                                f"quote not found in {document}")
 
     section_text = doc.locations.get(normalize_location(location))
     if section_text is None:
         return CheckedCitation(document, location, quote, True, False,
-                               f"quote found in {document}, but location '{location}' does not exist")
-    if q not in normalize(section_text):
+                               f"quote found in {document}, but location '{location}' does not exist",
+                               trimmed)
+    in_section, trimmed_in_section = _contains(normalize(section_text), q)
+    if not in_section:
         return CheckedCitation(document, location, quote, True, False,
-                               f"quote found in {document}, but not in '{location}'")
-    return CheckedCitation(document, location, quote, True, True)
+                               f"quote found in {document}, but not in '{location}'", trimmed)
+    return CheckedCitation(document, location, quote, True, True, None, trimmed_in_section)

@@ -8,8 +8,8 @@
   "facts_total": 56,
   "judge_errors": 0,
   "judge_usage": {
-    "input_tokens": 33253,
-    "output_tokens": 3025
+    "input_tokens": 36798,
+    "output_tokens": 3029
   },
   "total": 25,
   "rows": [
@@ -20,7 +20,7 @@
       "strength_match": true,
       "must_not_found": [],
       "facts_checked": true,
-      "facts_present": 1,
+      "facts_present": 2,
       "facts_total": 2,
       "judge": [
         {
@@ -29,18 +29,18 @@
           "sentence": "We classify all of our data into one of four levels: Public, Internal, Confidential and Restricted.",
           "error": null,
           "usage": {
-            "input_tokens": 600,
+            "input_tokens": 663,
             "output_tokens": 48
           }
         },
         {
-          "fact": "Customer information = Restricted",
-          "verdict": "partly",
+          "fact": "Customer chatbot conversation transcripts and end-user personal data = Restricted",
+          "verdict": "present",
           "sentence": "Customer chatbot conversation transcripts and end-user personal data are classified as Restricted, our highest level.",
           "error": null,
           "usage": {
-            "input_tokens": 588,
-            "output_tokens": 53
+            "input_tokens": 668,
+            "output_tokens": 52
           }
         }
       ],
@@ -62,7 +62,7 @@
           "sentence": "Yes. We require multi-factor authentication (MFA) for all personnel on all systems, and SMS-based MFA is not permitted.",
           "error": null,
           "usage": {
-            "input_tokens": 573,
+            "input_tokens": 636,
             "output_tokens": 61
           }
         },
@@ -72,7 +72,7 @@
           "sentence": "Yes. We require multi-factor authentication (MFA) for all personnel on all systems, and SMS-based MFA is not permitted.",
           "error": null,
           "usage": {
-            "input_tokens": 569,
+            "input_tokens": 632,
             "output_tokens": 61
           }
         }
@@ -95,7 +95,7 @@
           "sentence": "Yes. All company laptops use full-disk encryption (FileVault) and are managed through Kandji.",
           "error": null,
           "usage": {
-            "input_tokens": 566,
+            "input_tokens": 629,
             "output_tokens": 50
           }
         },
@@ -105,7 +105,7 @@
           "sentence": "Yes. All company laptops use full-disk encryption (FileVault) and are managed through Kandji.",
           "error": null,
           "usage": {
-            "input_tokens": 557,
+            "input_tokens": 620,
             "output_tokens": 50
           }
         },
@@ -115,7 +115,7 @@
           "sentence": "Yes. All company laptops use full-disk encryption (FileVault) and are managed through Kandji.",
           "error": null,
           "usage": {
-            "input_tokens": 562,
+            "input_tokens": 625,
             "output_tokens": 51
           }
         }
@@ -162,7 +162,7 @@
           "sentence": "We retain backups of our Tier-1 systems for 35 days, after which they are deleted automatically.",
           "error": null,
           "usage": {
-            "input_tokens": 548,
+            "input_tokens": 611,
             "output_tokens": 49
           }
         }
@@ -185,7 +185,7 @@
           "sentence": "When your contract ends, all of your data is deleted from our production systems within 30 days.",
           "error": null,
           "usage": {
-            "input_tokens": 612,
+            "input_tokens": 675,
             "output_tokens": 43
           }
         },
@@ -195,7 +195,7 @@
           "sentence": "Backups of Tier-1 systems, which include the transcript store, are retained for 35 days and then deleted automatically, so backup copies of your data are deleted within that 35-day backup retention period.",
           "error": null,
           "usage": {
-            "input_tokens": 613,
+            "input_tokens": 676,
             "output_tokens": 79
           }
         }
@@ -218,7 +218,7 @@
           "sentence": "Administrators with administrative access to our Tier-1 systems must use FIDO2 hardware security keys (YubiKey).",
           "error": null,
           "usage": {
-            "input_tokens": 624,
+            "input_tokens": 687,
             "output_tokens": 58
           }
         },
@@ -228,7 +228,7 @@
           "sentence": "Administrators with administrative access to our Tier-1 systems must use FIDO2 hardware security keys (YubiKey).",
           "error": null,
           "usage": {
-            "input_tokens": 620,
+            "input_tokens": 683,
             "output_tokens": 58
           }
         },
@@ -238,7 +238,7 @@
           "sentence": "Our Tier-1 systems are the production chatbot platform, the transcript store, the LLM gateway service, the customer admin console and the identity provider (Okta).",
           "error": null,
           "usage": {
-            "input_tokens": 643,
+            "input_tokens": 706,
             "output_tokens": 70
           }
         }
@@ -261,7 +261,7 @@
           "sentence": "Only personnel in the Support Tier 2 and SRE roles can access customer chatbot conversation transcripts.",
           "error": null,
           "usage": {
-            "input_tokens": 619,
+            "input_tokens": 682,
             "output_tokens": 54
           }
         },
@@ -271,7 +271,7 @@
           "sentence": "",
           "error": null,
           "usage": {
-            "input_tokens": 617,
+            "input_tokens": 680,
             "output_tokens": 18
           }
         },
@@ -281,7 +281,7 @@
           "sentence": "",
           "error": null,
           "usage": {
-            "input_tokens": 611,
+            "input_tokens": 674,
             "output_tokens": 18
           }
         },
@@ -291,7 +291,7 @@
           "sentence": "Transcripts are classified as Restricted, our highest classification level, and all Restricted data, including transcripts, is encrypted at rest using AES-256.",
           "error": null,
           "usage": {
-            "input_tokens": 616,
+            "input_tokens": 679,
             "output_tokens": 66
           }
         }
@@ -314,7 +314,7 @@
           "sentence": "Customer data, including conversation transcripts, is stored in the AWS eu-west-1 (Ireland) region, and backups are copied to the AWS eu-central-1 (Frankfurt) region.",
           "error": null,
           "usage": {
-            "input_tokens": 651,
+            "input_tokens": 714,
             "output_tokens": 82
           }
         },
@@ -324,7 +324,7 @@
           "sentence": "Customer data, including conversation transcripts, is stored in the AWS eu-west-1 (Ireland) region, and backups are copied to the AWS eu-central-1 (Frankfurt) region.",
           "error": null,
           "usage": {
-            "input_tokens": 649,
+            "input_tokens": 712,
             "output_tokens": 82
           }
         },
@@ -334,7 +334,7 @@
           "sentence": "Customer data is not stored outside the European Union.",
           "error": null,
           "usage": {
-            "input_tokens": 640,
+            "input_tokens": 703,
             "output_tokens": 32
           }
         },
@@ -344,7 +344,7 @@
           "sentence": "We notify customers at least 30 days before a new subprocessor begins processing their data, and customers may object during that period.",
           "error": null,
           "usage": {
-            "input_tokens": 651,
+            "input_tokens": 714,
             "output_tokens": 52
           }
         },
@@ -354,7 +354,7 @@
           "sentence": "We notify customers at least 30 days before a new subprocessor begins processing their data, and customers may object during that period.",
           "error": null,
           "usage": {
-            "input_tokens": 636,
+            "input_tokens": 699,
             "output_tokens": 52
           }
         }
@@ -377,7 +377,7 @@
           "sentence": "When an employee leaves SuperFiction, all of their access is revoked within 4 hours of their departure, through automated deprovisioning in Okta.",
           "error": null,
           "usage": {
-            "input_tokens": 574,
+            "input_tokens": 637,
             "output_tokens": 64
           }
         },
@@ -387,7 +387,7 @@
           "sentence": "When an employee leaves SuperFiction, all of their access is revoked within 4 hours of their departure, through automated deprovisioning in Okta.",
           "error": null,
           "usage": {
-            "input_tokens": 577,
+            "input_tokens": 640,
             "output_tokens": 64
           }
         }
@@ -410,7 +410,7 @@
           "sentence": "No. Engineers do not have standing access to our production environment.",
           "error": null,
           "usage": {
-            "input_tokens": 588,
+            "input_tokens": 651,
             "output_tokens": 35
           }
         },
@@ -420,7 +420,7 @@
           "sentence": "Production access is granted just-in-time through AWS IAM Identity Center, for a maximum of 8 hours, must be linked to a ticket, and is logged.",
           "error": null,
           "usage": {
-            "input_tokens": 612,
+            "input_tokens": 675,
             "output_tokens": 68
           }
         },
@@ -430,7 +430,7 @@
           "sentence": "Production access is granted just-in-time through AWS IAM Identity Center, for a maximum of 8 hours, must be linked to a ticket, and is logged.",
           "error": null,
           "usage": {
-            "input_tokens": 593,
+            "input_tokens": 656,
             "output_tokens": 68
           }
         },
@@ -440,7 +440,7 @@
           "sentence": "Production access is granted just-in-time through AWS IAM Identity Center, for a maximum of 8 hours, must be linked to a ticket, and is logged.",
           "error": null,
           "usage": {
-            "input_tokens": 587,
+            "input_tokens": 650,
             "output_tokens": 68
           }
         }
@@ -463,7 +463,7 @@
           "sentence": "Our recovery time objective (RTO) for the production chatbot platform is 12 hours, and our recovery point objective (RPO) is 6 hours.",
           "error": null,
           "usage": {
-            "input_tokens": 643,
+            "input_tokens": 706,
             "output_tokens": 66
           }
         },
@@ -473,7 +473,7 @@
           "sentence": "Our recovery time objective (RTO) for the production chatbot platform is 12 hours, and our recovery point objective (RPO) is 6 hours.",
           "error": null,
           "usage": {
-            "input_tokens": 647,
+            "input_tokens": 710,
             "output_tokens": 66
           }
         },
@@ -483,7 +483,7 @@
           "sentence": "If our primary region becomes unavailable, our disaster recovery plan restores the service in eu-central-1 (Frankfurt).",
           "error": null,
           "usage": {
-            "input_tokens": 654,
+            "input_tokens": 717,
             "output_tokens": 60
           }
         }
@@ -503,11 +503,11 @@
         {
           "fact": "Input filtering for known prompt injection patterns",
           "verdict": "present",
-          "sentence": "Our LLM gateway filters inputs for known prompt injection patterns, and filters outputs for leaked system prompts and personal data.",
+          "sentence": "Yes. Our LLM gateway filters inputs for known prompt injection patterns, and filters outputs for leaked system prompts and personal data.",
           "error": null,
           "usage": {
-            "input_tokens": 575,
-            "output_tokens": 60
+            "input_tokens": 638,
+            "output_tokens": 64
           }
         },
         {
@@ -516,7 +516,7 @@
           "sentence": "Our LLM gateway filters inputs for known prompt injection patterns, and filters outputs for leaked system prompts and personal data.",
           "error": null,
           "usage": {
-            "input_tokens": 577,
+            "input_tokens": 640,
             "output_tokens": 60
           }
         }
@@ -539,7 +539,7 @@
           "sentence": "Before SuperFiction uses a new model provider or access channel, it must first complete a vendor risk assessment by the security team and receive approval from the Security Committee.",
           "error": null,
           "usage": {
-            "input_tokens": 591,
+            "input_tokens": 654,
             "output_tokens": 68
           }
         }
@@ -562,7 +562,7 @@
           "sentence": "We have an independent external firm perform penetration tests of our production chatbot platform and customer admin console at least once a year, and after any major architectural change.",
           "error": null,
           "usage": {
-            "input_tokens": 568,
+            "input_tokens": 631,
             "output_tokens": 62
           }
         },
@@ -572,7 +572,7 @@
           "sentence": "We have an independent external firm perform penetration tests of our production chatbot platform and customer admin console at least once a year, and after any major architectural change.",
           "error": null,
           "usage": {
-            "input_tokens": 562,
+            "input_tokens": 625,
             "output_tokens": 62
           }
         },
@@ -582,7 +582,7 @@
           "sentence": "We have an independent external firm perform penetration tests of our production chatbot platform and customer admin console at least once a year, and after any major architectural change.",
           "error": null,
           "usage": {
-            "input_tokens": 567,
+            "input_tokens": 630,
             "output_tokens": 62
           }
         }
@@ -605,7 +605,7 @@
           "sentence": "We fix vulnerabilities within the following timelines, counted from the date they are identified: Critical within 7 days, High within 30 days, and Medium within 90 days.",
           "error": null,
           "usage": {
-            "input_tokens": 599,
+            "input_tokens": 662,
             "output_tokens": 70
           }
         },
@@ -615,7 +615,7 @@
           "sentence": "We fix vulnerabilities within the following timelines, counted from the date they are identified: Critical within 7 days, High within 30 days, and Medium within 90 days.",
           "error": null,
           "usage": {
-            "input_tokens": 597,
+            "input_tokens": 660,
             "output_tokens": 70
           }
         },
@@ -625,7 +625,7 @@
           "sentence": "We fix vulnerabilities within the following timelines, counted from the date they are identified: Critical within 7 days, High within 30 days, and Medium within 90 days.",
           "error": null,
           "usage": {
-            "input_tokens": 599,
+            "input_tokens": 662,
             "output_tokens": 70
           }
         },
@@ -635,7 +635,7 @@
           "sentence": "Low-severity vulnerabilities are handled at the system owner's discretion.",
           "error": null,
           "usage": {
-            "input_tokens": 603,
+            "input_tokens": 666,
             "output_tokens": 42
           }
         }
@@ -658,7 +658,7 @@
           "sentence": "Yes. Data in transit over public networks is encrypted using TLS 1.2 or higher, and TLS 1.0 and 1.1 are disabled.",
           "error": null,
           "usage": {
-            "input_tokens": 603,
+            "input_tokens": 666,
             "output_tokens": 68
           }
         },
@@ -668,7 +668,7 @@
           "sentence": "Data in transit over public networks is encrypted using TLS 1.2 or higher, and TLS 1.0 and 1.1 are disabled.",
           "error": null,
           "usage": {
-            "input_tokens": 605,
+            "input_tokens": 668,
             "output_tokens": 64
           }
         },
@@ -678,7 +678,7 @@
           "sentence": "Traffic between internal services within the production environment is also encrypted with TLS.",
           "error": null,
           "usage": {
-            "input_tokens": 606,
+            "input_tokens": 669,
             "output_tokens": 41
           }
         }
@@ -701,7 +701,7 @@
           "sentence": "By default, we retain chatbot conversation transcripts for 90 days and then delete them automatically.",
           "error": null,
           "usage": {
-            "input_tokens": 588,
+            "input_tokens": 651,
             "output_tokens": 48
           }
         },
@@ -711,7 +711,7 @@
           "sentence": "Yes, you can change this: you can set a retention period anywhere between 30 and 365 days in the admin console.",
           "error": null,
           "usage": {
-            "input_tokens": 597,
+            "input_tokens": 660,
             "output_tokens": 52
           }
         },
@@ -721,7 +721,7 @@
           "sentence": "",
           "error": null,
           "usage": {
-            "input_tokens": 594,
+            "input_tokens": 657,
             "output_tokens": 18
           }
         }
@@ -744,7 +744,7 @@
           "sentence": "We will notify your designated security contact within 48 hours of confirming a data breach affecting your data.",
           "error": null,
           "usage": {
-            "input_tokens": 557,
+            "input_tokens": 620,
             "output_tokens": 47
           }
         },
@@ -754,7 +754,7 @@
           "sentence": "",
           "error": null,
           "usage": {
-            "input_tokens": 558,
+            "input_tokens": 621,
             "output_tokens": 18
           }
         }
@@ -777,7 +777,7 @@
           "sentence": "Where passwords are used, our minimum password length is 14 characters.",
           "error": null,
           "usage": {
-            "input_tokens": 541,
+            "input_tokens": 604,
             "output_tokens": 38
           }
         }
@@ -800,7 +800,7 @@
           "sentence": "Sessions in the customer admin console time out after 15 minutes of inactivity.",
           "error": null,
           "usage": {
-            "input_tokens": 544,
+            "input_tokens": 607,
             "output_tokens": 43
           }
         }
@@ -823,7 +823,7 @@
           "sentence": "We complete a written post-mortem within 10 business days of resolving every SEV1 and SEV2 incident.",
           "error": null,
           "usage": {
-            "input_tokens": 562,
+            "input_tokens": 625,
             "output_tokens": 52
           }
         }
@@ -846,7 +846,7 @@
           "sentence": "We run a tabletop exercise with the incident response team at least annually.",
           "error": null,
           "usage": {
-            "input_tokens": 538,
+            "input_tokens": 601,
             "output_tokens": 38
           }
         },
@@ -856,7 +856,7 @@
           "sentence": "",
           "error": null,
           "usage": {
-            "input_tokens": 558,
+            "input_tokens": 621,
             "output_tokens": 18
           }
         }
@@ -870,17 +870,17 @@
       "strength_match": true,
       "must_not_found": [],
       "facts_checked": true,
-      "facts_present": 2,
+      "facts_present": 1,
       "facts_total": 2,
       "judge": [
         {
           "fact": "Only the context needed for the current response",
-          "verdict": "present",
+          "verdict": "partly",
           "sentence": "Each request to a model provider includes only the conversation context needed for the current response, limited to the last 20 conversation turns.",
           "error": null,
           "usage": {
-            "input_tokens": 560,
-            "output_tokens": 54
+            "input_tokens": 623,
+            "output_tokens": 55
           }
         },
         {
@@ -889,7 +889,7 @@
           "sentence": "Each request to a model provider includes only the conversation context needed for the current response, limited to the last 20 conversation turns.",
           "error": null,
           "usage": {
-            "input_tokens": 564,
+            "input_tokens": 627,
             "output_tokens": 54
           }
         }
