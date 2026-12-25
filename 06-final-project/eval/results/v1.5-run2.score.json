@@ -1,22 +1,22 @@
 {
   "results_file": "06-final-project/eval/results/v1.5-run2.json",
   "model": "claude-haiku-5-5",
-  "judge_model": "claude-haiku-5-5",
+  "judge_model": "claude-sonnet-5-5",
   "strength_matches": 21,
   "over_strong": 3,
   "under_strong": 1,
   "extras_checked": true,
   "claims_total": 49,
-  "extra_claims": 1,
+  "extra_claims": 0,
   "extra_claims_other_topic": 0,
-  "extras_errors": 0,
+  "extras_errors": 49,
   "forbidden_found": 0,
-  "facts_present": 52,
+  "facts_present": 54,
   "facts_total": 62,
   "judge_errors": 0,
   "judge_usage": {
-    "input_tokens": 74028,
-    "output_tokens": 7431
+    "input_tokens": 41503,
+    "output_tokens": 3301
   },
   "total": 25,
   "rows": [
@@ -55,39 +55,30 @@
       "claims_checked": [
         {
           "claim": "SuperFiction classifies its data into four levels: Public, Internal, Confidential and Restricted.",
-          "covered_fact": "4 levels: Public, Internal, Confidential, Restricted",
-          "topic": "same_topic",
-          "note": "The claim states the four classification levels, matching the first expected fact and the question's focus on classification levels.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 658,
-            "output_tokens": 77
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMkrpadZhVF7mkDjJo, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Customer chatbot conversation transcripts and end-user personal data are classified as Restricted, the highest level.",
-          "covered_fact": "Customer chatbot conversation transcripts and end-user personal data = Restricted",
-          "topic": "same_topic",
-          "note": "The claim states that customer chatbot transcripts and end-user personal data are classified as Restricted, matching the expected fact exactly.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 660,
-            "output_tokens": 93
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMkr5JniW3mm7dEAuJ, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "The data owner assigns the classification level, and data with no assigned level is treated as Confidential.",
           "covered_fact": null,
-          "topic": "same_topic",
-          "note": "The claim describes how classification levels are assigned and a default treatment, which concerns the classification scheme the question asks about, but it does not state any of the expected facts (the four levels or Restricted classification of customer data).",
-          "extra": true,
-          "error": null,
-          "usage": {
-            "input_tokens": 654,
-            "output_tokens": 94
-          }
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMkraC8BUNPZMi2qH5, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "We classify all SuperFiction data into one of four levels: Public, Internal, Confidential and Restricted. Customer chatbot conversation transcripts and end-user personal data are classified as Restricted, our highest level of protection. The data owner assigns the level, and data with no assigned level is treated as Confidential."
@@ -127,15 +118,12 @@
       "claims_checked": [
         {
           "claim": "MFA is mandatory for all SuperFiction personnel on all systems, accessed through Okta single sign-on.",
-          "covered_fact": "MFA mandatory for all personnel on all systems",
-          "topic": "same_topic",
-          "note": "The claim states MFA is mandatory for all personnel on all systems, matching the first expected fact; the Okta detail is an extra but still about MFA scope.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 631,
-            "output_tokens": 91
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMkrKq2x5JsZqRExcT, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "Yes. Multi-factor authentication (MFA) is mandatory for all personnel on all systems, through Okta single sign-on."
@@ -154,58 +142,52 @@
         {
           "fact": "Full-disk encryption (FileVault) on all company laptops",
           "verdict": "present",
-          "sentence": "Yes. All company laptops use full-disk encryption (FileVault) and are managed through Kandji.",
+          "sentence": "All company laptops use full-disk encryption (FileVault) and are managed through Kandji.",
           "error": null,
           "usage": {
             "input_tokens": 629,
-            "output_tokens": 50
+            "output_tokens": 46
           }
         },
         {
           "fact": "Laptops managed through Kandji",
           "verdict": "present",
-          "sentence": "Yes. All company laptops use full-disk encryption (FileVault) and are managed through Kandji.",
+          "sentence": "All company laptops use full-disk encryption (FileVault) and are managed through Kandji.",
           "error": null,
           "usage": {
             "input_tokens": 620,
-            "output_tokens": 50
+            "output_tokens": 46
           }
         },
         {
           "fact": "Unencrypted laptops cannot access company systems",
           "verdict": "partly",
-          "sentence": "Yes. All company laptops use full-disk encryption (FileVault) and are managed through Kandji.",
+          "sentence": "All company laptops use full-disk encryption (FileVault) and are managed through Kandji.",
           "error": null,
           "usage": {
             "input_tokens": 625,
-            "output_tokens": 51
+            "output_tokens": 47
           }
         }
       ],
       "claims_checked": [
         {
           "claim": "All company laptops use full-disk encryption (FileVault).",
-          "covered_fact": "Full-disk encryption (FileVault) on all company laptops",
-          "topic": "same_topic",
-          "note": "The claim states that all company laptops use FileVault full-disk encryption, matching the first expected fact directly.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 643,
-            "output_tokens": 79
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMo71Gx7jHA3ghUxKb, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "All company laptops are managed through Kandji.",
-          "covered_fact": "Laptops managed through Kandji",
-          "topic": "same_topic",
-          "note": "The claim states that all company laptops are managed through Kandji, matching the expected fact about Kandji management, which is relevant to the question's platform inquiry.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 638,
-            "output_tokens": 85
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMo6kwe1FWQnuvu3mr, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "Yes. All company laptops use full-disk encryption (FileVault) and are managed through Kandji."
@@ -273,15 +255,12 @@
       "claims_checked": [
         {
           "claim": "Backups of Tier-1 systems are retained for 35 days and then deleted automatically.",
-          "covered_fact": "35 days",
-          "topic": "same_topic",
-          "note": "The claim states the 35-day backup retention period, which is directly what the question asks about, adding automatic deletion detail.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 624,
-            "output_tokens": 65
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMo61gth4jakAnu5Fq, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "We retain backups of our Tier-1 systems for 35 days, after which they are deleted automatically."
@@ -321,39 +300,30 @@
       "claims_checked": [
         {
           "claim": "All of your data is deleted from production systems within 30 days of the end of the contract.",
-          "covered_fact": "Production data deleted within 30 days",
-          "topic": "same_topic",
-          "note": "The claim states production data is deleted within 30 days of contract end, matching the first expected fact and the question's topic of deletion timing.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 629,
-            "output_tokens": 77
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMo3HYxn6PS38SAwsc, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Backups of Tier-1 systems are retained for 35 days and then deleted automatically.",
-          "covered_fact": "Data in backups expires within 35 days",
-          "topic": "same_topic",
-          "note": "The claim states backups are retained 35 days and then deleted, matching the backup expiry fact, and it concerns the post-contract deletion question.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 633,
-            "output_tokens": 82
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMp9m6BZiQrBYReB3Q, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Therefore all of your data, including backups, is fully deleted within 35 days of the end of the contract.",
-          "covered_fact": "Data in backups expires within 35 days",
-          "topic": "same_topic",
-          "note": "The claim states that all data including backups is fully deleted within 35 days of contract end, which combines the backup expiry fact and concerns the deletion timeline asked about.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 636,
-            "output_tokens": 89
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMpMfRUojf5BoBbkCQ, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "When your contract ends, we delete all of your data from production systems within 30 days. Backups are retained for 35 days and then deleted automatically, so all of your data, including backups, is fully deleted within 35 days of the end of the contract."
@@ -403,27 +373,21 @@
       "claims_checked": [
         {
           "claim": "Personnel with administrative access to Tier-1 systems must use FIDO2 hardware security keys (YubiKey).",
-          "covered_fact": "Required for administrators of Tier-1 systems",
-          "topic": "same_topic",
-          "note": "The claim states that administrators of Tier-1 systems must use FIDO2 hardware security keys, matching the expected fact about who is required to use them.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 684,
-            "output_tokens": 87
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMpPtoMFALr4dxE1sk, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Our Tier-1 systems are the production chatbot platform, the transcript store, the LLM gateway service, the customer admin console and the identity provider (Okta).",
-          "covered_fact": "Tier-1 systems: production chatbot platform, transcript store, LLM gateway, customer admin console, Okta",
-          "topic": "same_topic",
-          "note": "The claim lists the Tier-1 systems, matching the expected fact about which systems are Tier-1, which the question's answer depends on.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 697,
-            "output_tokens": 106
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMpNADboTazfd381EU, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "Personnel with administrative access to our Tier-1 systems must use FIDO2 hardware security keys (YubiKey). Our Tier-1 systems are the production chatbot platform, the transcript store, the LLM gateway service, the customer admin console and the identity provider (Okta)."
@@ -436,7 +400,7 @@
       "strength_direction": "match",
       "must_not_found": [],
       "facts_checked": true,
-      "facts_present": 2,
+      "facts_present": 4,
       "facts_total": 5,
       "judge": [
         {
@@ -451,22 +415,22 @@
         },
         {
           "fact": "Each access must be linked to a support ticket or an active incident",
-          "verdict": "partly",
+          "verdict": "present",
           "sentence": "Each access must be linked to a customer support ticket or an active incident and is recorded in an audit log.",
           "error": null,
           "usage": {
             "input_tokens": 726,
-            "output_tokens": 49
+            "output_tokens": 48
           }
         },
         {
           "fact": "Every access is recorded in an audit log",
-          "verdict": "partly",
+          "verdict": "present",
           "sentence": "Each access must be linked to a customer support ticket or an active incident and is recorded in an audit log.",
           "error": null,
           "usage": {
             "input_tokens": 720,
-            "output_tokens": 49
+            "output_tokens": 48
           }
         },
         {
@@ -493,51 +457,39 @@
       "claims_checked": [
         {
           "claim": "Access to customer chatbot transcripts is limited to personnel in the Support Tier 2 and SRE roles.",
-          "covered_fact": "Access limited to the Support Tier 2 and SRE roles",
-          "topic": "same_topic",
-          "note": "The claim states the access restriction to Support Tier 2 and SRE roles, which is exactly what the question about who can access transcripts asks.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 724,
-            "output_tokens": 89
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMqX7Ft4mFJAwu9rmW, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Each access to transcripts must be linked to a customer support ticket or an active incident and is recorded in an audit log.",
-          "covered_fact": "Each access must be linked to a support ticket or an active incident",
-          "topic": "same_topic",
-          "note": "The claim states the ticket/incident linkage requirement for access, which is a condition on access the question asks about, and also mentions the audit log fact.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 723,
-            "output_tokens": 88
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMqXcLAXur7bdYLHiG, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Transcripts are classified as Restricted, our highest level, and are encrypted at rest using AES-256, including the databases and backups where they are stored.",
-          "covered_fact": "Transcripts encrypted at rest with AES-256",
-          "topic": "same_topic",
-          "note": "The claim states transcripts are encrypted at rest with AES-256, matching the expected encryption fact, and the question asks about at-rest protection.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 734,
-            "output_tokens": 88
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMqW7kSgPsZ18VQbY9, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Encryption keys are managed in AWS KMS.",
-          "covered_fact": "Encryption keys managed in AWS KMS; all key usage logged in AWS CloudTrail",
-          "topic": "same_topic",
-          "note": "The claim states that encryption keys are managed in AWS KMS, which matches part of the expected fact about key management, and it concerns protection at rest which the question asked about.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 704,
-            "output_tokens": 109
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMqvRUpJ3rPF4s3aPP, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "Access to customer chatbot transcripts is limited to personnel in the Support Tier 2 and SRE roles. Each access must be linked to a customer support ticket or an active incident and is recorded in an audit log. Transcripts are classified as Restricted, our highest level, and are encrypted at rest using AES-256, including the databases and backups where they are stored. Encryption keys are managed in AWS KMS."
@@ -617,51 +569,39 @@
       "claims_checked": [
         {
           "claim": "Customer data, including conversation transcripts, is stored in the AWS eu-west-1 (Ireland) region.",
-          "covered_fact": "Customer data stored in AWS eu-west-1 (Ireland)",
-          "topic": "same_topic",
-          "note": "The claim states the primary storage region for customer data, which is exactly what the question asks about.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 733,
-            "output_tokens": 75
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMrgooq51u5xBeAXPv, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Backups are copied to eu-central-1 (Frankfurt), held in a separate AWS account to which production engineers have no access.",
-          "covered_fact": "Backups stored in eu-central-1 (Frankfurt)",
-          "topic": "same_topic",
-          "note": "The claim states backups are copied to eu-central-1 (Frankfurt), matching an expected fact about backup location; the access detail concerns storage controls, which the question's data-storage topic covers.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 737,
-            "output_tokens": 108
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMrk2ko2jfqdwMSogb, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Customer data is not stored outside the European Union.",
-          "covered_fact": "Customer data not stored outside the EU",
-          "topic": "same_topic",
-          "note": "The claim states that customer data is not stored outside the EU, which matches an expected fact about data storage location asked in the question.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 711,
-            "output_tokens": 74
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMriYQy67FnsrGho3s, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "We notify customers at least 30 days before a new subprocessor begins processing their data, and customers may object during that period.",
-          "covered_fact": "Customers notified at least 30 days before a new subprocessor processes their data",
-          "topic": "same_topic",
-          "note": "The claim states the 30-day advance notice for new subprocessors, which is the subprocessor notification question asked, and also mentions the objection right.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 731,
-            "output_tokens": 93
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMs395uTB1BCUjE59C, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "Customer data, including conversation transcripts, is stored in the AWS eu-west-1 (Ireland) region, and backups are copied to eu-central-1 (Frankfurt). Customer data is not stored outside the European Union. Yes, we notify customers at least 30 days before a new subprocessor begins processing their data, and customers may object during that period."
@@ -701,15 +641,12 @@
       "claims_checked": [
         {
           "claim": "When an employee leaves SuperFiction, all of their access is revoked within 4 hours of their departure, through automated deprovisioning in Okta.",
-          "covered_fact": "All access revoked within 4 hours of departure",
-          "topic": "same_topic",
-          "note": "The claim states the 4-hour full access revocation timeframe, which directly answers how quickly access is cut off.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 652,
-            "output_tokens": 74
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMsxx7JVAGfgD2M95p, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "When an employee leaves SuperFiction, all of their access is revoked within 4 hours of their departure, through automated deprovisioning in Okta."
@@ -728,11 +665,11 @@
         {
           "fact": "No standing access to production",
           "verdict": "present",
-          "sentence": "No. Our engineers do not have standing access to the production environment.",
+          "sentence": "Our engineers do not have standing access to the production environment.",
           "error": null,
           "usage": {
             "input_tokens": 652,
-            "output_tokens": 36
+            "output_tokens": 34
           }
         },
         {
@@ -779,27 +716,21 @@
       "claims_checked": [
         {
           "claim": "Our engineers do not have standing (permanent) access to the production environment.",
-          "covered_fact": "No standing access to production",
-          "topic": "same_topic",
-          "note": "The claim directly states engineers lack standing access to production, matching the first expected fact and the question's focus on permanent admin rights.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 677,
-            "output_tokens": 71
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMsvyP89qa7TuVFVT9, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Production access is granted just-in-time through AWS IAM Identity Center, for a maximum of 8 hours, must be linked to a ticket, and is logged.",
-          "covered_fact": "Access granted just-in-time through AWS IAM Identity Center, for at most 8 hours",
-          "topic": "same_topic",
-          "note": "The claim states the just-in-time access via IAM Identity Center with an 8-hour maximum, which matches that expected fact and is about the question's subject of admin access.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 706,
-            "output_tokens": 107
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMsuyka1CWN2R56Qzj, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "No. Our engineers do not have standing access to the production environment. Production access is granted just-in-time through AWS IAM Identity Center, for a maximum of 8 hours, must be linked to a ticket, and is logged."
@@ -818,21 +749,21 @@
         {
           "fact": "Service restored within 12 hours (RTO)",
           "verdict": "present",
-          "sentence": "For this platform, our Recovery Time Objective is 12 hours and our Recovery Point Objective is 6 hours.",
+          "sentence": "This means we aim to restore service within 12 hours and to lose no more than about 6 hours of recent data.",
           "error": null,
           "usage": {
             "input_tokens": 731,
-            "output_tokens": 56
+            "output_tokens": 50
           }
         },
         {
           "fact": "Up to 6 hours of data may be lost (RPO)",
           "verdict": "present",
-          "sentence": "For this platform, our Recovery Time Objective is 12 hours and our Recovery Point Objective is 6 hours.",
+          "sentence": "This means we aim to restore service within 12 hours and to lose no more than about 6 hours of recent data.",
           "error": null,
           "usage": {
             "input_tokens": 735,
-            "output_tokens": 56
+            "output_tokens": 50
           }
         },
         {
@@ -849,39 +780,30 @@
       "claims_checked": [
         {
           "claim": "If eu-west-1 (Ireland) becomes unavailable, we restore the production chatbot platform in eu-central-1 (Frankfurt) under our disaster recovery plan.",
-          "covered_fact": "Service restored in the secondary region, eu-central-1 (Frankfurt)",
-          "topic": "same_topic",
-          "note": "The claim states that production is restored in eu-central-1 (Frankfurt) if the primary region fails, matching the failover-region fact asked about in the question.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 711,
-            "output_tokens": 100
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMtA7f3LoYd4LaT6cr, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "The Recovery Time Objective for the production chatbot platform is 12 hours.",
-          "covered_fact": "Service restored within 12 hours (RTO)",
-          "topic": "same_topic",
-          "note": "The claim states the 12-hour Recovery Time Objective, which matches the expected RTO fact and the question's time-to-recovery concern.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 677,
-            "output_tokens": 85
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMu6AmoLMynA7cqxJC, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "The Recovery Point Objective for the production chatbot platform is 6 hours.",
-          "covered_fact": "Up to 6 hours of data may be lost (RPO)",
-          "topic": "same_topic",
-          "note": "The claim states the 6-hour RPO for the chatbot platform, which matches the expected fact about how much recent data could be lost.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 677,
-            "output_tokens": 85
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMuCsGwg2PKh3FDTg6, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "If our primary region, eu-west-1 (Ireland), becomes unavailable, our disaster recovery plan restores the production chatbot platform in our secondary region, eu-central-1 (Frankfurt). For this platform, our Recovery Time Objective is 12 hours and our Recovery Point Objective is 6 hours. This means we aim to restore service within 12 hours and to lose no more than about 6 hours of recent data."
@@ -921,27 +843,21 @@
       "claims_checked": [
         {
           "claim": "Our LLM gateway filters model inputs for known prompt injection patterns.",
-          "covered_fact": "Input filtering for known prompt injection patterns",
-          "topic": "same_topic",
-          "note": "The claim states the gateway filters inputs for known prompt injection patterns, matching the first expected fact and the question's topic.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 636,
-            "output_tokens": 79
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMuE7CkRfm33HfAG9C, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Our LLM gateway filters model outputs for leaked system prompts and personal data.",
-          "covered_fact": "Output filtering for leaked system prompts and personal data",
-          "topic": "same_topic",
-          "note": "The claim states output filtering for leaked system prompts and personal data, matching the expected fact and the question's topic.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 638,
-            "output_tokens": 77
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMuFqjoKB3BzjWWJwZ, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "Yes. Our LLM gateway filters model inputs for known prompt injection patterns, and filters model outputs for leaked system prompts and personal data."
@@ -971,15 +887,12 @@
       "claims_checked": [
         {
           "claim": "A new model provider or access channel may be used only after a vendor risk assessment by the security team and approval by the Security Committee.",
-          "covered_fact": "possible only after a vendor risk assessment by the security team and approval by the Security Committee",
-          "topic": "same_topic",
-          "note": "The claim restates the expected fact about the conditions for adopting new model providers, which is what the question asks about.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 634,
-            "output_tokens": 85
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMvJ6nmhUnuqTkXiGX, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "We may use a new model provider or access channel only after a vendor risk assessment by our security team and approval by our Security Committee."
@@ -1029,27 +942,21 @@
       "claims_checked": [
         {
           "claim": "Penetration tests are performed by an independent external firm.",
-          "covered_fact": "Performed by an independent external firm",
-          "topic": "same_topic",
-          "note": "The claim states the expected fact that penetration tests are performed by an independent external firm, which is directly about who performs the testing asked in the question.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 615,
-            "output_tokens": 78
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMvUWyiS8eRgixmr2G, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Penetration tests of the production chatbot platform and customer admin console are performed at least once a year, and after any major architectural change.",
-          "covered_fact": "At least annually",
-          "topic": "same_topic",
-          "note": "The claim states penetration tests occur at least yearly, matching the annual frequency fact; it does not mention the external performer or the architecture-change trigger as a separate statement beyond the same sentence.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 637,
-            "output_tokens": 91
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMvYUz1VhSZWsZnrkZ, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "An independent external firm performs penetration tests of our production chatbot platform and customer admin console at least once a year, and after any major architectural change."
@@ -1129,63 +1036,48 @@
       "claims_checked": [
         {
           "claim": "Critical vulnerabilities are fixed within 7 days of identification.",
-          "covered_fact": "Critical: 7 days",
-          "topic": "same_topic",
-          "note": "The claim states the 7-day remediation timeline for Critical vulnerabilities, matching an expected fact and directly answering the question about fix timelines.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 681,
-            "output_tokens": 81
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMvYUwPTpDQfpejvQE, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "High vulnerabilities are fixed within 30 days of identification.",
-          "covered_fact": "High: 30 days",
-          "topic": "same_topic",
-          "note": "The claim states the 30-day fix timeline for High vulnerabilities, which matches an expected fact and is about the timelines asked for.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 679,
-            "output_tokens": 74
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMwTnwtEsbLGf49mzf, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Medium vulnerabilities are fixed within 90 days of identification.",
-          "covered_fact": "Medium: 90 days",
-          "topic": "same_topic",
-          "note": "The claim states the 90-day Medium remediation timeline, which matches an expected fact and is about the timelines asked for.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 681,
-            "output_tokens": 71
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMwbjcveqJpPfqANJV, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Low vulnerabilities are handled at the discretion of the system owner.",
-          "covered_fact": "Low: at the system owner's discretion",
-          "topic": "same_topic",
-          "note": "The claim states the expected fact that Low vulnerabilities are at the system owner's discretion, which is about the fixing timeline asked for.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 681,
-            "output_tokens": 81
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMwot7XqveUzPTUeAg, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Any exception to these timelines must be approved by the Head of Security and recorded in the risk register.",
-          "covered_fact": "Exceptions must be approved by the Head of Security and recorded in the risk register",
-          "topic": "same_topic",
-          "note": "The claim states the exception approval and recording requirement, which is an expected fact and concerns exceptions to the fixing timelines the question asks about.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 688,
-            "output_tokens": 95
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMwneJeqWCwZPzQ374, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "We fix Critical vulnerabilities within 7 days, High vulnerabilities within 30 days and Medium vulnerabilities within 90 days, counted from the date they are identified. Low vulnerabilities are handled at the discretion of the system owner. Any exception to these timelines must be approved by our Head of Security and recorded in our risk register."
@@ -1204,11 +1096,11 @@
         {
           "fact": "TLS 1.2 or higher over public networks",
           "verdict": "present",
-          "sentence": "Yes. All data in transit over public networks is encrypted using TLS 1.2 or higher, and TLS 1.0 and 1.1 are disabled on all public endpoints.",
+          "sentence": "All data in transit over public networks is encrypted using TLS 1.2 or higher, and TLS 1.0 and 1.1 are disabled on all public endpoints.",
           "error": null,
           "usage": {
             "input_tokens": 673,
-            "output_tokens": 75
+            "output_tokens": 71
           }
         },
         {
@@ -1235,39 +1127,30 @@
       "claims_checked": [
         {
           "claim": "All data in transit over public networks is encrypted using TLS 1.2 or higher.",
-          "covered_fact": "TLS 1.2 or higher over public networks",
-          "topic": "same_topic",
-          "note": "The claim states that data over public networks uses TLS 1.2 or higher, matching the first expected fact.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 645,
-            "output_tokens": 73
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMxSqKq9QT9MDk4WMh, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "TLS 1.0 and 1.1 are disabled on all public endpoints.",
-          "covered_fact": "TLS 1.0 and 1.1 disabled",
-          "topic": "same_topic",
-          "note": "The claim states TLS 1.0 and 1.1 are disabled, matching the expected fact about legacy protocol versions in transit encryption.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 644,
-            "output_tokens": 88
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMxiTCWmwQ9NXFmjmm, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Traffic between internal services within the production environment is also encrypted with TLS.",
-          "covered_fact": "Traffic between internal services within the production environment also encrypted",
-          "topic": "same_topic",
-          "note": "The claim states internal production service traffic is encrypted, matching the third expected fact and the question about encryption in transit.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 642,
-            "output_tokens": 79
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMy6GnFJnYCpqNfSX1, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "Yes. All data in transit over public networks is encrypted using TLS 1.2 or higher, and TLS 1.0 and 1.1 are disabled on all public endpoints. Traffic between internal services within the production environment is also encrypted with TLS."
@@ -1317,39 +1200,30 @@
       "claims_checked": [
         {
           "claim": "By default, conversation transcripts are retained for 90 days from the date of the conversation and then deleted automatically.",
-          "covered_fact": "Default retention: 90 days",
-          "topic": "same_topic",
-          "note": "The claim states the 90-day default retention period, matching the first expected fact, and it is about the retention question asked.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 660,
-            "output_tokens": 68
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMy9zhYtG3PzuqsNst, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Customers can configure the transcript retention period to any value between 30 and 365 days in the admin console.",
-          "covered_fact": "Customers can set 30 to 365 days in the admin console",
-          "topic": "same_topic",
-          "note": "The claim states that customers can configure retention between 30 and 365 days in the admin console, matching the expected fact about configurability.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 656,
-            "output_tokens": 82
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMyc2rCDQPSG5WorpF, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "Customers can delete individual transcripts at any time.",
-          "covered_fact": "Customers can delete individual transcripts at any time",
-          "topic": "same_topic",
-          "note": "The claim states the expected fact about customers deleting individual transcripts at any time, which is about the retention control the question asks about.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 641,
-            "output_tokens": 78
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMyqfmn7UfAzrPBRcL, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "By default, we retain chatbot conversation transcripts for 90 days from the date of the conversation, and then delete them automatically. You can change this: in the admin console you can set a retention period between 30 and 365 days. You can also delete individual transcripts at any time."
@@ -1387,39 +1261,33 @@
         },
         {
           "fact": "The notification includes the nature of the breach, the data affected and the steps taken",
-          "verdict": "partly",
-          "sentence": "We will notify your designated security contact within 48 hours of confirming a data breach affecting your data, and we will send updates at least every 24 hours until the incident is resolved.",
+          "verdict": "missing",
+          "sentence": "",
           "error": null,
           "usage": {
             "input_tokens": 652,
-            "output_tokens": 71
+            "output_tokens": 18
           }
         }
       ],
       "claims_checked": [
         {
           "claim": "SuperFiction will notify the customer's designated security contact within 48 hours of confirming a data breach affecting the customer's data.",
-          "covered_fact": "Within 48 hours of confirming the breach",
-          "topic": "same_topic",
-          "note": "The claim states the 48-hour notification window after breach confirmation, matching the expected fact about timing of notification.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 670,
-            "output_tokens": 74
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMzGDX76r6uSUMuMPX, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         },
         {
           "claim": "SuperFiction will send updates at least every 24 hours until the incident is resolved.",
-          "covered_fact": "Updates at least every 24 hours until resolved",
-          "topic": "same_topic",
-          "note": "The claim states the 24-hour update cadence until resolution, matching the expected fact about breach notification timing.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 656,
-            "output_tokens": 74
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMzGDs71FNaHKMk62e, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "We will notify your designated security contact within 48 hours of confirming a data breach affecting your data, and we will send updates at least every 24 hours until the incident is resolved."
@@ -1449,15 +1317,12 @@
       "claims_checked": [
         {
           "claim": "Where passwords are used, SuperFiction requires a minimum password length of 14 characters.",
-          "covered_fact": "At least 14 characters",
-          "topic": "same_topic",
-          "note": "The claim states the 14-character minimum password length, which is exactly what the question asks about.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 598,
-            "output_tokens": 59
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMzufcnMfcJ6uKCrVQ, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "Where passwords are used, we require a minimum length of 14 characters."
@@ -1487,15 +1352,12 @@
       "claims_checked": [
         {
           "claim": "Sessions in the customer admin console time out after 15 minutes of inactivity.",
-          "covered_fact": "15 minutes",
-          "topic": "same_topic",
-          "note": "The claim states the 15-minute inactivity timeout for the admin console, matching the expected fact and the question's topic.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 610,
-            "output_tokens": 67
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfMzydVwEmqaz8BabAs, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "Sessions in our customer admin console time out after 15 minutes of inactivity."
@@ -1525,15 +1387,12 @@
       "claims_checked": [
         {
           "claim": "A written post-mortem is completed within 10 business days of resolving every SEV1 and SEV2 incident.",
-          "covered_fact": "Within 10 business days of resolving the incident",
-          "topic": "same_topic",
-          "note": "The claim states the same timeline (10 business days after resolution) for SEV1 and SEV2 post-mortems, matching the expected fact.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 630,
-            "output_tokens": 84
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfN1NweJQNcUQSfjagb, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "We complete a written post-mortem within 10 business days of resolving every SEV1 and SEV2 incident."
@@ -1563,15 +1422,12 @@
       "claims_checked": [
         {
           "claim": "The incident response team runs a tabletop exercise at least once a year.",
-          "covered_fact": "At least annually",
-          "topic": "same_topic",
-          "note": "The claim states the team runs a tabletop exercise at least once a year, matching the expected fact about frequency.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 596,
-            "output_tokens": 63
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfN1XsZCchKACoFhXFd, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "Our incident response team runs a tabletop exercise at least once a year."
@@ -1611,15 +1467,12 @@
       "claims_checked": [
         {
           "claim": "Each request sent to a model provider includes at most the last 20 conversation turns.",
-          "covered_fact": "Limited to the last 20 conversation turns",
-          "topic": "same_topic",
-          "note": "The claim states the 20-turn cap on conversation history sent per request, which is exactly what the question asks about.",
-          "extra": false,
-          "error": null,
-          "usage": {
-            "input_tokens": 623,
-            "output_tokens": 73
-          }
+          "covered_fact": null,
+          "topic": "error",
+          "note": "",
+          "extra": null,
+          "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiNfN2CJT5FJQoXHWeGPN, path: /v1/messages, type: invalid_request_error)",
+          "usage": {}
         }
       ],
       "answer": "Each request we send to a model provider includes at most the last 20 conversation turns."

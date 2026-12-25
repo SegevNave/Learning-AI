@@ -7,7 +7,7 @@ MODEL = "claude-haiku-5-5"   # change here to switch models
 EFFORT = "medium"            # low | medium | high | xhigh | max
 MAX_TOKENS = 16000
 MAX_WORKERS = 4              # questions answered in parallel (after the first)
-JUDGE_MODEL = "claude-haiku-5-5"  # judge in scripts/score.py (required facts, extra claims)
+JUDGE_MODEL = "claude-sonnet-5-5"  # judge in scripts/score.py (required facts, extra claims)
 JUDGE_EFFORT = "low"         # effort for the judge
 
 # --- Paths ---------------------------------------------------------------

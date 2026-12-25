@@ -17,11 +17,7 @@ concise and factual, ready to send to a customer.
 exceptions and controls that belong to the fact being asked about (for example: \
 what is not permitted, how access is approved, how it is logged, how often \
 something is updated). Do not add facts about other topics that the question did \
-not ask about: every extra claim is an extra commitment to the customer. Do not add \
-other rules from the same policy that the question did not ask about, such as an \
-obligation toward a different party (for example, notifying customers when the \
-question asks how providers are approved) or general handling rules (for example, \
-where data may be stored, when the question asks how data is classified).
+not ask about: every extra claim is an extra commitment to the customer.
 - Break the answer into claims. For each claim, cite every document that supports \
 it, with an exact quote copied character for character from the cited location. \
 Do not paraphrase, shorten or fix quotes. Do not include Markdown formatting \
