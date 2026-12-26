@@ -18,9 +18,9 @@ sys.path.insert(0, str(PROJECT / "src"))
 sys.path.insert(0, str(PROJECT / "scripts"))
 
 import config  # noqa: E402
-from pipeline_v2 import ClaimOutput, assemble, check_claim  # noqa: E402
+from pipeline_v2 import ClaimOutput, assemble, check_claim, handle_completeness  # noqa: E402
 from retrieval import Index, build_chunks  # noqa: E402
-from schemas_v2 import AnswerDraft, build_sources_model  # noqa: E402
+from schemas_v2 import AnswerDraft, build_completeness_model, build_sources_model  # noqa: E402
 from score import parse_expected_sources, retrieval_recall  # noqa: E402
 from sources import load_sources  # noqa: E402
 from verify import normalize, normalize_location  # noqa: E402
@@ -253,6 +253,93 @@ class TestStep2Handling(unittest.TestCase):
         self.assertEqual(r.answer, config.ERROR_ANSWER)
         self.assertEqual(len(r.claims_discarded), 2)
         self.assertTrue(any("source-finding call failed" in g for g in r.gaps))
+
+
+QUOTE_ADMIN = "Administrative access is performed through separate named admin accounts, never shared accounts."
+
+
+def _missing(*facts):
+    """A parsed CompletenessCheck: facts are (fact, document, location, quote)."""
+    model = build_completeness_model(list(DOCS))
+    return model.model_validate({"missing": [
+        {"fact": f, "question_part": "part", "citation": {"document": d, "location": l, "quote": q}}
+        for f, d, l, q in facts]})
+
+
+class TestCompletenessHandling(unittest.TestCase):
+    def test_empty_list(self):
+        self.assertEqual(handle_completeness(_missing(), DOCS), ([], []))
+
+    def test_error_means_nothing_added(self):
+        self.assertEqual(handle_completeness(None, DOCS), ([], []))
+
+    def test_verified_fact_is_added_and_failed_fact_dropped(self):
+        added, dropped = handle_completeness(_missing(
+            ("We use named admin accounts.", ACCESS, "5.1", QUOTE_ADMIN),
+            ("We keep backups for 60 days.", BACKUP, "4.1", "retained for 60 days")), DOCS)
+        self.assertEqual([a.fact for a in added], ["We use named admin accounts."])
+        self.assertTrue(added[0].citation.found and added[0].citation.in_location)
+        self.assertEqual(len(dropped), 1)
+        self.assertEqual(dropped[0]["fact"], "We keep backups for 60 days.")
+        self.assertFalse(dropped[0]["citation"]["found"])
+
+    def test_wrong_document_is_corrected(self):
+        added, _ = handle_completeness(_missing(("We use named admin accounts.", BACKUP, "5.1", QUOTE_ADMIN)), DOCS)
+        self.assertEqual(added[0].citation.document, ACCESS)
+        self.assertTrue(added[0].citation.citation_corrected)
+
+    def _added_output(self, step2_sources):
+        c = handle_completeness(_missing(("We use named admin accounts.", ACCESS, "5.1", QUOTE_ADMIN)), DOCS)[0][0]
+        out = _out(c.fact, step2_sources)
+        out.added_by, out.seed_citation, out.question_part = "completeness_check", c.citation, c.question_part
+        return out
+
+    def test_added_claim_keeps_its_citation_without_duplicates(self):
+        out = self._added_output(_sources([_cite(ACCESS, "5.1", "separate named admin accounts")]))
+        claim, strength, _ = check_claim(3, out, DOCS)
+        self.assertEqual(len(claim["supporting"]), 1)       # same location: counted once
+        self.assertEqual(strength, "medium")
+        self.assertEqual(claim["added_by"], "completeness_check")
+        self.assertEqual(claim["question_part"], "part")
+
+    def test_added_claim_can_get_a_second_source_or_a_contradiction(self):
+        two = self._added_output(_sources([_cite(BACKUP, "4.1", QUOTE_POLICY)]))
+        self.assertEqual(check_claim(1, two, DOCS)[1], "strong")
+        contra = self._added_output(_sources([], [_cite(BACKUP, "4.1", QUOTE_POLICY)]))
+        self.assertEqual(check_claim(1, contra, DOCS)[1], "weak")
+
+    def test_assemble_appends_sentence_and_gap_line(self):
+        draft = AnswerDraft(understanding="u", no_source_found=False, answer="No standing access.",
+                            claims=[{"text": "c0"}], gaps=[])
+        outs = [_out("c0", _sources([_cite(BACKUP, "4.1", QUOTE_POLICY), _cite(PAST, "Q14", QUOTE_PAST)])),
+                self._added_output(_sources())]
+        record = {"called": True, "usage": {"input_tokens": 1000, "output_tokens": 50},
+                  "error": None, "added": [], "dropped": []}
+        r = assemble("12", "q?", draft, {"input_tokens": 10}, None, outs, DOCS, completeness=record)
+        self.assertEqual(r.answer, "No standing access. We use named admin accounts.")
+        self.assertIn(f"Added by the completeness check: We use named admin accounts. ({ACCESS} §5.1)", r.gaps)
+        self.assertEqual(r.strength, "medium")              # the added single-source claim is the weakest
+        self.assertEqual(r.calls, 4)                        # answer + 2 source calls + completeness
+        self.assertEqual(r.usage["input_tokens"], 10 + 200 + 1000)
+        self.assertEqual(r.step_usage["completeness"]["output_tokens"], 50)
+        self.assertEqual(r.claims[1]["added_by"], "completeness_check")
+        self.assertNotIn("added_by", r.claims[0])
+
+    def test_completeness_error_keeps_answer_and_reports_it(self):
+        draft = AnswerDraft(understanding="u", no_source_found=False, answer="A.", claims=[{"text": "c0"}], gaps=[])
+        outs = [_out("c0", _sources([_cite(BACKUP, "4.1", QUOTE_POLICY)]))]
+        r = assemble("7", "q?", draft, {}, None, outs, DOCS,
+                     completeness={"called": True, "usage": {}, "error": "API error 500: x", "added": [], "dropped": []})
+        self.assertEqual(r.answer, "A.")
+        self.assertEqual(r.strength, "medium")
+        self.assertTrue(any("completeness check failed" in g for g in r.gaps))
+
+    def test_v2_without_completeness_is_unchanged(self):
+        draft = AnswerDraft(understanding="u", no_source_found=False, answer="A.", claims=[{"text": "c0"}], gaps=[])
+        r = assemble("7", "q?", draft, {}, None, [_out("c0", _sources([_cite(BACKUP, "4.1", QUOTE_POLICY)]))], DOCS)
+        self.assertIsNone(r.completeness)
+        self.assertNotIn("completeness", r.step_usage)
+        self.assertEqual(r.calls, 2)
 
 
 class TestRetrievalRecall(unittest.TestCase):

@@ -15,6 +15,7 @@ EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"   # local sentence-transformers model
 RETRIEVAL_TOP_K = 8          # chunks retrieved per claim
 V2_SOURCES_EFFORT = "medium"  # effort for the per-claim source-finding call
 V2_SOURCES_MAX_TOKENS = 8000
+V2_COMPLETENESS_EFFORT = "medium"  # effort for the completeness check (pipeline v2.1)
 V2_CLAIM_WORKERS = 8         # source-finding calls in parallel (across all questions)
 
 # --- Paths ---------------------------------------------------------------

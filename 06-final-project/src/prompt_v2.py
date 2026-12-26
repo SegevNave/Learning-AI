@@ -88,3 +88,40 @@ def render_chunks(chunks: list[Chunk]) -> str:
 def build_sources_message(question: str, claim: str, chunks: list[Chunk]) -> str:
     return (f"<question>\n{question}\n</question>\n\n<claim>\n{claim}\n</claim>\n\n"
             f"<excerpts>\n{render_chunks(chunks)}\n</excerpts>")
+
+
+# Step 3 (v2.1): one completeness check per question, over the chunks already retrieved.
+COMPLETENESS_INSTRUCTIONS = """\
+You check a draft answer to a customer's security questionnaire question for \
+completeness. The answer is written by SuperFiction Ltd. You get the question, the \
+draft answer, its claims, and source excerpts: sections of the company's current \
+security policies and answers from a security questionnaire the company answered \
+in the past. Each excerpt has its document name, date and location.
+
+List the facts stated in the excerpts that the answer is missing. A fact is missing \
+only if:
+- it is a condition, limit, exception or control of something the question asks \
+about, or
+- it answers a part of the question that the answer does not cover.
+
+Another rule is not missing if the question did not ask about it, even if it is in \
+the same policy or the same section as a fact the answer uses. A fact the answer \
+already states, in any wording, is not missing. If excerpts disagree, use the most \
+recent document. If nothing is missing, return an empty list.
+
+For each missing fact:
+- fact: one sentence to add to the answer, written as SuperFiction in the first \
+person plural ("We ..."), stating only that fact.
+- question_part: the part of the question this fact answers.
+- citation: document and location copied exactly from the excerpt's attributes, \
+and a quote copied exactly, character for character, from that excerpt. Do not \
+paraphrase, shorten or fix the quote. Do not include Markdown formatting characters \
+such as ** or | in it.
+"""
+
+
+def build_completeness_message(question: str, answer: str, claims: list[str],
+                               chunks: list[Chunk]) -> str:
+    claim_lines = "\n".join(f"- {c}" for c in claims)
+    return (f"<question>\n{question}\n</question>\n\n<answer>\n{answer}\n</answer>\n\n"
+            f"<claims>\n{claim_lines}\n</claims>\n\n<excerpts>\n{render_chunks(chunks)}\n</excerpts>")

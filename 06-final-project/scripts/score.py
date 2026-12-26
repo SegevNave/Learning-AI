@@ -198,7 +198,7 @@ def score(results_path: Path, expected: dict[str, dict], use_judge: bool = True,
           extras: bool = False, judge_model: str = config.JUDGE_MODEL) -> dict:
     data = json.loads(results_path.read_text())
     results = {str(r["id"]).strip(): r for r in data["results"]}
-    is_v2 = data.get("pipeline") == "v2"
+    is_v2 = str(data.get("pipeline", "")).startswith("v2")
 
     # Judge every (question, fact) pair, in parallel.
     jobs = []

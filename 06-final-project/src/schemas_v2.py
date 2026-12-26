@@ -42,3 +42,24 @@ def build_sources_model(document_names: list[str]) -> type[BaseModel]:
                         "fewer details, is not a contradiction. Empty if none.")
 
     return ClaimSources
+
+
+def build_completeness_model(document_names: list[str]) -> type[BaseModel]:
+    """Step 3 (v2.1): facts the answer is missing, each with one citation."""
+    DocumentName = Literal[tuple(document_names)]  # type: ignore[valid-type]
+
+    class Citation(BaseModel):
+        document: DocumentName = Field(description="The excerpt's document name.")
+        location: str = Field(description="The excerpt's location, copied exactly.")
+        quote: str = Field(description="Text copied exactly, character for character, from the "
+                                       "excerpt. Short: one sentence or phrase.")
+
+    class MissingFact(BaseModel):
+        fact: str = Field(description="One sentence to add to the answer, in the first person plural.")
+        question_part: str = Field(description="The part of the question this fact answers.")
+        citation: Citation
+
+    class CompletenessCheck(BaseModel):
+        missing: list[MissingFact] = Field(description="Facts the answer is missing. Empty if none.")
+
+    return CompletenessCheck
