@@ -7,13 +7,21 @@ MODEL = "claude-haiku-5-5"   # change here to switch models
 EFFORT = "medium"            # low | medium | high | xhigh | max
 MAX_TOKENS = 16000
 MAX_WORKERS = 4              # questions answered in parallel (after the first)
-JUDGE_MODEL = "claude-sonnet-5-5"  # judge in scripts/score.py (required facts, extra claims)
+JUDGE_MODEL = "claude-haiku-5-5"  # judge in scripts/score.py (required facts, extra claims)
 JUDGE_EFFORT = "low"         # effort for the judge
+
+# --- Pipeline v2 (separate source-finding step per claim) ------------------
+EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"   # local sentence-transformers model
+RETRIEVAL_TOP_K = 8          # chunks retrieved per claim
+V2_SOURCES_EFFORT = "medium"  # effort for the per-claim source-finding call
+V2_SOURCES_MAX_TOKENS = 8000
+V2_CLAIM_WORKERS = 8         # source-finding calls in parallel (across all questions)
 
 # --- Paths ---------------------------------------------------------------
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 SOURCES_DIR = PROJECT_DIR / "data" / "sources"
 OUTPUT_DIR = PROJECT_DIR / "output"
+INDEX_CACHE_DIR = PROJECT_DIR / ".cache"   # embedding index (not in git)
 
 # --- Input ---------------------------------------------------------------
 # The input file must have exactly these headers, so the product can't be run

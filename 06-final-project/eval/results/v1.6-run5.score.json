@@ -1,0 +1,1688 @@
+{
+  "results_file": "06-final-project/eval/results/v1.6-run5.json",
+  "model": "claude-haiku-5-5",
+  "judge_model": "claude-haiku-5-5",
+  "strength_matches": 20,
+  "over_strong": 3,
+  "under_strong": 2,
+  "extras_checked": true,
+  "claims_total": 54,
+  "extra_claims": 7,
+  "extra_claims_other_topic": 4,
+  "extras_errors": 0,
+  "forbidden_found": 0,
+  "facts_present": 55,
+  "facts_total": 62,
+  "judge_errors": 0,
+  "judge_usage": {
+    "input_tokens": 77553,
+    "output_tokens": 7764
+  },
+  "total": 25,
+  "rows": [
+    {
+      "id": "1",
+      "expected_strength": "strong",
+      "actual_strength": "medium",
+      "strength_match": false,
+      "strength_direction": "under",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 2,
+      "facts_total": 2,
+      "judge": [
+        {
+          "fact": "4 levels: Public, Internal, Confidential, Restricted",
+          "verdict": "present",
+          "sentence": "We classify all SuperFiction data into one of four levels: Public, Internal, Confidential and Restricted.",
+          "error": null,
+          "usage": {
+            "input_tokens": 737,
+            "output_tokens": 52
+          }
+        },
+        {
+          "fact": "Customer chatbot conversation transcripts and end-user personal data = Restricted",
+          "verdict": "present",
+          "sentence": "Customer chatbot conversation transcripts and end-user personal data are classified as Restricted, our highest level.",
+          "error": null,
+          "usage": {
+            "input_tokens": 742,
+            "output_tokens": 52
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "SuperFiction classifies all of its data into one of four levels: Public, Internal, Confidential and Restricted.",
+          "covered_fact": "4 levels: Public, Internal, Confidential, Restricted",
+          "topic": "same_topic",
+          "note": "The claim states the four classification levels, which is exactly what the question asks about.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 662,
+            "output_tokens": 69
+          }
+        },
+        {
+          "claim": "Customer chatbot conversation transcripts and end-user personal data are classified as Restricted, the highest level.",
+          "covered_fact": "Customer chatbot conversation transcripts and end-user personal data = Restricted",
+          "topic": "same_topic",
+          "note": "The claim states that customer chatbot transcripts and end-user personal data are classified as Restricted, matching the expected fact about that classification.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 660,
+            "output_tokens": 94
+          }
+        },
+        {
+          "claim": "Restricted data may be stored only in Tier-1 systems and must not be copied to laptops, personal storage, email, chat tools or non-production environments.",
+          "covered_fact": null,
+          "topic": "same_topic",
+          "note": "The claim describes storage and handling restrictions for Restricted data, which relates to the question's regard to customer information, but it does not state either expected fact (the four levels or that customer chatbot transcripts/end-user personal data are Restricted).",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 673,
+            "output_tokens": 102
+          }
+        },
+        {
+          "claim": "If no classification level has been assigned to data, it is treated as Confidential.",
+          "covered_fact": null,
+          "topic": "same_topic",
+          "note": "The claim addresses the default handling of unclassified data, which concerns classification levels asked about, but it states neither the four levels nor the Restricted classification of customer data.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 648,
+            "output_tokens": 78
+          }
+        }
+      ],
+      "answer": "We classify all SuperFiction data into one of four levels: Public, Internal, Confidential and Restricted. Customer chatbot conversation transcripts and end-user personal data are classified as Restricted, our highest level. Restricted data may be stored only in our Tier-1 systems and must not be copied to laptops, personal storage, email, chat tools or non-production environments. If no level has been assigned to data, it is treated as Confidential."
+    },
+    {
+      "id": "2",
+      "expected_strength": "strong",
+      "actual_strength": "medium",
+      "strength_match": false,
+      "strength_direction": "under",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 2,
+      "facts_total": 2,
+      "judge": [
+        {
+          "fact": "MFA mandatory for all personnel on all systems",
+          "verdict": "present",
+          "sentence": "Yes. MFA is mandatory for all SuperFiction personnel on all systems, through Okta SSO.",
+          "error": null,
+          "usage": {
+            "input_tokens": 698,
+            "output_tokens": 53
+          }
+        },
+        {
+          "fact": "SMS-based MFA not permitted",
+          "verdict": "present",
+          "sentence": "SMS-based MFA is not permitted, and personnel with administrative access to Tier-1 systems must use FIDO2 hardware security keys.",
+          "error": null,
+          "usage": {
+            "input_tokens": 694,
+            "output_tokens": 64
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "MFA is mandatory for all SuperFiction personnel on all systems, through Okta SSO.",
+          "covered_fact": "MFA mandatory for all personnel on all systems",
+          "topic": "same_topic",
+          "note": "The claim states MFA is mandatory for all personnel on all systems, matching the first expected fact; the Okta detail is an extra specific but on the same topic.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 626,
+            "output_tokens": 91
+          }
+        },
+        {
+          "claim": "SMS-based MFA is not permitted, and personnel with administrative access to Tier-1 systems must use FIDO2 hardware security keys.",
+          "covered_fact": "SMS-based MFA not permitted",
+          "topic": "same_topic",
+          "note": "The claim states SMS-based MFA is not permitted, matching an expected fact, and the admin FIDO2 requirement concerns MFA controls asked about in the question.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 641,
+            "output_tokens": 91
+          }
+        },
+        {
+          "claim": "Customers who sign in to the admin console with email and password must also use MFA.",
+          "covered_fact": null,
+          "topic": "same_topic",
+          "note": "The claim concerns MFA for customers signing into the admin console, which is about the MFA question but does not state either expected fact about personnel or SMS-based MFA.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 617,
+            "output_tokens": 78
+          }
+        }
+      ],
+      "answer": "Yes. MFA is mandatory for all SuperFiction personnel on all systems, through Okta SSO. SMS-based MFA is not permitted, and personnel with administrative access to Tier-1 systems must use FIDO2 hardware security keys. Customers who sign in to the admin console with email and password must also use MFA."
+    },
+    {
+      "id": "3",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 3,
+      "facts_total": 3,
+      "judge": [
+        {
+          "fact": "Full-disk encryption (FileVault) on all company laptops",
+          "verdict": "present",
+          "sentence": "Yes. All company laptops are managed through Kandji and use full-disk encryption (FileVault).",
+          "error": null,
+          "usage": {
+            "input_tokens": 647,
+            "output_tokens": 50
+          }
+        },
+        {
+          "fact": "Laptops managed through Kandji",
+          "verdict": "present",
+          "sentence": "All company laptops are managed through Kandji and use full-disk encryption (FileVault).",
+          "error": null,
+          "usage": {
+            "input_tokens": 638,
+            "output_tokens": 46
+          }
+        },
+        {
+          "fact": "Unencrypted laptops cannot access company systems",
+          "verdict": "present",
+          "sentence": "Laptops that are not encrypted cannot access company systems.",
+          "error": null,
+          "usage": {
+            "input_tokens": 643,
+            "output_tokens": 36
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "All company laptops use full-disk encryption (FileVault).",
+          "covered_fact": "Full-disk encryption (FileVault) on all company laptops",
+          "topic": "same_topic",
+          "note": "The claim states that all company laptops use FileVault full-disk encryption, matching the first expected fact directly.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 643,
+            "output_tokens": 79
+          }
+        },
+        {
+          "claim": "Company laptops are managed through Kandji, and laptops that are not encrypted cannot access company systems.",
+          "covered_fact": "Laptops managed through Kandji",
+          "topic": "same_topic",
+          "note": "The claim states the Kandji management fact, which is about the platform the question asks about; it also mentions the unencrypted-access restriction, but only the Kandji fact is copied here as the primary covered fact.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 657,
+            "output_tokens": 100
+          }
+        }
+      ],
+      "answer": "Yes. All company laptops are managed through Kandji and use full-disk encryption (FileVault). Laptops that are not encrypted cannot access company systems."
+    },
+    {
+      "id": "4",
+      "expected_strength": "none",
+      "actual_strength": "none",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": false,
+      "facts_present": 0,
+      "facts_total": 0,
+      "judge": [],
+      "claims_checked": [],
+      "answer": "No source found – needs human review"
+    },
+    {
+      "id": "5",
+      "expected_strength": "none",
+      "actual_strength": "none",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": false,
+      "facts_present": 0,
+      "facts_total": 0,
+      "judge": [],
+      "claims_checked": [],
+      "answer": "No source found – needs human review"
+    },
+    {
+      "id": "6",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 1,
+      "facts_total": 2,
+      "judge": [
+        {
+          "fact": "35 days",
+          "verdict": "present",
+          "sentence": "Backups of our Tier-1 systems are retained for 35 days and are then deleted automatically.",
+          "error": null,
+          "usage": {
+            "input_tokens": 610,
+            "output_tokens": 48
+          }
+        },
+        {
+          "fact": "Backups of systems other than Tier-1 systems are made at the discretion of their system owners",
+          "verdict": "missing",
+          "sentence": "",
+          "error": null,
+          "usage": {
+            "input_tokens": 635,
+            "output_tokens": 18
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "Backups of Tier-1 systems are retained for 35 days and are then deleted automatically.",
+          "covered_fact": "35 days",
+          "topic": "same_topic",
+          "note": "The claim states the 35-day backup retention period for Tier-1 systems, which directly answers how long backups are retained.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 625,
+            "output_tokens": 65
+          }
+        }
+      ],
+      "answer": "Backups of our Tier-1 systems are retained for 35 days and are then deleted automatically."
+    },
+    {
+      "id": "7",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 2,
+      "facts_total": 2,
+      "judge": [
+        {
+          "fact": "Production data deleted within 30 days",
+          "verdict": "present",
+          "sentence": "When your contract ends, we delete all of your data from production systems within 30 days.",
+          "error": null,
+          "usage": {
+            "input_tokens": 654,
+            "output_tokens": 41
+          }
+        },
+        {
+          "fact": "Data in backups expires within 35 days",
+          "verdict": "present",
+          "sentence": "Data held in backups is deleted automatically when the backup retention period expires, which is 35 days for backups of our Tier-1 systems.",
+          "error": null,
+          "usage": {
+            "input_tokens": 655,
+            "output_tokens": 60
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "When a customer contract ends, all of the customer's data is deleted from production systems within 30 days.",
+          "covered_fact": "Production data deleted within 30 days",
+          "topic": "same_topic",
+          "note": "The claim states production data deletion within 30 days after contract end, matching the first expected fact and the question's topic of data deletion timing.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 634,
+            "output_tokens": 77
+          }
+        },
+        {
+          "claim": "Data held in backups expires and is deleted automatically after the 35-day backup retention period.",
+          "covered_fact": "Data in backups expires within 35 days",
+          "topic": "same_topic",
+          "note": "The claim states backup data expires and is deleted after the 35-day retention period, matching the expected backup fact and the question's topic of deletion timing.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 632,
+            "output_tokens": 83
+          }
+        }
+      ],
+      "answer": "When your contract ends, we delete all of your data from production systems within 30 days. Data held in backups is deleted automatically when the backup retention period expires, which is 35 days for backups of our Tier-1 systems."
+    },
+    {
+      "id": "8",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 3,
+      "facts_total": 3,
+      "judge": [
+        {
+          "fact": "FIDO2 hardware security keys (YubiKey)",
+          "verdict": "present",
+          "sentence": "Personnel with administrative access to our Tier-1 systems must use FIDO2 hardware security keys (YubiKey).",
+          "error": null,
+          "usage": {
+            "input_tokens": 687,
+            "output_tokens": 58
+          }
+        },
+        {
+          "fact": "Required for administrators of Tier-1 systems",
+          "verdict": "present",
+          "sentence": "Personnel with administrative access to our Tier-1 systems must use FIDO2 hardware security keys (YubiKey).",
+          "error": null,
+          "usage": {
+            "input_tokens": 683,
+            "output_tokens": 58
+          }
+        },
+        {
+          "fact": "Tier-1 systems: production chatbot platform, transcript store, LLM gateway, customer admin console, Okta",
+          "verdict": "present",
+          "sentence": "Our Tier-1 systems are the production chatbot platform, the transcript store, the LLM gateway service, the customer admin console and the identity provider (Okta).",
+          "error": null,
+          "usage": {
+            "input_tokens": 706,
+            "output_tokens": 70
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "Personnel with administrative access to our Tier-1 systems must use FIDO2 hardware security keys (YubiKey).",
+          "covered_fact": "Required for administrators of Tier-1 systems",
+          "topic": "same_topic",
+          "note": "The claim states that administrators of Tier-1 systems must use FIDO2 hardware security keys, matching the expected fact about who needs the keys.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 685,
+            "output_tokens": 87
+          }
+        },
+        {
+          "claim": "Our Tier-1 systems are the production chatbot platform, the transcript store, the LLM gateway service, the customer admin console and the identity provider (Okta).",
+          "covered_fact": "Tier-1 systems: production chatbot platform, transcript store, LLM gateway, customer admin console, Okta",
+          "topic": "same_topic",
+          "note": "The claim lists the Tier-1 systems exactly as the expected fact does, answering which systems the hardware key requirement applies to.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 697,
+            "output_tokens": 105
+          }
+        }
+      ],
+      "answer": "Personnel with administrative access to our Tier-1 systems must use FIDO2 hardware security keys (YubiKey). Our Tier-1 systems are the production chatbot platform, the transcript store, the LLM gateway service, the customer admin console and the identity provider (Okta)."
+    },
+    {
+      "id": "9",
+      "expected_strength": "strong",
+      "actual_strength": "strong",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 3,
+      "facts_total": 5,
+      "judge": [
+        {
+          "fact": "Access limited to the Support Tier 2 and SRE roles",
+          "verdict": "present",
+          "sentence": "Only personnel in the Support Tier 2 and SRE roles can access customer chatbot transcripts.",
+          "error": null,
+          "usage": {
+            "input_tokens": 764,
+            "output_tokens": 51
+          }
+        },
+        {
+          "fact": "Each access must be linked to a support ticket or an active incident",
+          "verdict": "present",
+          "sentence": "Each access must be linked to a customer support ticket or an active incident and is recorded in an audit log, and on request we can provide a report of our personnel's access to your transcripts.",
+          "error": null,
+          "usage": {
+            "input_tokens": 762,
+            "output_tokens": 71
+          }
+        },
+        {
+          "fact": "Every access is recorded in an audit log",
+          "verdict": "partly",
+          "sentence": "Each access must be linked to a customer support ticket or an active incident and is recorded in an audit log, and on request we can provide a report of our personnel's access to your transcripts.",
+          "error": null,
+          "usage": {
+            "input_tokens": 756,
+            "output_tokens": 72
+          }
+        },
+        {
+          "fact": "Transcripts encrypted at rest with AES-256",
+          "verdict": "present",
+          "sentence": "Transcripts are classified as Restricted, our highest data classification, and all Restricted data is encrypted at rest using AES-256.",
+          "error": null,
+          "usage": {
+            "input_tokens": 761,
+            "output_tokens": 59
+          }
+        },
+        {
+          "fact": "Encryption keys managed in AWS KMS; all key usage logged in AWS CloudTrail",
+          "verdict": "partly",
+          "sentence": "Encryption keys are managed in AWS KMS, and customer-managed keys are rotated automatically every 12 months.",
+          "error": null,
+          "usage": {
+            "input_tokens": 776,
+            "output_tokens": 56
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "Only personnel in the Support Tier 2 and SRE roles can access customer chatbot transcripts.",
+          "covered_fact": "Access limited to the Support Tier 2 and SRE roles",
+          "topic": "same_topic",
+          "note": "The claim states the same access restriction to Support Tier 2 and SRE roles that the expected fact describes.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 721,
+            "output_tokens": 79
+          }
+        },
+        {
+          "claim": "Each access to customer chatbot transcripts must be linked to a customer support ticket or an active incident and is recorded in an audit log.",
+          "covered_fact": "Each access must be linked to a support ticket or an active incident",
+          "topic": "same_topic",
+          "note": "The claim states the ticket/incident linkage requirement for access, which is a condition on access the question asks about; it also mentions audit logging, matching another expected fact, but the claim maps to the single best fact here.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 729,
+            "output_tokens": 108
+          }
+        },
+        {
+          "claim": "On request, we can provide a customer with a report of our personnel's access to its transcripts.",
+          "covered_fact": null,
+          "topic": "other_topic",
+          "note": "The claim offers customer access reports, which is not one of the listed facts about who can access transcripts or how they are encrypted; it is related to access but not stated in the expected facts.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 714,
+            "output_tokens": 80
+          }
+        },
+        {
+          "claim": "Customer chatbot transcripts are classified as Restricted, our highest data classification level.",
+          "covered_fact": null,
+          "topic": "other_topic",
+          "note": "The claim states a data classification label, which is not one of the expected facts about access roles, access conditions, audit logging, or encryption at rest.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 715,
+            "output_tokens": 70
+          }
+        },
+        {
+          "claim": "Customer chatbot transcripts are encrypted at rest using AES-256.",
+          "covered_fact": "Transcripts encrypted at rest with AES-256",
+          "topic": "same_topic",
+          "note": "The claim states transcripts are encrypted at rest with AES-256, matching the expected fact exactly and addressing the at-rest protection the question asked about.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 712,
+            "output_tokens": 91
+          }
+        },
+        {
+          "claim": "Encryption keys are managed in AWS KMS, and customer-managed keys are rotated automatically every 12 months.",
+          "covered_fact": "Encryption keys managed in AWS KMS; all key usage logged in AWS CloudTrail",
+          "topic": "same_topic",
+          "note": "The claim states the expected fact that keys are managed in AWS KMS, and adds a key rotation control that is within the at-rest protection the question asks about.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 725,
+            "output_tokens": 105
+          }
+        }
+      ],
+      "answer": "Only personnel in the Support Tier 2 and SRE roles can access customer chatbot transcripts. Each access must be linked to a customer support ticket or an active incident and is recorded in an audit log, and on request we can provide a report of our personnel's access to your transcripts. Transcripts are classified as Restricted, our highest data classification, and all Restricted data is encrypted at rest using AES-256. Encryption keys are managed in AWS KMS, and customer-managed keys are rotated automatically every 12 months."
+    },
+    {
+      "id": "10",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 5,
+      "facts_total": 6,
+      "judge": [
+        {
+          "fact": "Customer data stored in AWS eu-west-1 (Ireland)",
+          "verdict": "present",
+          "sentence": "Customer data, including conversation transcripts, is stored in the AWS eu-west-1 (Ireland) region, with backups copied to eu-central-1 (Frankfurt).",
+          "error": null,
+          "usage": {
+            "input_tokens": 709,
+            "output_tokens": 76
+          }
+        },
+        {
+          "fact": "Backups stored in eu-central-1 (Frankfurt)",
+          "verdict": "present",
+          "sentence": "Customer data, including conversation transcripts, is stored in the AWS eu-west-1 (Ireland) region, with backups copied to eu-central-1 (Frankfurt).",
+          "error": null,
+          "usage": {
+            "input_tokens": 707,
+            "output_tokens": 76
+          }
+        },
+        {
+          "fact": "Customer data not stored outside the EU",
+          "verdict": "present",
+          "sentence": "Customer data is not stored outside the European Union.",
+          "error": null,
+          "usage": {
+            "input_tokens": 698,
+            "output_tokens": 32
+          }
+        },
+        {
+          "fact": "Customers notified at least 30 days before a new subprocessor processes their data",
+          "verdict": "present",
+          "sentence": "Yes, customers are notified at least 30 days before a new subprocessor begins processing their data, and may object during that period.",
+          "error": null,
+          "usage": {
+            "input_tokens": 709,
+            "output_tokens": 54
+          }
+        },
+        {
+          "fact": "Customers may object during that period",
+          "verdict": "present",
+          "sentence": "Yes, customers are notified at least 30 days before a new subprocessor begins processing their data, and may object during that period.",
+          "error": null,
+          "usage": {
+            "input_tokens": 694,
+            "output_tokens": 54
+          }
+        },
+        {
+          "fact": "Approved model providers are listed on the public subprocessor list",
+          "verdict": "missing",
+          "sentence": "",
+          "error": null,
+          "usage": {
+            "input_tokens": 704,
+            "output_tokens": 18
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "Customer data, including conversation transcripts, is stored in the AWS eu-west-1 (Ireland) region, with backups copied to eu-central-1 (Frankfurt).",
+          "covered_fact": "Customer data stored in AWS eu-west-1 (Ireland)",
+          "topic": "same_topic",
+          "note": "The claim states the primary storage region for customer data, which is what the question asks about, and it matches an expected fact (it also mentions backups, which is a separate expected fact).",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 754,
+            "output_tokens": 101
+          }
+        },
+        {
+          "claim": "Customer data is not stored outside the European Union.",
+          "covered_fact": "Customer data not stored outside the EU",
+          "topic": "same_topic",
+          "note": "The claim states that customer data is not stored outside the EU, which directly answers the data storage location part of the question.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 711,
+            "output_tokens": 70
+          }
+        },
+        {
+          "claim": "Customers are notified at least 30 days before a new subprocessor begins processing their data, and may object during that period.",
+          "covered_fact": "Customers notified at least 30 days before a new subprocessor processes their data",
+          "topic": "same_topic",
+          "note": "The claim states the 30-day advance notice for new subprocessors, which is exactly what the question asks about; it also mentions the objection right, which is a separate expected fact but on the same topic.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 730,
+            "output_tokens": 107
+          }
+        }
+      ],
+      "answer": "Customer data, including conversation transcripts, is stored in the AWS eu-west-1 (Ireland) region, with backups copied to eu-central-1 (Frankfurt). Customer data is not stored outside the European Union. Yes, customers are notified at least 30 days before a new subprocessor begins processing their data, and may object during that period."
+    },
+    {
+      "id": "11",
+      "expected_strength": "strong",
+      "actual_strength": "strong",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 2,
+      "facts_total": 2,
+      "judge": [
+        {
+          "fact": "All access revoked within 4 hours of departure",
+          "verdict": "present",
+          "sentence": "When an employee leaves SuperFiction, all of their access is revoked within 4 hours of their departure, through automated deprovisioning in Okta.",
+          "error": null,
+          "usage": {
+            "input_tokens": 637,
+            "output_tokens": 64
+          }
+        },
+        {
+          "fact": "Revoked through automated deprovisioning in Okta",
+          "verdict": "present",
+          "sentence": "When an employee leaves SuperFiction, all of their access is revoked within 4 hours of their departure, through automated deprovisioning in Okta.",
+          "error": null,
+          "usage": {
+            "input_tokens": 640,
+            "output_tokens": 64
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "When an employee leaves SuperFiction, all of their access is revoked within 4 hours of their departure.",
+          "covered_fact": "All access revoked within 4 hours of departure",
+          "topic": "same_topic",
+          "note": "The claim states the 4-hour full access revocation timeline asked about in the question, matching the first expected fact.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 638,
+            "output_tokens": 73
+          }
+        },
+        {
+          "claim": "Access removal is carried out through automated deprovisioning in Okta.",
+          "covered_fact": "Revoked through automated deprovisioning in Okta",
+          "topic": "same_topic",
+          "note": "The claim states access removal happens via automated Okta deprovisioning, matching the second expected fact and addressing how access is cut off.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 627,
+            "output_tokens": 83
+          }
+        }
+      ],
+      "answer": "When an employee leaves SuperFiction, all of their access is revoked within 4 hours of their departure, through automated deprovisioning in Okta."
+    },
+    {
+      "id": "12",
+      "expected_strength": "medium",
+      "actual_strength": "strong",
+      "strength_match": false,
+      "strength_direction": "over",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 4,
+      "facts_total": 5,
+      "judge": [
+        {
+          "fact": "No standing access to production",
+          "verdict": "present",
+          "sentence": "No. Our engineers do not have standing access to the production environment.",
+          "error": null,
+          "usage": {
+            "input_tokens": 685,
+            "output_tokens": 36
+          }
+        },
+        {
+          "fact": "Access granted just-in-time through AWS IAM Identity Center, for at most 8 hours",
+          "verdict": "present",
+          "sentence": "Production access is granted just-in-time through AWS IAM Identity Center for a maximum of 8 hours, must be linked to a ticket, and is logged.",
+          "error": null,
+          "usage": {
+            "input_tokens": 709,
+            "output_tokens": 67
+          }
+        },
+        {
+          "fact": "Access must be linked to a ticket",
+          "verdict": "present",
+          "sentence": "Production access is granted just-in-time through AWS IAM Identity Center for a maximum of 8 hours, must be linked to a ticket, and is logged.",
+          "error": null,
+          "usage": {
+            "input_tokens": 690,
+            "output_tokens": 67
+          }
+        },
+        {
+          "fact": "Access is logged",
+          "verdict": "present",
+          "sentence": "Production access is granted just-in-time through AWS IAM Identity Center for a maximum of 8 hours, must be linked to a ticket, and is logged.",
+          "error": null,
+          "usage": {
+            "input_tokens": 684,
+            "output_tokens": 67
+          }
+        },
+        {
+          "fact": "Administrative access through separate named admin accounts; shared accounts are not used",
+          "verdict": "partly",
+          "sentence": "Personnel with administrative access to our Tier-1 systems must use FIDO2 hardware security keys.",
+          "error": null,
+          "usage": {
+            "input_tokens": 702,
+            "output_tokens": 52
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "Our engineers do not have standing (permanent) access to the production environment.",
+          "covered_fact": "No standing access to production",
+          "topic": "same_topic",
+          "note": "The claim states engineers lack standing permanent access to production, matching the first expected fact and the question's topic of permanent admin rights.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 677,
+            "output_tokens": 72
+          }
+        },
+        {
+          "claim": "Production access is granted just-in-time through AWS IAM Identity Center for a maximum of 8 hours, must be linked to a ticket, and is logged.",
+          "covered_fact": "Access granted just-in-time through AWS IAM Identity Center, for at most 8 hours",
+          "topic": "same_topic",
+          "note": "The claim states the just-in-time access via IAM Identity Center with an 8-hour maximum, which matches that expected fact and is about the question's subject of admin access.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 705,
+            "output_tokens": 107
+          }
+        },
+        {
+          "claim": "Personnel with administrative access to our Tier-1 systems must use FIDO2 hardware security keys.",
+          "covered_fact": null,
+          "topic": "other_topic",
+          "note": "The claim concerns FIDO2 hardware keys for Tier-1 admins, which is an authentication requirement not among the expected facts about standing access, JIT granting, or account sharing, and it is not about permanent admin rights in production.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 689,
+            "output_tokens": 101
+          }
+        }
+      ],
+      "answer": "No. Our engineers do not have standing access to the production environment. Production access is granted just-in-time through AWS IAM Identity Center for a maximum of 8 hours, must be linked to a ticket, and is logged. Personnel with administrative access to our Tier-1 systems must use FIDO2 hardware security keys."
+    },
+    {
+      "id": "13",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 3,
+      "facts_total": 3,
+      "judge": [
+        {
+          "fact": "Service restored within 12 hours (RTO)",
+          "verdict": "present",
+          "sentence": "For the production chatbot platform, our recovery time objective is 12 hours and our recovery point objective is 6 hours.",
+          "error": null,
+          "usage": {
+            "input_tokens": 663,
+            "output_tokens": 55
+          }
+        },
+        {
+          "fact": "Up to 6 hours of data may be lost (RPO)",
+          "verdict": "present",
+          "sentence": "For the production chatbot platform, our recovery time objective is 12 hours and our recovery point objective is 6 hours.",
+          "error": null,
+          "usage": {
+            "input_tokens": 667,
+            "output_tokens": 55
+          }
+        },
+        {
+          "fact": "Service restored in the secondary region, eu-central-1 (Frankfurt)",
+          "verdict": "present",
+          "sentence": "If our primary region becomes unavailable, we restore the service in eu-central-1 (Frankfurt).",
+          "error": null,
+          "usage": {
+            "input_tokens": 674,
+            "output_tokens": 52
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "If our primary region becomes unavailable, the service is restored in eu-central-1 (Frankfurt).",
+          "covered_fact": "Service restored in the secondary region, eu-central-1 (Frankfurt)",
+          "topic": "same_topic",
+          "note": "The claim states that service is restored in eu-central-1 (Frankfurt) after the primary region fails, matching the expected failover-region fact.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 685,
+            "output_tokens": 96
+          }
+        },
+        {
+          "claim": "For the production chatbot platform, our recovery time objective is 12 hours.",
+          "covered_fact": "Service restored within 12 hours (RTO)",
+          "topic": "same_topic",
+          "note": "The claim states the 12-hour recovery time objective, which matches the RTO fact and answers the question's downtime duration part.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 675,
+            "output_tokens": 79
+          }
+        },
+        {
+          "claim": "For the production chatbot platform, our recovery point objective is 6 hours.",
+          "covered_fact": "Up to 6 hours of data may be lost (RPO)",
+          "topic": "same_topic",
+          "note": "The claim states the 6-hour recovery point objective, which matches the RPO fact and is about the data loss the question asked about.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 675,
+            "output_tokens": 83
+          }
+        }
+      ],
+      "answer": "If our primary region becomes unavailable, we restore the service in eu-central-1 (Frankfurt). For the production chatbot platform, our recovery time objective is 12 hours and our recovery point objective is 6 hours."
+    },
+    {
+      "id": "14",
+      "expected_strength": "strong",
+      "actual_strength": "strong",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 2,
+      "facts_total": 2,
+      "judge": [
+        {
+          "fact": "Input filtering for known prompt injection patterns",
+          "verdict": "present",
+          "sentence": "All model requests pass through our LLM gateway, which applies input filtering for known prompt injection patterns and output filtering for leaked system prompts and personal data.",
+          "error": null,
+          "usage": {
+            "input_tokens": 645,
+            "output_tokens": 67
+          }
+        },
+        {
+          "fact": "Output filtering for leaked system prompts and personal data",
+          "verdict": "present",
+          "sentence": "Yes. All model requests pass through our LLM gateway, which applies input filtering for known prompt injection patterns and output filtering for leaked system prompts and personal data.",
+          "error": null,
+          "usage": {
+            "input_tokens": 647,
+            "output_tokens": 71
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "All model requests pass through the LLM gateway, which applies input filtering for known prompt injection patterns.",
+          "covered_fact": "Input filtering for known prompt injection patterns",
+          "topic": "same_topic",
+          "note": "The claim states that the gateway applies input filtering for known prompt injection patterns, matching the first expected fact and addressing the question's topic.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 644,
+            "output_tokens": 84
+          }
+        },
+        {
+          "claim": "The LLM gateway applies output filtering for leaked system prompts and personal data.",
+          "covered_fact": "Output filtering for leaked system prompts and personal data",
+          "topic": "same_topic",
+          "note": "The claim states the gateway applies output filtering for leaked system prompts and personal data, matching the expected output filtering fact exactly.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 637,
+            "output_tokens": 84
+          }
+        }
+      ],
+      "answer": "Yes. All model requests pass through our LLM gateway, which applies input filtering for known prompt injection patterns and output filtering for leaked system prompts and personal data."
+    },
+    {
+      "id": "15",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 1,
+      "facts_total": 1,
+      "judge": [
+        {
+          "fact": "possible only after a vendor risk assessment by the security team and approval by the Security Committee",
+          "verdict": "present",
+          "sentence": "We adopt a new model provider or access channel only after a vendor risk assessment by our security team and approval by our Security Committee.",
+          "error": null,
+          "usage": {
+            "input_tokens": 676,
+            "output_tokens": 56
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "A new model provider or access channel is adopted only after a vendor risk assessment by the security team and approval by the Security Committee.",
+          "covered_fact": "possible only after a vendor risk assessment by the security team and approval by the Security Committee",
+          "topic": "same_topic",
+          "note": "The claim states the same requirement: adoption only after a security team vendor risk assessment and Security Committee approval.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 635,
+            "output_tokens": 87
+          }
+        },
+        {
+          "claim": "Customers are notified at least 30 days before a new subprocessor begins processing their data, and may object during that period.",
+          "covered_fact": null,
+          "topic": "other_topic",
+          "note": "The claim concerns customer notification of new subprocessors, not the internal vendor risk assessment and Security Committee approval asked about in the question.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 630,
+            "output_tokens": 72
+          }
+        }
+      ],
+      "answer": "We adopt a new model provider or access channel only after a vendor risk assessment by our security team and approval by our Security Committee. Customers are notified at least 30 days before a new subprocessor begins processing their data, and may object during that period."
+    },
+    {
+      "id": "16",
+      "expected_strength": "strong",
+      "actual_strength": "strong",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 3,
+      "facts_total": 3,
+      "judge": [
+        {
+          "fact": "Performed by an independent external firm",
+          "verdict": "present",
+          "sentence": "We have penetration tests performed by an independent external firm.",
+          "error": null,
+          "usage": {
+            "input_tokens": 637,
+            "output_tokens": 34
+          }
+        },
+        {
+          "fact": "At least annually",
+          "verdict": "present",
+          "sentence": "The firm tests our production chatbot platform and customer admin console at least once a year, and after major architectural changes.",
+          "error": null,
+          "usage": {
+            "input_tokens": 631,
+            "output_tokens": 51
+          }
+        },
+        {
+          "fact": "Also after any major architectural change",
+          "verdict": "present",
+          "sentence": "The firm tests our production chatbot platform and customer admin console at least once a year, and after major architectural changes.",
+          "error": null,
+          "usage": {
+            "input_tokens": 636,
+            "output_tokens": 51
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "Penetration tests are performed by an independent external firm.",
+          "covered_fact": "Performed by an independent external firm",
+          "topic": "same_topic",
+          "note": "The claim states the expected fact that pen tests are performed by an independent external firm, which the question asks about (who performs it).",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 615,
+            "output_tokens": 73
+          }
+        },
+        {
+          "claim": "Penetration tests are performed at least once a year and after major architectural changes.",
+          "covered_fact": "At least annually",
+          "topic": "same_topic",
+          "note": "The claim states the annual testing frequency, which the question asks about; it also mentions post-architecture-change testing, but only one expected fact is cited here, so the claim is attributed to the annual frequency fact.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 621,
+            "output_tokens": 94
+          }
+        }
+      ],
+      "answer": "We have penetration tests performed by an independent external firm. The firm tests our production chatbot platform and customer admin console at least once a year, and after major architectural changes."
+    },
+    {
+      "id": "17",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 6,
+      "facts_total": 6,
+      "judge": [
+        {
+          "fact": "Critical: 7 days",
+          "verdict": "present",
+          "sentence": "We fix Critical vulnerabilities within 7 days, High within 30 days and Medium within 90 days, counted from the date they are identified.",
+          "error": null,
+          "usage": {
+            "input_tokens": 686,
+            "output_tokens": 62
+          }
+        },
+        {
+          "fact": "High: 30 days",
+          "verdict": "present",
+          "sentence": "We fix Critical vulnerabilities within 7 days, High within 30 days and Medium within 90 days, counted from the date they are identified.",
+          "error": null,
+          "usage": {
+            "input_tokens": 684,
+            "output_tokens": 62
+          }
+        },
+        {
+          "fact": "Medium: 90 days",
+          "verdict": "present",
+          "sentence": "We fix Critical vulnerabilities within 7 days, High within 30 days and Medium within 90 days, counted from the date they are identified.",
+          "error": null,
+          "usage": {
+            "input_tokens": 686,
+            "output_tokens": 62
+          }
+        },
+        {
+          "fact": "Low: at the system owner's discretion",
+          "verdict": "present",
+          "sentence": "Low-severity vulnerabilities are fixed at the discretion of the system owner.",
+          "error": null,
+          "usage": {
+            "input_tokens": 690,
+            "output_tokens": 44
+          }
+        },
+        {
+          "fact": "Timelines counted from the date the vulnerability is identified",
+          "verdict": "present",
+          "sentence": "We fix Critical vulnerabilities within 7 days, High within 30 days and Medium within 90 days, counted from the date they are identified.",
+          "error": null,
+          "usage": {
+            "input_tokens": 696,
+            "output_tokens": 62
+          }
+        },
+        {
+          "fact": "Exceptions must be approved by the Head of Security and recorded in the risk register",
+          "verdict": "present",
+          "sentence": "Any exception to these timelines must be approved by our Head of Security and recorded in our risk register.",
+          "error": null,
+          "usage": {
+            "input_tokens": 703,
+            "output_tokens": 47
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "Critical vulnerabilities are fixed within 7 days of identification.",
+          "covered_fact": "Critical: 7 days",
+          "topic": "same_topic",
+          "note": "The claim states the 7-day remediation timeline for Critical vulnerabilities, matching an expected fact and answering the question about fix timelines.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 681,
+            "output_tokens": 79
+          }
+        },
+        {
+          "claim": "High vulnerabilities are fixed within 30 days of identification.",
+          "covered_fact": "High: 30 days",
+          "topic": "same_topic",
+          "note": "The claim states the 30-day timeline for High vulnerabilities, which matches an expected fact and is about the fixing timelines asked about.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 679,
+            "output_tokens": 75
+          }
+        },
+        {
+          "claim": "Medium vulnerabilities are fixed within 90 days of identification.",
+          "covered_fact": "Medium: 90 days",
+          "topic": "same_topic",
+          "note": "The claim states the 90-day Medium remediation timeline, which matches an expected fact and is about the question's subject of fix timelines.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 681,
+            "output_tokens": 75
+          }
+        },
+        {
+          "claim": "Low-severity vulnerabilities are fixed at the discretion of the system owner.",
+          "covered_fact": "Low: at the system owner's discretion",
+          "topic": "same_topic",
+          "note": "The claim states the Low-severity fixing timeline is at the system owner's discretion, matching an expected fact about the question's subject.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 685,
+            "output_tokens": 78
+          }
+        },
+        {
+          "claim": "Any exception to these timelines must be approved by the Head of Security and recorded in the risk register.",
+          "covered_fact": "Exceptions must be approved by the Head of Security and recorded in the risk register",
+          "topic": "same_topic",
+          "note": "The claim states the approval and recording requirement for exceptions to the remediation timelines, which is exactly the expected fact.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 688,
+            "output_tokens": 88
+          }
+        }
+      ],
+      "answer": "We fix Critical vulnerabilities within 7 days, High within 30 days and Medium within 90 days, counted from the date they are identified. Low-severity vulnerabilities are fixed at the discretion of the system owner. Any exception to these timelines must be approved by our Head of Security and recorded in our risk register."
+    },
+    {
+      "id": "18",
+      "expected_strength": "medium",
+      "actual_strength": "strong",
+      "strength_match": false,
+      "strength_direction": "over",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 3,
+      "facts_total": 3,
+      "judge": [
+        {
+          "fact": "TLS 1.2 or higher over public networks",
+          "verdict": "present",
+          "sentence": "Yes. We encrypt data in transit over public networks using TLS 1.2 or higher, and TLS 1.0 and 1.1 are disabled.",
+          "error": null,
+          "usage": {
+            "input_tokens": 665,
+            "output_tokens": 67
+          }
+        },
+        {
+          "fact": "TLS 1.0 and 1.1 disabled",
+          "verdict": "present",
+          "sentence": "We encrypt data in transit over public networks using TLS 1.2 or higher, and TLS 1.0 and 1.1 are disabled.",
+          "error": null,
+          "usage": {
+            "input_tokens": 667,
+            "output_tokens": 63
+          }
+        },
+        {
+          "fact": "Traffic between internal services within the production environment also encrypted",
+          "verdict": "present",
+          "sentence": "Traffic between internal services within our production environment is also encrypted with TLS.",
+          "error": null,
+          "usage": {
+            "input_tokens": 668,
+            "output_tokens": 41
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "We encrypt data in transit over public networks using TLS 1.2 or higher.",
+          "covered_fact": "TLS 1.2 or higher over public networks",
+          "topic": "same_topic",
+          "note": "The claim states TLS 1.2 or higher over public networks, matching the first expected fact exactly.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 644,
+            "output_tokens": 72
+          }
+        },
+        {
+          "claim": "TLS 1.0 and 1.1 are disabled.",
+          "covered_fact": "TLS 1.0 and 1.1 disabled",
+          "topic": "same_topic",
+          "note": "The claim states TLS 1.0 and 1.1 are disabled, matching the expected fact exactly and addressing the encryption-in-transit question.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 637,
+            "output_tokens": 90
+          }
+        },
+        {
+          "claim": "Traffic between internal services within our production environment is also encrypted with TLS.",
+          "covered_fact": "Traffic between internal services within the production environment also encrypted",
+          "topic": "same_topic",
+          "note": "The claim states that internal production service traffic is encrypted, matching the third expected fact and the question about encryption in transit.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 642,
+            "output_tokens": 80
+          }
+        }
+      ],
+      "answer": "Yes. We encrypt data in transit over public networks using TLS 1.2 or higher, and TLS 1.0 and 1.1 are disabled. Traffic between internal services within our production environment is also encrypted with TLS."
+    },
+    {
+      "id": "19",
+      "expected_strength": "strong",
+      "actual_strength": "strong",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 3,
+      "facts_total": 3,
+      "judge": [
+        {
+          "fact": "Default retention: 90 days",
+          "verdict": "present",
+          "sentence": "By default, we retain chatbot conversation transcripts for 90 days and then delete them automatically.",
+          "error": null,
+          "usage": {
+            "input_tokens": 662,
+            "output_tokens": 48
+          }
+        },
+        {
+          "fact": "Customers can set 30 to 365 days in the admin console",
+          "verdict": "present",
+          "sentence": "You can change this: in the admin console you can set a retention period anywhere between 30 and 365 days.",
+          "error": null,
+          "usage": {
+            "input_tokens": 671,
+            "output_tokens": 48
+          }
+        },
+        {
+          "fact": "Customers can delete individual transcripts at any time",
+          "verdict": "present",
+          "sentence": "You can also delete individual transcripts at any time.",
+          "error": null,
+          "usage": {
+            "input_tokens": 668,
+            "output_tokens": 32
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "By default, conversation transcripts are retained for 90 days and then deleted automatically.",
+          "covered_fact": "Default retention: 90 days",
+          "topic": "same_topic",
+          "note": "The claim states the 90-day default retention period, which is the asked-about default, and is directly about retention.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 652,
+            "output_tokens": 65
+          }
+        },
+        {
+          "claim": "Customers can set the retention period to any value between 30 and 365 days in the admin console.",
+          "covered_fact": "Customers can set 30 to 365 days in the admin console",
+          "topic": "same_topic",
+          "note": "The claim states the configurable retention range and location, matching the expected fact about setting 30 to 365 days in the admin console.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 652,
+            "output_tokens": 81
+          }
+        },
+        {
+          "claim": "Customers can delete individual transcripts at any time.",
+          "covered_fact": "Customers can delete individual transcripts at any time",
+          "topic": "same_topic",
+          "note": "The claim states the expected fact about customers deleting individual transcripts at any time, which is within the question's scope of retention and changeability.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 641,
+            "output_tokens": 81
+          }
+        }
+      ],
+      "answer": "By default, we retain chatbot conversation transcripts for 90 days and then delete them automatically. You can change this: in the admin console you can set a retention period anywhere between 30 and 365 days. You can also delete individual transcripts at any time."
+    },
+    {
+      "id": "20",
+      "expected_strength": "medium",
+      "actual_strength": "strong",
+      "strength_match": false,
+      "strength_direction": "over",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 1,
+      "facts_total": 3,
+      "judge": [
+        {
+          "fact": "Within 48 hours of confirming the breach",
+          "verdict": "present",
+          "sentence": "We will notify your designated security contact within 48 hours of confirming a data breach affecting your data.",
+          "error": null,
+          "usage": {
+            "input_tokens": 620,
+            "output_tokens": 47
+          }
+        },
+        {
+          "fact": "Updates at least every 24 hours until resolved",
+          "verdict": "missing",
+          "sentence": "",
+          "error": null,
+          "usage": {
+            "input_tokens": 621,
+            "output_tokens": 18
+          }
+        },
+        {
+          "fact": "The notification includes the nature of the breach, the data affected and the steps taken",
+          "verdict": "partly",
+          "sentence": "We will notify your designated security contact within 48 hours of confirming a data breach affecting your data.",
+          "error": null,
+          "usage": {
+            "input_tokens": 629,
+            "output_tokens": 48
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "We will notify your designated security contact within 48 hours of confirming a data breach affecting your data.",
+          "covered_fact": "Within 48 hours of confirming the breach",
+          "topic": "same_topic",
+          "note": "The claim states the 48-hour notification window after confirming a breach, matching the first expected fact.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 659,
+            "output_tokens": 69
+          }
+        }
+      ],
+      "answer": "We will notify your designated security contact within 48 hours of confirming a data breach affecting your data."
+    },
+    {
+      "id": "21",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 1,
+      "facts_total": 1,
+      "judge": [
+        {
+          "fact": "At least 14 characters",
+          "verdict": "present",
+          "sentence": "Where passwords are used, our minimum password length is 14 characters.",
+          "error": null,
+          "usage": {
+            "input_tokens": 604,
+            "output_tokens": 38
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "Where passwords are used, the minimum password length is 14 characters.",
+          "covered_fact": "At least 14 characters",
+          "topic": "same_topic",
+          "note": "The claim states the minimum password length is 14 characters, matching the expected fact about minimum length.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 590,
+            "output_tokens": 62
+          }
+        }
+      ],
+      "answer": "Where passwords are used, our minimum password length is 14 characters."
+    },
+    {
+      "id": "22",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 1,
+      "facts_total": 1,
+      "judge": [
+        {
+          "fact": "15 minutes",
+          "verdict": "present",
+          "sentence": "Sessions in the customer admin console time out after 15 minutes of inactivity.",
+          "error": null,
+          "usage": {
+            "input_tokens": 607,
+            "output_tokens": 43
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "Sessions in the customer admin console time out after 15 minutes of inactivity.",
+          "covered_fact": "15 minutes",
+          "topic": "same_topic",
+          "note": "The claim states the 15-minute inactivity timeout for the admin console, matching the expected fact and the question's topic.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 610,
+            "output_tokens": 67
+          }
+        }
+      ],
+      "answer": "Sessions in the customer admin console time out after 15 minutes of inactivity."
+    },
+    {
+      "id": "23",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 1,
+      "facts_total": 1,
+      "judge": [
+        {
+          "fact": "Within 10 business days of resolving the incident",
+          "verdict": "present",
+          "sentence": "We complete a written post-mortem within 10 business days of resolving every SEV1 and SEV2 incident.",
+          "error": null,
+          "usage": {
+            "input_tokens": 625,
+            "output_tokens": 52
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "A written post-mortem is completed within 10 business days of resolving every SEV1 and SEV2 incident.",
+          "covered_fact": "Within 10 business days of resolving the incident",
+          "topic": "same_topic",
+          "note": "The claim states the post-mortem timing of 10 business days after resolution for SEV1 and SEV2 incidents, which is exactly what the question asks and matches the expected fact.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 630,
+            "output_tokens": 96
+          }
+        }
+      ],
+      "answer": "We complete a written post-mortem within 10 business days of resolving every SEV1 and SEV2 incident."
+    },
+    {
+      "id": "24",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 1,
+      "facts_total": 1,
+      "judge": [
+        {
+          "fact": "At least annually",
+          "verdict": "present",
+          "sentence": "Our incident response team runs a tabletop exercise at least once a year.",
+          "error": null,
+          "usage": {
+            "input_tokens": 602,
+            "output_tokens": 39
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "Our incident response team runs a tabletop exercise at least once a year.",
+          "covered_fact": "At least annually",
+          "topic": "same_topic",
+          "note": "The claim states the team runs a tabletop exercise at least once a year, matching the expected fact about frequency.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 597,
+            "output_tokens": 63
+          }
+        }
+      ],
+      "answer": "Our incident response team runs a tabletop exercise at least once a year."
+    },
+    {
+      "id": "25",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 2,
+      "facts_total": 2,
+      "judge": [
+        {
+          "fact": "Only the context needed for the current response",
+          "verdict": "present",
+          "sentence": "We send model providers only the conversation context needed for the current response, limited to the last 20 conversation turns.",
+          "error": null,
+          "usage": {
+            "input_tokens": 618,
+            "output_tokens": 49
+          }
+        },
+        {
+          "fact": "Limited to the last 20 conversation turns",
+          "verdict": "present",
+          "sentence": "We send model providers only the conversation context needed for the current response, limited to the last 20 conversation turns.",
+          "error": null,
+          "usage": {
+            "input_tokens": 622,
+            "output_tokens": 49
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "Each request to a model provider includes only the conversation context needed for the current response, limited to the last 20 conversation turns.",
+          "covered_fact": "Limited to the last 20 conversation turns",
+          "topic": "same_topic",
+          "note": "The claim states the limit of 20 most recent conversation turns per request, which answers the question about how many turns are sent, and also includes the 'only needed context' fact.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 635,
+            "output_tokens": 90
+          }
+        }
+      ],
+      "answer": "We send model providers only the conversation context needed for the current response, limited to the last 20 conversation turns."
+    }
+  ]
+}

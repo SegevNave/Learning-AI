@@ -13,6 +13,10 @@ For each question, prints:
   answer, not the sources or the expected strength. "partly" does not count as
   present. Questions with expected strength "none" are skipped.
 
+- retrieval recall (pipeline v2 results only, no judge): for each question, the
+  share of the "Expected source" locations that are among the chunks retrieved
+  for at least one of its claims. A section also counts when one of its
+  subsections was retrieved;
 - with --extras: for every claim in the answer, a judge call decides whether it
   states one of the expected facts and whether it is on the question's topic.
   A claim that states no expected fact is an "extra claim".
@@ -122,7 +126,8 @@ def load_expected(path: Path = EVAL_FILE) -> dict[str, dict]:
     rows = ws.iter_rows(values_only=True)
     headers = [str(h).strip() if h is not None else "" for h in next(rows)]
     col = {name: headers.index(name)
-           for name in ("ID", "Expected answer", "Expected strength", "Must not contain")}
+           for name in ("ID", "Expected answer", "Expected strength", "Must not contain",
+                        "Expected source")}
     expected = {}
     for row in rows:
         qid = row[col["ID"]]
@@ -134,8 +139,36 @@ def load_expected(path: Path = EVAL_FILE) -> dict[str, dict]:
             "strength": str(row[col["Expected strength"]] or "").strip().lower(),
             "must_not": [s.strip() for s in re.split(r"[;\n]", str(must_not or "")) if s.strip()],
             "facts": [s.strip() for s in str(answer or "").splitlines() if s.strip()],
+            "sources": parse_expected_sources(row[col["Expected source"]]),
         }
     return expected
+
+
+def parse_expected_sources(cell) -> list[tuple[str, str]]:
+    """'02-access-control-policy; sections 4.2, 4.3' -> [('02-access-control-policy', '4.2'), ...]."""
+    sources = []
+    for line in str(cell or "").splitlines():
+        if ";" not in line:
+            continue  # e.g. "no source"
+        doc, locs = (part.strip() for part in line.split(";", 1))
+        locs = re.sub(r"^(sections?|§)\s*", "", locs, flags=re.IGNORECASE)
+        sources += [(doc, loc.strip()) for loc in locs.split(",") if loc.strip()]
+    return sources
+
+
+def retrieval_recall(expected_sources: list[tuple[str, str]], result: dict) -> dict:
+    """Which expected source locations were retrieved for at least one claim of a v2 result."""
+    retrieved = {(Path(r["document"]).stem, r["location"].lower())
+                 for c in result.get("claims", []) + result.get("claims_discarded", [])
+                 for r in c.get("retrieved", [])}
+
+    def hit(doc: str, loc: str) -> bool:
+        loc = loc.lower()
+        return any(d == doc and (l == loc or l.startswith(loc + ".")) for d, l in retrieved)
+
+    found = [f"{d}; {l}" for d, l in expected_sources if hit(d, l)]
+    missing = [f"{d}; {l}" for d, l in expected_sources if not hit(d, l)]
+    return {"found": found, "missing": missing, "total": len(expected_sources)}
 
 
 def judge_fact(client, model: str, fact: str, answer: str) -> dict:
@@ -165,6 +198,7 @@ def score(results_path: Path, expected: dict[str, dict], use_judge: bool = True,
           extras: bool = False, judge_model: str = config.JUDGE_MODEL) -> dict:
     data = json.loads(results_path.read_text())
     results = {str(r["id"]).strip(): r for r in data["results"]}
+    is_v2 = data.get("pipeline") == "v2"
 
     # Judge every (question, fact) pair, in parallel.
     jobs = []
@@ -211,6 +245,8 @@ def score(results_path: Path, expected: dict[str, dict], use_judge: bool = True,
             "facts_total": len(facts),
             "judge": facts,
             "claims_checked": claim_decisions.get(qid, []) if extras else None,
+            "retrieval": (retrieval_recall(exp["sources"], r or {})
+                          if is_v2 and exp["sources"] else None),
             "answer": answer,
         })
 
@@ -224,7 +260,12 @@ def score(results_path: Path, expected: dict[str, dict], use_judge: bool = True,
         "results_file": str(results_path),
         "model": data.get("model"),
         "judge_model": judge_model if (jobs or claim_jobs) else None,
+        "pipeline": data.get("pipeline", "v1"),
         "strength_matches": sum(row["strength_match"] for row in rows),
+        "retrieval_found": (sum(len(row["retrieval"]["found"]) for row in rows if row["retrieval"])
+                            if is_v2 else None),
+        "retrieval_total": (sum(row["retrieval"]["total"] for row in rows if row["retrieval"])
+                            if is_v2 else None),
         "over_strong": sum(row["strength_direction"] == "over" for row in rows),
         "under_strong": sum(row["strength_direction"] == "under" for row in rows),
         "extras_checked": extras,
@@ -269,6 +310,8 @@ def main() -> None:
         for f in row["judge"]:
             if f["verdict"] != "present":
                 print(f"       {f['verdict']}: {f['fact']}" + (f"  ←  \"{f['sentence']}\"" if f["sentence"] else ""))
+        if row["retrieval"] and row["retrieval"]["missing"]:
+            print(f"       not retrieved: {', '.join(row['retrieval']['missing'])}")
         for c in row["claims_checked"] or []:
             if c["extra"] is not False:
                 print(f"       extra claim ({c['topic']}): {c['claim']}")
@@ -278,6 +321,9 @@ def main() -> None:
         print(f"Required facts present: {s['facts_present']}/{s['facts_total']}"
               + (f"  (judge errors: {s['judge_errors']})" if s["judge_errors"] else ""))
     print(f"Answers containing forbidden text: {s['forbidden_found']}/{s['total']}")
+    if s["retrieval_total"]:
+        print(f"Retrieval recall: {s['retrieval_found']}/{s['retrieval_total']} expected sources "
+              "retrieved for at least one claim")
     if s["extras_checked"]:
         print(f"Extra claims (state no expected fact): {s['extra_claims']}/{s['claims_total']}, "
               f"of which other topic: {s['extra_claims_other_topic']}"

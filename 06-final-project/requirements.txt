@@ -1,0 +1,8 @@
+# Security questionnaire assistant. Install into the repo's .venv:
+#   pip install -r 06-final-project/requirements.txt
+anthropic>=2.23
+openpyxl>=3.1
+pydantic>=2.14
+# Pipeline v2: local embeddings (BAAI/bge-small-en-v1.5)
+sentence-transformers>=6.3
+numpy>=2.5
