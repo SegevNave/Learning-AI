@@ -16,6 +16,8 @@ My 24-week plan for learning AI, from the foundations up to building systems wit
 
 Phase 4 is the exception to the sequence: it isn't a block of weeks but runs alongside every other phase, one small project per week.
 
+Final project: a security questionnaire assistant. See [`06-final-project/README.md`](06-final-project/README.md) for what it does, how to run it, and the results.
+
 ## Other folders
 
 - [`journal/`](journal/) — weekly notes, one file per week (`week-01.md` … `week-24.md`).

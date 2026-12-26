@@ -5,3 +5,4 @@ __pycache__/
 *.docx
 
 06-final-project/output/
+06-final-project/.cache/
