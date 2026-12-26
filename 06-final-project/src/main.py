@@ -7,6 +7,8 @@ Pipelines:
 - v2.1: v2 plus a completeness check per question over the chunks already retrieved.
 
 --effort sets the effort of every model step for this run (default: the values in config.py).
+--model sets the product model for this run (default: config.MODEL). The judge in
+scripts/score.py is set separately (config.JUDGE_MODEL).
 
 Run from the repository root, with the repo's .venv active:
     python 06-final-project/src/main.py 06-final-project/eval/input-questions.xlsx
@@ -42,7 +44,14 @@ def main() -> None:
     parser.add_argument("--pipeline", choices=["v1", "v2", "v2.1"], default="v1")
     parser.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"],
                         help="effort for every model step of this run (default: config.py)")
+    parser.add_argument("--model", help=f"product model for this run (default: {config.MODEL})")
+    parser.add_argument("--source-model", help="model for the v2 source step (default: the product model)")
     args = parser.parse_args()
+
+    if args.model:
+        config.MODEL = args.model
+    if args.source_model:
+        config.V2_SOURCES_MODEL = args.source_model
 
     if args.effort:
         config.EFFORT = config.V2_SOURCES_EFFORT = config.V2_COMPLETENESS_EFFORT = args.effort
@@ -123,7 +132,7 @@ def main_v2(args) -> None:
 
     v21 = args.pipeline == "v2.1"
     print(f"Pipeline {args.pipeline}. Model: {config.MODEL} (effort {config.EFFORT}, sources step "
-          f"{config.V2_SOURCES_EFFORT}" + (f", completeness step {config.V2_COMPLETENESS_EFFORT}" if v21 else "") + ")")
+          f"{config.V2_SOURCES_EFFORT}, source model {config.V2_SOURCES_MODEL or config.MODEL}" + (f", completeness step {config.V2_COMPLETENESS_EFFORT}" if v21 else "") + ")")
     print(f"Sources: {len(docs_list)} documents, {len(chunks)} chunks; index "
           f"{'rebuilt' if index.rebuilt else 'loaded from cache'} ({index_seconds:.1f}s, {config.EMBEDDING_MODEL})")
     print(f"Questions: {len(questions)} from {args.input}")
@@ -156,6 +165,7 @@ def main_v2(args) -> None:
         "model": config.MODEL,
         "effort": config.EFFORT,
         "sources_effort": config.V2_SOURCES_EFFORT,
+        "sources_model": config.V2_SOURCES_MODEL or config.MODEL,
         "completeness_effort": config.V2_COMPLETENESS_EFFORT if v21 else None,
         "embedding_model": config.EMBEDDING_MODEL,
         "top_k": config.RETRIEVAL_TOP_K,

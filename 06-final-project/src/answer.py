@@ -29,11 +29,12 @@ class Result:
 
 
 def structured_call(client: anthropic.Anthropic, system, user_content: str,
-                    output_model: type[BaseModel], effort: str, max_tokens: int):
-    """One structured-output call. Returns (parsed, usage dict, error message)."""
+                    output_model: type[BaseModel], effort: str, max_tokens: int,
+                    model: str | None = None):
+    """One structured-output call (model: default config.MODEL). Returns (parsed, usage, error)."""
     try:
         resp = client.messages.parse(
-            model=config.MODEL,
+            model=model or config.MODEL,
             max_tokens=max_tokens,
             system=system,
             messages=[{"role": "user", "content": user_content}],

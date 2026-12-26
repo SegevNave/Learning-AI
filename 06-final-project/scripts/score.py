@@ -199,6 +199,9 @@ def score(results_path: Path, expected: dict[str, dict], use_judge: bool = True,
     data = json.loads(results_path.read_text())
     results = {str(r["id"]).strip(): r for r in data["results"]}
     is_v2 = str(data.get("pipeline", "")).startswith("v2")
+    # A results file for a subset of the questions (e.g. input-hard-questions.xlsx) is
+    # scored on those questions only.
+    expected = {qid: exp for qid, exp in expected.items() if qid in results}
 
     # Judge every (question, fact) pair, in parallel.
     jobs = []
@@ -261,6 +264,7 @@ def score(results_path: Path, expected: dict[str, dict], use_judge: bool = True,
         "model": data.get("model"),
         "judge_model": judge_model if (jobs or claim_jobs) else None,
         "pipeline": data.get("pipeline", "v1"),
+        "questions_scored": list(expected),
         "strength_matches": sum(row["strength_match"] for row in rows),
         "retrieval_found": (sum(len(row["retrieval"]["found"]) for row in rows if row["retrieval"])
                             if is_v2 else None),

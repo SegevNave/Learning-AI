@@ -1,0 +1,891 @@
+{
+  "results_file": "06-final-project/eval/results/v2.0-sonnet-hard-run1.json",
+  "model": "claude-sonnet-5-5",
+  "judge_model": "claude-haiku-5-5",
+  "pipeline": "v2",
+  "questions_scored": [
+    "9",
+    "12",
+    "13",
+    "17",
+    "18",
+    "20"
+  ],
+  "strength_matches": 4,
+  "retrieval_found": 18,
+  "retrieval_total": 18,
+  "over_strong": 1,
+  "under_strong": 1,
+  "extras_checked": true,
+  "claims_total": 38,
+  "extra_claims": 11,
+  "extra_claims_other_topic": 9,
+  "extras_errors": 0,
+  "forbidden_found": 0,
+  "facts_present": 25,
+  "facts_total": 25,
+  "judge_errors": 0,
+  "judge_usage": {
+    "input_tokens": 45116,
+    "output_tokens": 4688
+  },
+  "total": 6,
+  "rows": [
+    {
+      "id": "9",
+      "expected_strength": "strong",
+      "actual_strength": "weak",
+      "strength_match": false,
+      "strength_direction": "under",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 5,
+      "facts_total": 5,
+      "judge": [
+        {
+          "fact": "Access limited to the Support Tier 2 and SRE roles",
+          "verdict": "present",
+          "sentence": "Access to your chatbot transcripts is limited to personnel in the Support Tier 2 and SRE roles.",
+          "error": null,
+          "usage": {
+            "input_tokens": 902,
+            "output_tokens": 53
+          }
+        },
+        {
+          "fact": "Each access must be linked to a support ticket or an active incident",
+          "verdict": "present",
+          "sentence": "Every access must be linked to a customer support ticket or an active incident, and every access is recorded in an audit log.",
+          "error": null,
+          "usage": {
+            "input_tokens": 900,
+            "output_tokens": 51
+          }
+        },
+        {
+          "fact": "Every access is recorded in an audit log",
+          "verdict": "present",
+          "sentence": "Every access must be linked to a customer support ticket or an active incident, and every access is recorded in an audit log.",
+          "error": null,
+          "usage": {
+            "input_tokens": 894,
+            "output_tokens": 51
+          }
+        },
+        {
+          "fact": "Transcripts encrypted at rest with AES-256",
+          "verdict": "present",
+          "sentence": "At rest, all Restricted data, including transcripts, databases, S3 buckets and backups, is encrypted with AES-256.",
+          "error": null,
+          "usage": {
+            "input_tokens": 899,
+            "output_tokens": 58
+          }
+        },
+        {
+          "fact": "Encryption keys managed in AWS KMS; all key usage logged in AWS CloudTrail",
+          "verdict": "present",
+          "sentence": "Encryption keys are managed in AWS KMS and rotated automatically every 12 months.",
+          "error": null,
+          "usage": {
+            "input_tokens": 914,
+            "output_tokens": 46
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "Access to customer chatbot transcripts is limited to the Support Tier 2 and SRE roles.",
+          "covered_fact": "Access limited to the Support Tier 2 and SRE roles",
+          "topic": "same_topic",
+          "note": "The claim states the access restriction to Support Tier 2 and SRE roles, matching the expected fact exactly and addressing who can access transcripts.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 720,
+            "output_tokens": 92
+          }
+        },
+        {
+          "claim": "Every access to transcripts must be linked to a customer support ticket or an active incident.",
+          "covered_fact": "Each access must be linked to a support ticket or an active incident",
+          "topic": "same_topic",
+          "note": "The claim states the ticket-or-incident linkage requirement for transcript access, which is an expected fact about access conditions.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 713,
+            "output_tokens": 81
+          }
+        },
+        {
+          "claim": "Every access to transcripts is recorded in an audit log.",
+          "covered_fact": "Every access is recorded in an audit log",
+          "topic": "same_topic",
+          "note": "The claim states that every transcript access is recorded in an audit log, which matches the expected fact exactly and concerns the access controls asked about.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 705,
+            "output_tokens": 80
+          }
+        },
+        {
+          "claim": "Customers can request a report of SuperFiction personnel access to their transcripts.",
+          "covered_fact": null,
+          "topic": "other_topic",
+          "note": "The claim says customers can request an access report, which is not one of the expected facts about who can access transcripts or how they are encrypted at rest, though it is loosely related to access.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 712,
+            "output_tokens": 78
+          }
+        },
+        {
+          "claim": "Customer chatbot transcripts are classified as Restricted data, the highest level of protection.",
+          "covered_fact": null,
+          "topic": "other_topic",
+          "note": "The claim about data classification as Restricted does not state any of the expected facts about who can access transcripts or how they are encrypted at rest.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 716,
+            "output_tokens": 69
+          }
+        },
+        {
+          "claim": "Restricted data may be stored only in Tier-1 systems.",
+          "covered_fact": null,
+          "topic": "other_topic",
+          "note": "The claim about where restricted data may be stored does not match any expected fact about who can access transcripts or how they are encrypted at rest.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 707,
+            "output_tokens": 68
+          }
+        },
+        {
+          "claim": "Restricted data must not be copied to laptops, personal storage, email, chat tools or non-production environments.",
+          "covered_fact": null,
+          "topic": "other_topic",
+          "note": "The claim restricts copying data to laptops and other locations, which is not one of the listed facts about who can access transcripts, access linkage, audit logging, or encryption at rest.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 720,
+            "output_tokens": 82
+          }
+        },
+        {
+          "claim": "All Confidential and Restricted data, including transcripts, databases, S3 buckets and backups, is encrypted at rest using AES-256.",
+          "covered_fact": "Transcripts encrypted at rest with AES-256",
+          "topic": "same_topic",
+          "note": "The claim states AES-256 encryption at rest for transcripts (among other data), matching the expected encryption fact the question asks about.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 732,
+            "output_tokens": 83
+          }
+        },
+        {
+          "claim": "Encryption is enforced by AWS configuration rules, and unencrypted storage is flagged automatically.",
+          "covered_fact": null,
+          "topic": "same_topic",
+          "note": "The claim describes automated enforcement of encryption at rest, which concerns the protection of transcripts asked about, but it does not state any of the listed expected facts such as AES-256 or KMS.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 721,
+            "output_tokens": 88
+          }
+        },
+        {
+          "claim": "Encryption keys are managed in AWS KMS and customer-managed keys are rotated automatically every 12 months.",
+          "covered_fact": "Encryption keys managed in AWS KMS; all key usage logged in AWS CloudTrail",
+          "topic": "same_topic",
+          "note": "The claim states the encryption keys are managed in AWS KMS, matching the expected fact, and adds a key rotation control about protecting data at rest, which is within the question's scope.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 724,
+            "output_tokens": 113
+          }
+        },
+        {
+          "claim": "Access to key administration is limited to the SRE role and the security team.",
+          "covered_fact": null,
+          "topic": "other_topic",
+          "note": "The claim concerns key administration access, which is not among the expected facts and is not about who can access transcripts or how they are encrypted.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 707,
+            "output_tokens": 67
+          }
+        },
+        {
+          "claim": "All encryption key usage is logged in AWS CloudTrail.",
+          "covered_fact": "Encryption keys managed in AWS KMS; all key usage logged in AWS CloudTrail",
+          "topic": "same_topic",
+          "note": "The claim restates the expected fact about logging of encryption key usage in CloudTrail, which concerns how transcripts are protected at rest.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 708,
+            "output_tokens": 101
+          }
+        }
+      ],
+      "retrieval": {
+        "found": [
+          "02-access-control-policy; 4.3",
+          "03-encryption-and-data-protection-policy; 2.1",
+          "2025-brightwater-security-questionnaire; Q8",
+          "2025-brightwater-security-questionnaire; Q17",
+          "03-encryption-and-data-protection-policy; 2.3",
+          "2025-brightwater-security-questionnaire; Q19"
+        ],
+        "missing": [],
+        "total": 6
+      },
+      "answer": "Access to your chatbot transcripts is limited to personnel in the Support Tier 2 and SRE roles. Every access must be linked to a customer support ticket or an active incident, and every access is recorded in an audit log. On request, we can provide you with a report of our personnel's access to your transcripts. Transcripts are classified as Restricted data, our highest classification level, and may be stored only in our designated Tier-1 production systems; they must not be copied to laptops, personal storage, email, chat tools or non-production environments. At rest, all Restricted data, including transcripts, databases, S3 buckets and backups, is encrypted with AES-256. Encryption is enforced by AWS configuration rules, and unencrypted storage is flagged automatically. Encryption keys are managed in AWS KMS and rotated automatically every 12 months. Key administration is limited to our SRE role and security team, and all key usage is logged in AWS CloudTrail."
+    },
+    {
+      "id": "12",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 5,
+      "facts_total": 5,
+      "judge": [
+        {
+          "fact": "No standing access to production",
+          "verdict": "present",
+          "sentence": "No. Our engineers do not have standing access to the production environment.",
+          "error": null,
+          "usage": {
+            "input_tokens": 771,
+            "output_tokens": 36
+          }
+        },
+        {
+          "fact": "Access granted just-in-time through AWS IAM Identity Center, for at most 8 hours",
+          "verdict": "present",
+          "sentence": "Production access is granted just-in-time through AWS IAM Identity Center for a maximum of 8 hours, must be linked to a ticket, and is logged.",
+          "error": null,
+          "usage": {
+            "input_tokens": 795,
+            "output_tokens": 67
+          }
+        },
+        {
+          "fact": "Access must be linked to a ticket",
+          "verdict": "present",
+          "sentence": "Production access is granted just-in-time through AWS IAM Identity Center for a maximum of 8 hours, must be linked to a ticket, and is logged.",
+          "error": null,
+          "usage": {
+            "input_tokens": 776,
+            "output_tokens": 67
+          }
+        },
+        {
+          "fact": "Access is logged",
+          "verdict": "present",
+          "sentence": "Production access is granted just-in-time through AWS IAM Identity Center for a maximum of 8 hours, must be linked to a ticket, and is logged.",
+          "error": null,
+          "usage": {
+            "input_tokens": 770,
+            "output_tokens": 67
+          }
+        },
+        {
+          "fact": "Administrative access through separate named admin accounts; shared accounts are not used",
+          "verdict": "present",
+          "sentence": "Administrative access is performed through separate named admin accounts, never shared accounts, and personnel with administrative access to our Tier-1 (production) systems must use FIDO2 hardware security keys for multi-factor authentication.",
+          "error": null,
+          "usage": {
+            "input_tokens": 788,
+            "output_tokens": 88
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "Engineers do not have standing access to the production environment.",
+          "covered_fact": "No standing access to production",
+          "topic": "same_topic",
+          "note": "The claim states engineers have no standing access to production, which matches the first expected fact and is about the question's topic of permanent admin rights.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 671,
+            "output_tokens": 72
+          }
+        },
+        {
+          "claim": "Production access is granted just-in-time through AWS IAM Identity Center.",
+          "covered_fact": "Access granted just-in-time through AWS IAM Identity Center, for at most 8 hours",
+          "topic": "same_topic",
+          "note": "The claim states production access is granted just-in-time via AWS IAM Identity Center, matching that expected fact (though it omits the 8-hour limit).",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 679,
+            "output_tokens": 104
+          }
+        },
+        {
+          "claim": "Production access is granted for a maximum of 8 hours.",
+          "covered_fact": "Access granted just-in-time through AWS IAM Identity Center, for at most 8 hours",
+          "topic": "same_topic",
+          "note": "The claim states the 8-hour maximum duration on production access, which is part of the expected fact about just-in-time access limits.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 673,
+            "output_tokens": 93
+          }
+        },
+        {
+          "claim": "Production access must be linked to a ticket.",
+          "covered_fact": "Access must be linked to a ticket",
+          "topic": "same_topic",
+          "note": "The claim states that production access must be linked to a ticket, matching the expected fact exactly, and it concerns the access controls asked about.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 668,
+            "output_tokens": 77
+          }
+        },
+        {
+          "claim": "Production access is logged.",
+          "covered_fact": "Access is logged",
+          "topic": "same_topic",
+          "note": "The claim states that production access is logged, which matches the expected fact about logging access and is about the question's subject of production admin access.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 662,
+            "output_tokens": 67
+          }
+        },
+        {
+          "claim": "Administrative access is performed through separate named admin accounts, never shared accounts.",
+          "covered_fact": "Administrative access through separate named admin accounts; shared accounts are not used",
+          "topic": "same_topic",
+          "note": "The claim states admin access uses separate named accounts and never shared accounts, matching the expected fact about admin account practice.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 680,
+            "output_tokens": 85
+          }
+        },
+        {
+          "claim": "Personnel with administrative access to Tier-1 systems must use FIDO2 hardware security keys.",
+          "covered_fact": null,
+          "topic": "other_topic",
+          "note": "The claim concerns FIDO2 hardware keys for Tier-1 admins, which is an authentication requirement not asked about and not among the expected facts on standing access, JIT access, ticketing, logging, or shared accounts.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 688,
+            "output_tokens": 99
+          }
+        },
+        {
+          "claim": "Access requests to Tier-1 systems must be approved by the requester's manager, the system owner and the security team.",
+          "covered_fact": null,
+          "topic": "other_topic",
+          "note": "The claim describes approval requirements for Tier-1 access requests, which is not one of the expected facts about standing access, JIT access, ticketing, logging, or named admin accounts.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 689,
+            "output_tokens": 83
+          }
+        },
+        {
+          "claim": "System owners review all user access to Tier-1 systems quarterly.",
+          "covered_fact": null,
+          "topic": "other_topic",
+          "note": "The claim about quarterly reviews of Tier-1 system access does not state any of the expected facts about standing production access, just-in-time granting, ticket linkage, logging, or named admin accounts.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 676,
+            "output_tokens": 88
+          }
+        }
+      ],
+      "retrieval": {
+        "found": [
+          "02-access-control-policy; 4.2",
+          "2025-brightwater-security-questionnaire; Q11",
+          "02-access-control-policy; 5.1"
+        ],
+        "missing": [],
+        "total": 3
+      },
+      "answer": "No. Our engineers do not have standing access to the production environment. Production access is granted just-in-time through AWS IAM Identity Center for a maximum of 8 hours, must be linked to a ticket, and is logged. Administrative access is performed through separate named admin accounts, never shared accounts, and personnel with administrative access to our Tier-1 (production) systems must use FIDO2 hardware security keys for multi-factor authentication. Access to Tier-1 systems also requires approval from the system owner, the requester's manager and the security team, and is reviewed quarterly by the system owners."
+    },
+    {
+      "id": "13",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 3,
+      "facts_total": 3,
+      "judge": [
+        {
+          "fact": "Service restored within 12 hours (RTO)",
+          "verdict": "present",
+          "sentence": "For the production chatbot platform, our Recovery Time Objective is 12 hours and our Recovery Point Objective is 6 hours, so in a disaster you could lose up to 6 hours of recent data and the service is targeted to be back within 12 hours.",
+          "error": null,
+          "usage": {
+            "input_tokens": 774,
+            "output_tokens": 99
+          }
+        },
+        {
+          "fact": "Up to 6 hours of data may be lost (RPO)",
+          "verdict": "present",
+          "sentence": "For the production chatbot platform, our Recovery Time Objective is 12 hours and our Recovery Point Objective is 6 hours, so in a disaster you could lose up to 6 hours of recent data and the service is targeted to be back within 12 hours.",
+          "error": null,
+          "usage": {
+            "input_tokens": 778,
+            "output_tokens": 99
+          }
+        },
+        {
+          "fact": "Service restored in the secondary region, eu-central-1 (Frankfurt)",
+          "verdict": "present",
+          "sentence": "If our primary region (AWS eu-west-1, Ireland) becomes unavailable, we restore the service in our secondary region, eu-central-1 (Frankfurt), following our disaster recovery plan.",
+          "error": null,
+          "usage": {
+            "input_tokens": 785,
+            "output_tokens": 84
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "If the primary region (AWS eu-west-1, Ireland) becomes unavailable, the service is restored in the secondary region, eu-central-1 (Frankfurt), following the disaster recovery plan.",
+          "covered_fact": "Service restored in the secondary region, eu-central-1 (Frankfurt)",
+          "topic": "same_topic",
+          "note": "The claim states that service is restored in eu-central-1 (Frankfurt) if the primary region fails, matching the expected fact about the secondary region.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 718,
+            "output_tokens": 98
+          }
+        },
+        {
+          "claim": "For the production chatbot platform, the Recovery Time Objective (RTO) is 12 hours.",
+          "covered_fact": "Service restored within 12 hours (RTO)",
+          "topic": "same_topic",
+          "note": "The claim states the 12-hour RTO, which matches the expected recovery time fact and answers the question's recovery-time part.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 683,
+            "output_tokens": 79
+          }
+        },
+        {
+          "claim": "For the production chatbot platform, the Recovery Point Objective (RPO) is 6 hours, meaning up to 6 hours of recent data could be lost in a disaster.",
+          "covered_fact": "Up to 6 hours of data may be lost (RPO)",
+          "topic": "same_topic",
+          "note": "The claim states the RPO of 6 hours, matching the expected fact about potential data loss, and the question asks about recent data loss.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 707,
+            "output_tokens": 85
+          }
+        },
+        {
+          "claim": "A full failover test to eu-central-1 is performed twice a year.",
+          "covered_fact": null,
+          "topic": "same_topic",
+          "note": "The claim describes failover testing frequency, which relates to the recovery controls but does not state any of the listed facts (RTO, RPO, or restoration region).",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 672,
+            "output_tokens": 76
+          }
+        },
+        {
+          "claim": "A summary of the disaster recovery test findings is available to customers under NDA.",
+          "covered_fact": null,
+          "topic": "other_topic",
+          "note": "The claim concerns availability of DR test findings under NDA, not the recovery time, data loss window, or secondary region asked about.",
+          "extra": true,
+          "error": null,
+          "usage": {
+            "input_tokens": 675,
+            "output_tokens": 66
+          }
+        }
+      ],
+      "retrieval": {
+        "found": [
+          "04-backup-and-disaster-recovery-policy; 6.1",
+          "04-backup-and-disaster-recovery-policy; 6.2",
+          "2025-brightwater-security-questionnaire; Q16"
+        ],
+        "missing": [],
+        "total": 3
+      },
+      "answer": "If our primary region (AWS eu-west-1, Ireland) becomes unavailable, we restore the service in our secondary region, eu-central-1 (Frankfurt), following our disaster recovery plan. For the production chatbot platform, our Recovery Time Objective is 12 hours and our Recovery Point Objective is 6 hours, so in a disaster you could lose up to 6 hours of recent data and the service is targeted to be back within 12 hours. We test a full failover to eu-central-1 twice a year, and a summary of the findings is available under NDA."
+    },
+    {
+      "id": "17",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 6,
+      "facts_total": 6,
+      "judge": [
+        {
+          "fact": "Critical: 7 days",
+          "verdict": "present",
+          "sentence": "We fix vulnerabilities within the following timelines, counted from the date they are identified: Critical within 7 days, High within 30 days, and Medium within 90 days.",
+          "error": null,
+          "usage": {
+            "input_tokens": 693,
+            "output_tokens": 70
+          }
+        },
+        {
+          "fact": "High: 30 days",
+          "verdict": "present",
+          "sentence": "We fix vulnerabilities within the following timelines, counted from the date they are identified: Critical within 7 days, High within 30 days, and Medium within 90 days.",
+          "error": null,
+          "usage": {
+            "input_tokens": 691,
+            "output_tokens": 70
+          }
+        },
+        {
+          "fact": "Medium: 90 days",
+          "verdict": "present",
+          "sentence": "We fix vulnerabilities within the following timelines, counted from the date they are identified: Critical within 7 days, High within 30 days, and Medium within 90 days.",
+          "error": null,
+          "usage": {
+            "input_tokens": 693,
+            "output_tokens": 70
+          }
+        },
+        {
+          "fact": "Low: at the system owner's discretion",
+          "verdict": "present",
+          "sentence": "Low-severity vulnerabilities are fixed at the system owner's discretion.",
+          "error": null,
+          "usage": {
+            "input_tokens": 697,
+            "output_tokens": 43
+          }
+        },
+        {
+          "fact": "Timelines counted from the date the vulnerability is identified",
+          "verdict": "present",
+          "sentence": "We fix vulnerabilities within the following timelines, counted from the date they are identified: Critical within 7 days, High within 30 days, and Medium within 90 days.",
+          "error": null,
+          "usage": {
+            "input_tokens": 703,
+            "output_tokens": 70
+          }
+        },
+        {
+          "fact": "Exceptions must be approved by the Head of Security and recorded in the risk register",
+          "verdict": "present",
+          "sentence": "Any exception to these timelines must be approved by our Head of Security and recorded in our risk register.",
+          "error": null,
+          "usage": {
+            "input_tokens": 710,
+            "output_tokens": 47
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "Vulnerability remediation timelines are counted from the date the vulnerability is identified.",
+          "covered_fact": "Timelines counted from the date the vulnerability is identified",
+          "topic": "same_topic",
+          "note": "The claim states that remediation timelines are counted from the identification date, matching an expected fact about the question's subject.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 686,
+            "output_tokens": 77
+          }
+        },
+        {
+          "claim": "Critical vulnerabilities are fixed within 7 days.",
+          "covered_fact": "Critical: 7 days",
+          "topic": "same_topic",
+          "note": "The claim states the 7-day fix timeline for critical vulnerabilities, which matches an expected fact and is directly about the question asked.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 678,
+            "output_tokens": 76
+          }
+        },
+        {
+          "claim": "High vulnerabilities are fixed within 30 days.",
+          "covered_fact": "High: 30 days",
+          "topic": "same_topic",
+          "note": "The claim states the 30-day fixing timeline for High vulnerabilities, which is one of the expected facts and directly answers the question about fixing timelines.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 676,
+            "output_tokens": 80
+          }
+        },
+        {
+          "claim": "Medium vulnerabilities are fixed within 90 days.",
+          "covered_fact": "Medium: 90 days",
+          "topic": "same_topic",
+          "note": "The claim states the Medium-severity remediation timeline of 90 days, which matches an expected fact and is directly about the question asked.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 678,
+            "output_tokens": 74
+          }
+        },
+        {
+          "claim": "Low-severity vulnerabilities are fixed at the system owner's discretion.",
+          "covered_fact": "Low: at the system owner's discretion",
+          "topic": "same_topic",
+          "note": "The claim states the Low-severity timeline fact, which is about the fixing timelines asked about.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 684,
+            "output_tokens": 67
+          }
+        },
+        {
+          "claim": "Exceptions to the remediation timelines must be approved by the Head of Security and recorded in the risk register.",
+          "covered_fact": "Exceptions must be approved by the Head of Security and recorded in the risk register",
+          "topic": "same_topic",
+          "note": "The claim states the exception approval and recording requirement, which is exactly one of the expected facts and concerns the conditions/exceptions of the remediation timelines asked about.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 692,
+            "output_tokens": 103
+          }
+        }
+      ],
+      "retrieval": {
+        "found": [
+          "01-information-security-policy; 5.2",
+          "2025-brightwater-security-questionnaire; Q28"
+        ],
+        "missing": [],
+        "total": 2
+      },
+      "answer": "We fix vulnerabilities within the following timelines, counted from the date they are identified: Critical within 7 days, High within 30 days, and Medium within 90 days. Low-severity vulnerabilities are fixed at the system owner's discretion. Any exception to these timelines must be approved by our Head of Security and recorded in our risk register."
+    },
+    {
+      "id": "18",
+      "expected_strength": "medium",
+      "actual_strength": "strong",
+      "strength_match": false,
+      "strength_direction": "over",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 3,
+      "facts_total": 3,
+      "judge": [
+        {
+          "fact": "TLS 1.2 or higher over public networks",
+          "verdict": "present",
+          "sentence": "Yes. We encrypt all data in transit over public networks using TLS 1.2 or higher, and TLS 1.0 and 1.1 are disabled on all public endpoints.",
+          "error": null,
+          "usage": {
+            "input_tokens": 673,
+            "output_tokens": 75
+          }
+        },
+        {
+          "fact": "TLS 1.0 and 1.1 disabled",
+          "verdict": "present",
+          "sentence": "We encrypt all data in transit over public networks using TLS 1.2 or higher, and TLS 1.0 and 1.1 are disabled on all public endpoints.",
+          "error": null,
+          "usage": {
+            "input_tokens": 675,
+            "output_tokens": 71
+          }
+        },
+        {
+          "fact": "Traffic between internal services within the production environment also encrypted",
+          "verdict": "present",
+          "sentence": "Traffic between internal services within the production environment is also encrypted with TLS.",
+          "error": null,
+          "usage": {
+            "input_tokens": 676,
+            "output_tokens": 41
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "All data in transit over public networks is encrypted using TLS 1.2 or higher.",
+          "covered_fact": "TLS 1.2 or higher over public networks",
+          "topic": "same_topic",
+          "note": "The claim states that public-network data in transit uses TLS 1.2 or higher, matching the first expected fact.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 645,
+            "output_tokens": 75
+          }
+        },
+        {
+          "claim": "TLS 1.0 and 1.1 are disabled on all public endpoints.",
+          "covered_fact": "TLS 1.0 and 1.1 disabled",
+          "topic": "same_topic",
+          "note": "The claim states TLS 1.0 and 1.1 are disabled, matching the expected fact about deprecated protocols in transit encryption.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 644,
+            "output_tokens": 87
+          }
+        },
+        {
+          "claim": "Traffic between internal services within the production environment is also encrypted with TLS.",
+          "covered_fact": "Traffic between internal services within the production environment also encrypted",
+          "topic": "same_topic",
+          "note": "The claim states internal production service traffic is encrypted, matching the expected internal-traffic fact and the question about encryption in transit.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 642,
+            "output_tokens": 84
+          }
+        }
+      ],
+      "retrieval": {
+        "found": [
+          "03-encryption-and-data-protection-policy; 2.2",
+          "2025-brightwater-security-questionnaire; Q18"
+        ],
+        "missing": [],
+        "total": 2
+      },
+      "answer": "Yes. We encrypt all data in transit over public networks using TLS 1.2 or higher, and TLS 1.0 and 1.1 are disabled on all public endpoints. Traffic between internal services within the production environment is also encrypted with TLS."
+    },
+    {
+      "id": "20",
+      "expected_strength": "medium",
+      "actual_strength": "medium",
+      "strength_match": true,
+      "strength_direction": "match",
+      "must_not_found": [],
+      "facts_checked": true,
+      "facts_present": 3,
+      "facts_total": 3,
+      "judge": [
+        {
+          "fact": "Within 48 hours of confirming the breach",
+          "verdict": "present",
+          "sentence": "If a data breach affects your data, we notify your designated security contact within 48 hours of confirming the breach.",
+          "error": null,
+          "usage": {
+            "input_tokens": 672,
+            "output_tokens": 50
+          }
+        },
+        {
+          "fact": "Updates at least every 24 hours until resolved",
+          "verdict": "present",
+          "sentence": "We then send updates at least every 24 hours until the incident is resolved.",
+          "error": null,
+          "usage": {
+            "input_tokens": 673,
+            "output_tokens": 39
+          }
+        },
+        {
+          "fact": "The notification includes the nature of the breach, the data affected and the steps taken",
+          "verdict": "present",
+          "sentence": "The notification includes the nature of the breach, the data affected, and the steps we have taken.",
+          "error": null,
+          "usage": {
+            "input_tokens": 681,
+            "output_tokens": 44
+          }
+        }
+      ],
+      "claims_checked": [
+        {
+          "claim": "SuperFiction notifies the affected customer's designated security contact within 48 hours of confirming a data breach affecting the customer's data.",
+          "covered_fact": "Within 48 hours of confirming the breach",
+          "topic": "same_topic",
+          "note": "The claim states the 48-hour notification window after confirming a breach, matching the first expected fact and the question's timing focus.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 672,
+            "output_tokens": 77
+          }
+        },
+        {
+          "claim": "The notification includes the nature of the breach, the data affected, and the steps taken.",
+          "covered_fact": "The notification includes the nature of the breach, the data affected and the steps taken",
+          "topic": "same_topic",
+          "note": "The claim states the notification content fact verbatim, which is about what the question asks regarding breach notification.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 654,
+            "output_tokens": 79
+          }
+        },
+        {
+          "claim": "SuperFiction sends updates at least every 24 hours until the incident is resolved.",
+          "covered_fact": "Updates at least every 24 hours until resolved",
+          "topic": "same_topic",
+          "note": "The claim states the 24-hour update cadence until resolution, matching the expected fact about breach update frequency asked in the question.",
+          "extra": false,
+          "error": null,
+          "usage": {
+            "input_tokens": 656,
+            "output_tokens": 79
+          }
+        }
+      ],
+      "retrieval": {
+        "found": [
+          "05-incident-response-policy; 5.2",
+          "2025-brightwater-security-questionnaire; Q25"
+        ],
+        "missing": [],
+        "total": 2
+      },
+      "answer": "If a data breach affects your data, we notify your designated security contact within 48 hours of confirming the breach. The notification includes the nature of the breach, the data affected, and the steps we have taken. We then send updates at least every 24 hours until the incident is resolved."
+    }
+  ]
+}

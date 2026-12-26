@@ -202,7 +202,8 @@ class PipelineV2:
         parsed, usage, error = structured_call(
             self.client, SOURCES_INSTRUCTIONS,
             build_sources_message(question, claim, [c for c, _ in hits]),
-            self.sources_model, config.V2_SOURCES_EFFORT, config.V2_SOURCES_MAX_TOKENS)
+            self.sources_model, config.V2_SOURCES_EFFORT, config.V2_SOURCES_MAX_TOKENS,
+            model=config.V2_SOURCES_MODEL or config.MODEL)
         return ClaimOutput(claim, parsed, usage, error, retrieved, time.monotonic() - t0)
 
     def run(self, qid: str, question: str) -> ResultV2:

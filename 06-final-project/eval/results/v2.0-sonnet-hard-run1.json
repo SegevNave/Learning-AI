@@ -1,0 +1,3614 @@
+{
+  "pipeline": "v2",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "sources_effort": "medium",
+  "completeness_effort": null,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "top_k": 8,
+  "input": "06-final-project/eval/input-hard-questions.xlsx",
+  "created": "20261226-145301",
+  "seconds": 28.3,
+  "index_seconds": 4.6,
+  "index_rebuilt": false,
+  "results": [
+    {
+      "id": "9",
+      "question": "Who on your side can access our chatbot transcripts, and how are they protected at rest?",
+      "understanding": "The customer asks which SuperFiction personnel can access their chatbot conversation transcripts (and under what conditions), and how transcripts are protected at rest (encryption and related controls).",
+      "answer": "Access to your chatbot transcripts is limited to personnel in the Support Tier 2 and SRE roles. Every access must be linked to a customer support ticket or an active incident, and every access is recorded in an audit log. On request, we can provide you with a report of our personnel's access to your transcripts. Transcripts are classified as Restricted data, our highest classification level, and may be stored only in our designated Tier-1 production systems; they must not be copied to laptops, personal storage, email, chat tools or non-production environments. At rest, all Restricted data, including transcripts, databases, S3 buckets and backups, is encrypted with AES-256. Encryption is enforced by AWS configuration rules, and unencrypted storage is flagged automatically. Encryption keys are managed in AWS KMS and rotated automatically every 12 months. Key administration is limited to our SRE role and security team, and all key usage is logged in AWS CloudTrail.",
+      "claims": [
+        {
+          "text": "Access to customer chatbot transcripts is limited to the Support Tier 2 and SRE roles.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "quote": "Access to customer conversation transcripts (Restricted data) is limited to the Support Tier 2 and SRE roles.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q8",
+              "quote": "Only personnel in the Support Tier 2 and SRE roles.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q8",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q8",
+              "score": 0.8358
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.3",
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "score": 0.8113
+            },
+            {
+              "chunk": "01-information-security-policy.md#2.3",
+              "document": "01-information-security-policy.md",
+              "location": "2.3",
+              "score": 0.7405
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q5",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q5",
+              "score": 0.7335
+            },
+            {
+              "chunk": "06-ai-and-third-party-model-providers-policy.md#5.2",
+              "document": "06-ai-and-third-party-model-providers-policy.md",
+              "location": "5.2",
+              "score": 0.7247
+            },
+            {
+              "chunk": "06-ai-and-third-party-model-providers-policy.md#1.1",
+              "document": "06-ai-and-third-party-model-providers-policy.md",
+              "location": "1.1",
+              "score": 0.6857
+            },
+            {
+              "chunk": "06-ai-and-third-party-model-providers-policy.md#5.3",
+              "document": "06-ai-and-third-party-model-providers-policy.md",
+              "location": "5.3",
+              "score": 0.685
+            },
+            {
+              "chunk": "01-information-security-policy.md#1.3",
+              "document": "01-information-security-policy.md",
+              "location": "1.3",
+              "score": 0.6819
+            }
+          ],
+          "usage": {
+            "input_tokens": 2706,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 146
+          },
+          "seconds": 1.46,
+          "error": null
+        },
+        {
+          "text": "Every access to transcripts must be linked to a customer support ticket or an active incident.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "quote": "Each access must be linked to a customer support ticket or an active incident, and every access is recorded in an audit log.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q8",
+              "quote": "Every access must be linked to a support ticket or an active incident and is recorded in an audit log.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "02-access-control-policy.md#4.3",
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "score": 0.7672
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q8",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q8",
+              "score": 0.6971
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#4.3",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "4.3",
+              "score": 0.6565
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#4.2",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "4.2",
+              "score": 0.6315
+            },
+            {
+              "chunk": "05-incident-response-policy.md#1.2",
+              "document": "05-incident-response-policy.md",
+              "location": "1.2",
+              "score": 0.626
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#5.3",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "5.3",
+              "score": 0.6237
+            },
+            {
+              "chunk": "05-incident-response-policy.md#5.2",
+              "document": "05-incident-response-policy.md",
+              "location": "5.2",
+              "score": 0.618
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.1",
+              "document": "02-access-control-policy.md",
+              "location": "4.1",
+              "score": 0.6158
+            }
+          ],
+          "usage": {
+            "input_tokens": 2431,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 148
+          },
+          "seconds": 1.68,
+          "error": null
+        },
+        {
+          "text": "Every access to transcripts is recorded in an audit log.",
+          "strength": "strong",
+          "reason": "3 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "quote": "every access is recorded in an audit log",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q8",
+              "quote": "Every access must be linked to a support ticket or an active incident and is recorded in an audit log.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "05-incident-response-policy.md",
+              "location": "6.1",
+              "quote": "Authentication events, administrative actions, access to customer transcripts, API calls to AWS (CloudTrail) and requests through the LLM gateway (metadata only, without conversation content) are logged centrally.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "02-access-control-policy.md#4.3",
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "score": 0.6756
+            },
+            {
+              "chunk": "02-access-control-policy.md#6",
+              "document": "02-access-control-policy.md",
+              "location": "6",
+              "score": 0.6361
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q8",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q8",
+              "score": 0.6205
+            },
+            {
+              "chunk": "02-access-control-policy.md#revision history",
+              "document": "02-access-control-policy.md",
+              "location": "revision history",
+              "score": 0.6066
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#4.3",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "4.3",
+              "score": 0.6046
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q15",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q15",
+              "score": 0.5827
+            },
+            {
+              "chunk": "05-incident-response-policy.md#6.1",
+              "document": "05-incident-response-policy.md",
+              "location": "6.1",
+              "score": 0.5807
+            },
+            {
+              "chunk": "05-incident-response-policy.md#6.2",
+              "document": "05-incident-response-policy.md",
+              "location": "6.2",
+              "score": 0.5792
+            }
+          ],
+          "usage": {
+            "input_tokens": 2417,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 221
+          },
+          "seconds": 2.0,
+          "error": null
+        },
+        {
+          "text": "Customers can request a report of SuperFiction personnel access to their transcripts.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "quote": "Customers can request a report of SuperFiction personnel access to their transcripts.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q8",
+              "quote": "On request, we can provide a report of our personnel's access to your transcripts.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "02-access-control-policy.md#4.3",
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "score": 0.7789
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#4.3",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "4.3",
+              "score": 0.7578
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q8",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q8",
+              "score": 0.6944
+            },
+            {
+              "chunk": "01-information-security-policy.md#1.3",
+              "document": "01-information-security-policy.md",
+              "location": "1.3",
+              "score": 0.6902
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#4.4",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "4.4",
+              "score": 0.6771
+            },
+            {
+              "chunk": "05-incident-response-policy.md#header",
+              "document": "05-incident-response-policy.md",
+              "location": "header",
+              "score": 0.6536
+            },
+            {
+              "chunk": "01-information-security-policy.md#6.1",
+              "document": "01-information-security-policy.md",
+              "location": "6.1",
+              "score": 0.6497
+            },
+            {
+              "chunk": "05-incident-response-policy.md#5.2",
+              "document": "05-incident-response-policy.md",
+              "location": "5.2",
+              "score": 0.6466
+            }
+          ],
+          "usage": {
+            "input_tokens": 2582,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 133
+          },
+          "seconds": 1.61,
+          "error": null
+        },
+        {
+          "text": "Customer chatbot transcripts are classified as Restricted data, the highest level of protection.",
+          "strength": "strong",
+          "reason": "3 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q5",
+              "quote": "Customer chatbot transcripts and end-user personal data are classified as Restricted, our highest level",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "quote": "Access to customer conversation transcripts (Restricted data) is limited to the Support Tier 2 and SRE roles.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "01-information-security-policy.md",
+              "location": "3.2",
+              "quote": "**Restricted:** customer chatbot conversation transcripts, end-user personal data, authentication secrets and encryption keys. Restricted data receives the highest level of protection.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q5",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q5",
+              "score": 0.8352
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.3",
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "score": 0.7702
+            },
+            {
+              "chunk": "01-information-security-policy.md#3.2",
+              "document": "01-information-security-policy.md",
+              "location": "3.2",
+              "score": 0.7689
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q8",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q8",
+              "score": 0.7433
+            },
+            {
+              "chunk": "01-information-security-policy.md#2.3",
+              "document": "01-information-security-policy.md",
+              "location": "2.3",
+              "score": 0.7374
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q30",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q30",
+              "score": 0.7058
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#1.1",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "1.1",
+              "score": 0.7055
+            },
+            {
+              "chunk": "01-information-security-policy.md#1.3",
+              "document": "01-information-security-policy.md",
+              "location": "1.3",
+              "score": 0.6966
+            }
+          ],
+          "usage": {
+            "input_tokens": 2858,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 240
+          },
+          "seconds": 2.12,
+          "error": null
+        },
+        {
+          "text": "Restricted data may be stored only in Tier-1 systems.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "3.3",
+              "quote": "Restricted data may be stored only in Tier-1 systems (section 2.3).",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q5",
+              "quote": "may only be stored in designated production systems",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "01-information-security-policy.md#3.3",
+              "document": "01-information-security-policy.md",
+              "location": "3.3",
+              "score": 0.814
+            },
+            {
+              "chunk": "01-information-security-policy.md#2.3",
+              "document": "01-information-security-policy.md",
+              "location": "2.3",
+              "score": 0.7843
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.3",
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "score": 0.6747
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q17",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q17",
+              "score": 0.6676
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q5",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q5",
+              "score": 0.6665
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#3.1",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "3.1",
+              "score": 0.6631
+            },
+            {
+              "chunk": "01-information-security-policy.md#3.1",
+              "document": "01-information-security-policy.md",
+              "location": "3.1",
+              "score": 0.6513
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.1",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.1",
+              "score": 0.6493
+            }
+          ],
+          "usage": {
+            "input_tokens": 2687,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 124
+          },
+          "seconds": 1.57,
+          "error": null
+        },
+        {
+          "text": "Restricted data must not be copied to laptops, personal storage, email, chat tools or non-production environments.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "3.3",
+              "quote": "It must not be copied to laptops, personal storage, email, chat tools or non-production environments.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "01-information-security-policy.md#3.3",
+              "document": "01-information-security-policy.md",
+              "location": "3.3",
+              "score": 0.8422
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.4",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.4",
+              "score": 0.7136
+            },
+            {
+              "chunk": "01-information-security-policy.md#3.2",
+              "document": "01-information-security-policy.md",
+              "location": "3.2",
+              "score": 0.7105
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q17",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q17",
+              "score": 0.7012
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.1",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.1",
+              "score": 0.689
+            },
+            {
+              "chunk": "01-information-security-policy.md#2.3",
+              "document": "01-information-security-policy.md",
+              "location": "2.3",
+              "score": 0.6793
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.3",
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "score": 0.6589
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q5",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q5",
+              "score": 0.6548
+            }
+          ],
+          "usage": {
+            "input_tokens": 2735,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 76
+          },
+          "seconds": 1.63,
+          "error": null
+        },
+        {
+          "text": "All Confidential and Restricted data, including transcripts, databases, S3 buckets and backups, is encrypted at rest using AES-256.",
+          "strength": "strong",
+          "reason": "3 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.1",
+              "quote": "All Confidential and Restricted data is encrypted at rest using AES-256. This includes the Aurora PostgreSQL databases, S3 buckets, EBS volumes and backups.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q17",
+              "quote": "All Confidential and Restricted data, including transcripts, databases and backups, is encrypted at rest using AES-256.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q13",
+              "quote": "Backups are encrypted with AES-256 using AWS KMS keys",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "2.2",
+              "quote": "Backups are encrypted using AES-256 with AWS KMS keys",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.1",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.1",
+              "score": 0.8823
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q17",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q17",
+              "score": 0.8764
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q13",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q13",
+              "score": 0.7706
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#2.2",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "2.2",
+              "score": 0.7479
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#3.1",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "3.1",
+              "score": 0.7236
+            },
+            {
+              "chunk": "01-information-security-policy.md#3.3",
+              "document": "01-information-security-policy.md",
+              "location": "3.3",
+              "score": 0.7123
+            },
+            {
+              "chunk": "01-information-security-policy.md#2.3",
+              "document": "01-information-security-policy.md",
+              "location": "2.3",
+              "score": 0.7015
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.4",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.4",
+              "score": 0.6996
+            }
+          ],
+          "usage": {
+            "input_tokens": 2702,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 313
+          },
+          "seconds": 2.43,
+          "error": null
+        },
+        {
+          "text": "Encryption is enforced by AWS configuration rules, and unencrypted storage is flagged automatically.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.1",
+              "quote": "Encryption is enforced by AWS configuration rules, and unencrypted storage is flagged automatically.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.1",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.1",
+              "score": 0.7466
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.3",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.3",
+              "score": 0.7246
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#2.2",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "2.2",
+              "score": 0.7205
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q13",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q13",
+              "score": 0.7169
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q19",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q19",
+              "score": 0.7091
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q17",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q17",
+              "score": 0.6992
+            },
+            {
+              "chunk": "02-access-control-policy.md#5.2",
+              "document": "02-access-control-policy.md",
+              "location": "5.2",
+              "score": 0.6922
+            },
+            {
+              "chunk": "02-access-control-policy.md#5.1",
+              "document": "02-access-control-policy.md",
+              "location": "5.1",
+              "score": 0.6834
+            }
+          ],
+          "usage": {
+            "input_tokens": 2516,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 88
+          },
+          "seconds": 0.97,
+          "error": null
+        },
+        {
+          "text": "Encryption keys are managed in AWS KMS and customer-managed keys are rotated automatically every 12 months.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.3",
+              "quote": "Encryption keys are managed in AWS Key Management Service (KMS). Customer-managed KMS keys are rotated automatically every 12 months.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q19",
+              "quote": "Keys are managed in AWS KMS and rotated automatically every 12 months.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.3",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.3",
+              "score": 0.9595
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q19",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q19",
+              "score": 0.9318
+            },
+            {
+              "chunk": "02-access-control-policy.md#5.2",
+              "document": "02-access-control-policy.md",
+              "location": "5.2",
+              "score": 0.8173
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#2.2",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "2.2",
+              "score": 0.7379
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.1",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.1",
+              "score": 0.7037
+            },
+            {
+              "chunk": "02-access-control-policy.md#5.1",
+              "document": "02-access-control-policy.md",
+              "location": "5.1",
+              "score": 0.7011
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q13",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q13",
+              "score": 0.6998
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q20",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q20",
+              "score": 0.6725
+            }
+          ],
+          "usage": {
+            "input_tokens": 2527,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 166
+          },
+          "seconds": 1.27,
+          "error": null
+        },
+        {
+          "text": "Access to key administration is limited to the SRE role and the security team.",
+          "strength": "none",
+          "reason": "no verified supporting source",
+          "supporting": [],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "02-access-control-policy.md#2.2",
+              "document": "02-access-control-policy.md",
+              "location": "2.2",
+              "score": 0.701
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.3",
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "score": 0.6447
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q12",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q12",
+              "score": 0.6335
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q7",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q7",
+              "score": 0.6241
+            },
+            {
+              "chunk": "02-access-control-policy.md#2.1",
+              "document": "02-access-control-policy.md",
+              "location": "2.1",
+              "score": 0.6159
+            },
+            {
+              "chunk": "02-access-control-policy.md#1.2",
+              "document": "02-access-control-policy.md",
+              "location": "1.2",
+              "score": 0.6151
+            },
+            {
+              "chunk": "02-access-control-policy.md#3.5",
+              "document": "02-access-control-policy.md",
+              "location": "3.5",
+              "score": 0.6147
+            },
+            {
+              "chunk": "02-access-control-policy.md#3.1",
+              "document": "02-access-control-policy.md",
+              "location": "3.1",
+              "score": 0.6143
+            }
+          ],
+          "usage": {
+            "input_tokens": 2387,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 19
+          },
+          "seconds": 0.84,
+          "error": null
+        },
+        {
+          "text": "All encryption key usage is logged in AWS CloudTrail.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.3",
+              "quote": "all key usage is logged in AWS CloudTrail",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q19",
+              "quote": "all key usage is logged in AWS CloudTrail",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.3",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.3",
+              "score": 0.794
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q19",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q19",
+              "score": 0.7752
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.1",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.1",
+              "score": 0.7194
+            },
+            {
+              "chunk": "05-incident-response-policy.md#6.1",
+              "document": "05-incident-response-policy.md",
+              "location": "6.1",
+              "score": 0.7046
+            },
+            {
+              "chunk": "02-access-control-policy.md#5.2",
+              "document": "02-access-control-policy.md",
+              "location": "5.2",
+              "score": 0.7012
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#2.2",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "2.2",
+              "score": 0.7002
+            },
+            {
+              "chunk": "02-access-control-policy.md#5.1",
+              "document": "02-access-control-policy.md",
+              "location": "5.1",
+              "score": 0.6873
+            },
+            {
+              "chunk": "01-information-security-policy.md#5.1",
+              "document": "01-information-security-policy.md",
+              "location": "5.1",
+              "score": 0.6849
+            }
+          ],
+          "usage": {
+            "input_tokens": 2438,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 128
+          },
+          "seconds": 1.21,
+          "error": null
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The question is interpreted as covering both personnel access conditions and at-rest protection; 'protected at rest' was taken to mean encryption, key management and storage restrictions, not access controls generally.",
+        "The policy says 'customer-managed KMS keys' are rotated every 12 months; it does not state rotation for other key types. The 2025 questionnaire states keys are rotated every 12 months without that qualifier.",
+        "Backup retention differs between the 2025 questionnaire (14 days) and the current policy (35 days); it is not included in this answer since it was not asked.",
+        "Automated check (claim 11): no verified source for this claim."
+      ],
+      "warnings": [],
+      "strength": "weak",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 31019,
+        "cache_creation_input_tokens": 14195,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 2795
+      },
+      "calls": 13,
+      "seconds": 11.34,
+      "step_usage": {
+        "answer": {
+          "input_tokens": 33,
+          "cache_creation_input_tokens": 14195,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 993
+        },
+        "sources": {
+          "input_tokens": 30986,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 1802
+        }
+      },
+      "completeness": null
+    },
+    {
+      "id": "12",
+      "question": "Do your developers have permanent admin rights in your live environment?",
+      "understanding": "The customer asks whether developers/engineers hold standing (permanent) administrative access to the production (live) environment.",
+      "answer": "No. Our engineers do not have standing access to the production environment. Production access is granted just-in-time through AWS IAM Identity Center for a maximum of 8 hours, must be linked to a ticket, and is logged. Administrative access is performed through separate named admin accounts, never shared accounts, and personnel with administrative access to our Tier-1 (production) systems must use FIDO2 hardware security keys for multi-factor authentication. Access to Tier-1 systems also requires approval from the system owner, the requester's manager and the security team, and is reviewed quarterly by the system owners.",
+      "claims": [
+        {
+          "text": "Engineers do not have standing access to the production environment.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.2",
+              "quote": "Engineers do not have standing access to the production environment.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q11",
+              "quote": "No. Production access is granted just-in-time through AWS IAM Identity Center, for at most 8 hours, must be linked to a ticket, and is logged.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q11",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q11",
+              "score": 0.6893
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.2",
+              "document": "02-access-control-policy.md",
+              "location": "4.2",
+              "score": 0.6563
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q8",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q8",
+              "score": 0.5654
+            },
+            {
+              "chunk": "02-access-control-policy.md#2.3",
+              "document": "02-access-control-policy.md",
+              "location": "2.3",
+              "score": 0.5521
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q9",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q9",
+              "score": 0.5417
+            },
+            {
+              "chunk": "01-information-security-policy.md#4.1",
+              "document": "01-information-security-policy.md",
+              "location": "4.1",
+              "score": 0.5259
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.4",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.4",
+              "score": 0.5216
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q3",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q3",
+              "score": 0.5211
+            }
+          ],
+          "usage": {
+            "input_tokens": 2423,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 151
+          },
+          "seconds": 1.25,
+          "error": null
+        },
+        {
+          "text": "Production access is granted just-in-time through AWS IAM Identity Center.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.2",
+              "quote": "Production access is granted just-in-time through AWS IAM Identity Center for a maximum of 8 hours, must be linked to a ticket, and is logged.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q11",
+              "quote": "Production access is granted just-in-time through AWS IAM Identity Center, for at most 8 hours, must be linked to a ticket, and is logged.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "02-access-control-policy.md#4.2",
+              "document": "02-access-control-policy.md",
+              "location": "4.2",
+              "score": 0.8742
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q11",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q11",
+              "score": 0.8558
+            },
+            {
+              "chunk": "01-information-security-policy.md#2.3",
+              "document": "01-information-security-policy.md",
+              "location": "2.3",
+              "score": 0.6583
+            },
+            {
+              "chunk": "02-access-control-policy.md#5.2",
+              "document": "02-access-control-policy.md",
+              "location": "5.2",
+              "score": 0.6537
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q9",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q9",
+              "score": 0.6494
+            },
+            {
+              "chunk": "02-access-control-policy.md#5.1",
+              "document": "02-access-control-policy.md",
+              "location": "5.1",
+              "score": 0.6483
+            },
+            {
+              "chunk": "05-incident-response-policy.md#6.1",
+              "document": "05-incident-response-policy.md",
+              "location": "6.1",
+              "score": 0.6414
+            },
+            {
+              "chunk": "01-information-security-policy.md#5.1",
+              "document": "01-information-security-policy.md",
+              "location": "5.1",
+              "score": 0.6271
+            }
+          ],
+          "usage": {
+            "input_tokens": 2496,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 183
+          },
+          "seconds": 1.71,
+          "error": null
+        },
+        {
+          "text": "Production access is granted for a maximum of 8 hours.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.2",
+              "quote": "Production access is granted just-in-time through AWS IAM Identity Center for a maximum of 8 hours, must be linked to a ticket, and is logged.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q11",
+              "quote": "Production access is granted just-in-time through AWS IAM Identity Center, for at most 8 hours, must be linked to a ticket, and is logged.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "02-access-control-policy.md#4.2",
+              "document": "02-access-control-policy.md",
+              "location": "4.2",
+              "score": 0.7459
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q11",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q11",
+              "score": 0.7217
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q10",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q10",
+              "score": 0.6378
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q9",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q9",
+              "score": 0.6227
+            },
+            {
+              "chunk": "02-access-control-policy.md#3.4",
+              "document": "02-access-control-policy.md",
+              "location": "3.4",
+              "score": 0.6181
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.5",
+              "document": "02-access-control-policy.md",
+              "location": "4.5",
+              "score": 0.6115
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q22",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q22",
+              "score": 0.5895
+            },
+            {
+              "chunk": "05-incident-response-policy.md#3",
+              "document": "05-incident-response-policy.md",
+              "location": "3",
+              "score": 0.5682
+            }
+          ],
+          "usage": {
+            "input_tokens": 2451,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 183
+          },
+          "seconds": 1.57,
+          "error": null
+        },
+        {
+          "text": "Production access must be linked to a ticket.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.2",
+              "quote": "Production access is granted just-in-time through AWS IAM Identity Center for a maximum of 8 hours, must be linked to a ticket, and is logged.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q11",
+              "quote": "Production access is granted just-in-time through AWS IAM Identity Center, for at most 8 hours, must be linked to a ticket, and is logged.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q11",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q11",
+              "score": 0.6837
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.2",
+              "document": "02-access-control-policy.md",
+              "location": "4.2",
+              "score": 0.6742
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.1",
+              "document": "02-access-control-policy.md",
+              "location": "4.1",
+              "score": 0.6388
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q9",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q9",
+              "score": 0.6078
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.3",
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "score": 0.6046
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q7",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q7",
+              "score": 0.5831
+            },
+            {
+              "chunk": "06-ai-and-third-party-model-providers-policy.md#3",
+              "document": "06-ai-and-third-party-model-providers-policy.md",
+              "location": "3",
+              "score": 0.579
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q8",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q8",
+              "score": 0.5786
+            }
+          ],
+          "usage": {
+            "input_tokens": 2528,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 183
+          },
+          "seconds": 1.54,
+          "error": null
+        },
+        {
+          "text": "Production access is logged.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.2",
+              "quote": "Production access is granted just-in-time through AWS IAM Identity Center for a maximum of 8 hours, must be linked to a ticket, and is logged.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q11",
+              "quote": "Production access is granted just-in-time through AWS IAM Identity Center, for at most 8 hours, must be linked to a ticket, and is logged.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "02-access-control-policy.md",
+              "location": "6",
+              "quote": "All authentication events and access to Tier-1 systems are logged centrally",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "02-access-control-policy.md#4.2",
+              "document": "02-access-control-policy.md",
+              "location": "4.2",
+              "score": 0.7474
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q11",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q11",
+              "score": 0.7427
+            },
+            {
+              "chunk": "02-access-control-policy.md#6",
+              "document": "02-access-control-policy.md",
+              "location": "6",
+              "score": 0.6988
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q9",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q9",
+              "score": 0.6689
+            },
+            {
+              "chunk": "05-incident-response-policy.md#6.1",
+              "document": "05-incident-response-policy.md",
+              "location": "6.1",
+              "score": 0.6554
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.3",
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "score": 0.6465
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q8",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q8",
+              "score": 0.6373
+            },
+            {
+              "chunk": "01-information-security-policy.md#5.3",
+              "document": "01-information-security-policy.md",
+              "location": "5.3",
+              "score": 0.6201
+            }
+          ],
+          "usage": {
+            "input_tokens": 2405,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 232
+          },
+          "seconds": 1.68,
+          "error": null
+        },
+        {
+          "text": "Administrative access is performed through separate named admin accounts, never shared accounts.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "5.1",
+              "quote": "Administrative access is performed through separate named admin accounts, never shared accounts.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "02-access-control-policy.md#5.1",
+              "document": "02-access-control-policy.md",
+              "location": "5.1",
+              "score": 0.7517
+            },
+            {
+              "chunk": "02-access-control-policy.md#2.2",
+              "document": "02-access-control-policy.md",
+              "location": "2.2",
+              "score": 0.6664
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q12",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q12",
+              "score": 0.5995
+            },
+            {
+              "chunk": "02-access-control-policy.md#3.5",
+              "document": "02-access-control-policy.md",
+              "location": "3.5",
+              "score": 0.5867
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.4",
+              "document": "02-access-control-policy.md",
+              "location": "4.4",
+              "score": 0.5803
+            },
+            {
+              "chunk": "02-access-control-policy.md#3.1",
+              "document": "02-access-control-policy.md",
+              "location": "3.1",
+              "score": 0.5768
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q9",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q9",
+              "score": 0.5758
+            },
+            {
+              "chunk": "02-access-control-policy.md#5.2",
+              "document": "02-access-control-policy.md",
+              "location": "5.2",
+              "score": 0.5747
+            }
+          ],
+          "usage": {
+            "input_tokens": 2327,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 72
+          },
+          "seconds": 0.98,
+          "error": null
+        },
+        {
+          "text": "Personnel with administrative access to Tier-1 systems must use FIDO2 hardware security keys.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "3.2",
+              "quote": "Personnel with administrative access to Tier-1 systems must use FIDO2 hardware security keys (YubiKey).",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q7",
+              "quote": "administrators of production systems must use FIDO2 hardware security keys.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "02-access-control-policy.md",
+              "location": "revision history",
+              "quote": "Added FIDO2 key requirement for administrators.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "02-access-control-policy.md#3.2",
+              "document": "02-access-control-policy.md",
+              "location": "3.2",
+              "score": 0.7719
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q7",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q7",
+              "score": 0.737
+            },
+            {
+              "chunk": "01-information-security-policy.md#2.3",
+              "document": "01-information-security-policy.md",
+              "location": "2.3",
+              "score": 0.7087
+            },
+            {
+              "chunk": "02-access-control-policy.md#1.2",
+              "document": "02-access-control-policy.md",
+              "location": "1.2",
+              "score": 0.6933
+            },
+            {
+              "chunk": "02-access-control-policy.md#2.3",
+              "document": "02-access-control-policy.md",
+              "location": "2.3",
+              "score": 0.6671
+            },
+            {
+              "chunk": "02-access-control-policy.md#2.2",
+              "document": "02-access-control-policy.md",
+              "location": "2.2",
+              "score": 0.6622
+            },
+            {
+              "chunk": "01-information-security-policy.md#2.1",
+              "document": "01-information-security-policy.md",
+              "location": "2.1",
+              "score": 0.657
+            },
+            {
+              "chunk": "02-access-control-policy.md#revision history",
+              "document": "02-access-control-policy.md",
+              "location": "revision history",
+              "score": 0.6464
+            }
+          ],
+          "usage": {
+            "input_tokens": 2731,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 192
+          },
+          "seconds": 1.6,
+          "error": null
+        },
+        {
+          "text": "Access requests to Tier-1 systems must be approved by the requester's manager, the system owner and the security team.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.1",
+              "quote": "Access requests are submitted through the IT ticketing system and must be approved by the requester's manager and by the owner of the system. Access to Tier-1 systems also requires approval from the security team.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "02-access-control-policy.md#4.1",
+              "document": "02-access-control-policy.md",
+              "location": "4.1",
+              "score": 0.8067
+            },
+            {
+              "chunk": "02-access-control-policy.md#2.3",
+              "document": "02-access-control-policy.md",
+              "location": "2.3",
+              "score": 0.7468
+            },
+            {
+              "chunk": "01-information-security-policy.md#2.3",
+              "document": "01-information-security-policy.md",
+              "location": "2.3",
+              "score": 0.7212
+            },
+            {
+              "chunk": "02-access-control-policy.md#2.2",
+              "document": "02-access-control-policy.md",
+              "location": "2.2",
+              "score": 0.6768
+            },
+            {
+              "chunk": "02-access-control-policy.md#1.2",
+              "document": "02-access-control-policy.md",
+              "location": "1.2",
+              "score": 0.6759
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q7",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q7",
+              "score": 0.6749
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.4",
+              "document": "02-access-control-policy.md",
+              "location": "4.4",
+              "score": 0.673
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q9",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q9",
+              "score": 0.672
+            }
+          ],
+          "usage": {
+            "input_tokens": 2514,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 106
+          },
+          "seconds": 1.13,
+          "error": null
+        },
+        {
+          "text": "System owners review all user access to Tier-1 systems quarterly.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "02-access-control-policy.md",
+              "location": "4.4",
+              "quote": "System owners review all user access to Tier-1 systems quarterly, and all other systems semi-annually.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q9",
+              "quote": "Access to production (Tier-1) systems is reviewed quarterly by the system owners.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "02-access-control-policy.md#4.4",
+              "document": "02-access-control-policy.md",
+              "location": "4.4",
+              "score": 0.7683
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q9",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q9",
+              "score": 0.7282
+            },
+            {
+              "chunk": "01-information-security-policy.md#2.3",
+              "document": "01-information-security-policy.md",
+              "location": "2.3",
+              "score": 0.6432
+            },
+            {
+              "chunk": "02-access-control-policy.md#2.3",
+              "document": "02-access-control-policy.md",
+              "location": "2.3",
+              "score": 0.6379
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.1",
+              "document": "02-access-control-policy.md",
+              "location": "4.1",
+              "score": 0.6162
+            },
+            {
+              "chunk": "02-access-control-policy.md#6",
+              "document": "02-access-control-policy.md",
+              "location": "6",
+              "score": 0.6041
+            },
+            {
+              "chunk": "02-access-control-policy.md#1.2",
+              "document": "02-access-control-policy.md",
+              "location": "1.2",
+              "score": 0.5964
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.3",
+              "document": "02-access-control-policy.md",
+              "location": "4.3",
+              "score": 0.5906
+            }
+          ],
+          "usage": {
+            "input_tokens": 2476,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 145
+          },
+          "seconds": 1.2,
+          "error": null
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The question says 'developers' and 'live environment'; interpreted as engineers and the production environment. The policy uses the term 'engineers' and does not separately define 'developers'.",
+        "The sources do not state whether the 8-hour just-in-time access can be extended or renewed.",
+        "The Access Control Policy does not explicitly say that the just-in-time access has admin-level permissions; the answer states the controls around production and administrative access generally.",
+        "Approval requirements apply to Tier-1 systems; the production environment is assumed to correspond to the Tier-1 systems (production chatbot platform in AWS account sf-prod)."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 22376,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14195,
+        "output_tokens": 2149
+      },
+      "calls": 10,
+      "seconds": 9.3,
+      "step_usage": {
+        "answer": {
+          "input_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 14195,
+          "output_tokens": 702
+        },
+        "sources": {
+          "input_tokens": 22351,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 1447
+        }
+      },
+      "completeness": null
+    },
+    {
+      "id": "13",
+      "question": "If your main cloud region goes down, how long until our chatbots are back online, and how much recent data could we lose?",
+      "understanding": "The customer asks about disaster recovery objectives if the primary cloud region (eu-west-1) becomes unavailable: how long until the chatbot service is restored (RTO) and how much recent data could be lost (RPO).",
+      "answer": "If our primary region (AWS eu-west-1, Ireland) becomes unavailable, we restore the service in our secondary region, eu-central-1 (Frankfurt), following our disaster recovery plan. For the production chatbot platform, our Recovery Time Objective is 12 hours and our Recovery Point Objective is 6 hours, so in a disaster you could lose up to 6 hours of recent data and the service is targeted to be back within 12 hours. We test a full failover to eu-central-1 twice a year, and a summary of the findings is available under NDA.",
+      "claims": [
+        {
+          "text": "If the primary region (AWS eu-west-1, Ireland) becomes unavailable, the service is restored in the secondary region, eu-central-1 (Frankfurt), following the disaster recovery plan.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.2",
+              "quote": "The disaster recovery plan describes how the service is restored in eu-central-1 if eu-west-1 becomes unavailable.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q16",
+              "quote": "Our disaster recovery plan covers restoring the service in our secondary region (Frankfurt).",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#3",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "3",
+              "score": 0.8151
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#6.2",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.2",
+              "score": 0.757
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#3.1",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "3.1",
+              "score": 0.7137
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q20",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q20",
+              "score": 0.7051
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#6.3",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.3",
+              "score": 0.6993
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q16",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q16",
+              "score": 0.6669
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#1.2",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "1.2",
+              "score": 0.6582
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#6.4",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.4",
+              "score": 0.6297
+            }
+          ],
+          "usage": {
+            "input_tokens": 2538,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 167
+          },
+          "seconds": 1.46,
+          "error": null
+        },
+        {
+          "text": "For the production chatbot platform, the Recovery Time Objective (RTO) is 12 hours.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "supporting": [
+            {
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.1",
+              "quote": "**Recovery Time Objective (RTO):** 12 hours",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#6.1",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.1",
+              "score": 0.8855
+            },
+            {
+              "chunk": "05-incident-response-policy.md#3",
+              "document": "05-incident-response-policy.md",
+              "location": "3",
+              "score": 0.7219
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q21",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q21",
+              "score": 0.7055
+            },
+            {
+              "chunk": "06-ai-and-third-party-model-providers-policy.md#5.2",
+              "document": "06-ai-and-third-party-model-providers-policy.md",
+              "location": "5.2",
+              "score": 0.7018
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#5.1",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "5.1",
+              "score": 0.6841
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#2.1",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "2.1",
+              "score": 0.6596
+            },
+            {
+              "chunk": "01-information-security-policy.md#5.3",
+              "document": "01-information-security-policy.md",
+              "location": "5.3",
+              "score": 0.641
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q30",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q30",
+              "score": 0.6314
+            }
+          ],
+          "usage": {
+            "input_tokens": 2660,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 78
+          },
+          "seconds": 1.08,
+          "error": null
+        },
+        {
+          "text": "For the production chatbot platform, the Recovery Point Objective (RPO) is 6 hours, meaning up to 6 hours of recent data could be lost in a disaster.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "supporting": [
+            {
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.1",
+              "quote": "**Recovery Point Objective (RPO):** 6 hours",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#6.1",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.1",
+              "score": 0.9375
+            },
+            {
+              "chunk": "05-incident-response-policy.md#3",
+              "document": "05-incident-response-policy.md",
+              "location": "3",
+              "score": 0.7325
+            },
+            {
+              "chunk": "06-ai-and-third-party-model-providers-policy.md#5.2",
+              "document": "06-ai-and-third-party-model-providers-policy.md",
+              "location": "5.2",
+              "score": 0.7262
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q21",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q21",
+              "score": 0.714
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#5.1",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "5.1",
+              "score": 0.701
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#2.1",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "2.1",
+              "score": 0.6962
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#header",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "header",
+              "score": 0.6875
+            },
+            {
+              "chunk": "01-information-security-policy.md#1.3",
+              "document": "01-information-security-policy.md",
+              "location": "1.3",
+              "score": 0.6746
+            }
+          ],
+          "usage": {
+            "input_tokens": 2743,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 78
+          },
+          "seconds": 1.07,
+          "error": null
+        },
+        {
+          "text": "A full failover test to eu-central-1 is performed twice a year.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.3",
+              "quote": "A full failover test to eu-central-1 is performed twice a year.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q16",
+              "quote": "We perform a full failover test twice a year, and a summary is available under NDA.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#6.3",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.3",
+              "score": 0.8454
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q16",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q16",
+              "score": 0.6783
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#6.2",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.2",
+              "score": 0.6186
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q27",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q27",
+              "score": 0.596
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#3",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "3",
+              "score": 0.5886
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q15",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q15",
+              "score": 0.5757
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#5",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "5",
+              "score": 0.5686
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q2",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q2",
+              "score": 0.5624
+            }
+          ],
+          "usage": {
+            "input_tokens": 2423,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 139
+          },
+          "seconds": 1.29,
+          "error": null
+        },
+        {
+          "text": "A summary of the disaster recovery test findings is available to customers under NDA.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.3",
+              "quote": "Findings are tracked to completion, and a summary is available to customers under NDA.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q16",
+              "quote": "We perform a full failover test twice a year, and a summary is available under NDA.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#6.3",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.3",
+              "score": 0.7489
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q16",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q16",
+              "score": 0.674
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#5",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "5",
+              "score": 0.6177
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#1.1",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "1.1",
+              "score": 0.611
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#6.2",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.2",
+              "score": 0.6103
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#header",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "header",
+              "score": 0.5988
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#6.1",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.1",
+              "score": 0.5971
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q15",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q15",
+              "score": 0.5954
+            }
+          ],
+          "usage": {
+            "input_tokens": 2437,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 143
+          },
+          "seconds": 1.43,
+          "error": null
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "RTO and RPO are stated as objectives (targets), not guarantees; the customer wording asks 'how long' and 'how much could we lose', so the answer should not be read as a contractual SLA.",
+        "The sources do not say whether the objectives have been met in failover tests; the policy only says findings are tracked to completion.",
+        "The 6-hour RPO relates to the production chatbot platform; the policy does not state RPO/RTO for other systems such as the admin console individually.",
+        "The questionnaire (answered 2025-11-18) does not state RTO/RPO, so the figures come only from the Backup and DR Policy (effective 2026-03-16); no conflict found."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 12841,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14195,
+        "output_tokens": 1337
+      },
+      "calls": 6,
+      "seconds": 7.57,
+      "step_usage": {
+        "answer": {
+          "input_tokens": 40,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 14195,
+          "output_tokens": 732
+        },
+        "sources": {
+          "input_tokens": 12801,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 605
+        }
+      },
+      "completeness": null
+    },
+    {
+      "id": "17",
+      "question": "What are your timelines for fixing vulnerabilities?",
+      "understanding": "The customer asks for SuperFiction's remediation timelines for fixing vulnerabilities, by severity.",
+      "answer": "We fix vulnerabilities within the following timelines, counted from the date they are identified: Critical within 7 days, High within 30 days, and Medium within 90 days. Low-severity vulnerabilities are fixed at the system owner's discretion. Any exception to these timelines must be approved by our Head of Security and recorded in our risk register.",
+      "claims": [
+        {
+          "text": "Vulnerability remediation timelines are counted from the date the vulnerability is identified.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "quote": "Vulnerabilities are fixed within the following timelines, counted from the date they are identified:",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q28",
+              "quote": "Critical vulnerabilities are fixed within 7 days, High within 30 days, and Medium within 90 days of identification.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "01-information-security-policy.md#5.2",
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "score": 0.7948
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q28",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q28",
+              "score": 0.6672
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q24",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q24",
+              "score": 0.6306
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#revision history",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "revision history",
+              "score": 0.6237
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#2.3",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "2.3",
+              "score": 0.6224
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#1.2",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "1.2",
+              "score": 0.6164
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#6.3",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.3",
+              "score": 0.611
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#5",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "5",
+              "score": 0.6107
+            }
+          ],
+          "usage": {
+            "input_tokens": 2419,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 155
+          },
+          "seconds": 1.31,
+          "error": null
+        },
+        {
+          "text": "Critical vulnerabilities are fixed within 7 days.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q28",
+              "quote": "Critical vulnerabilities are fixed within 7 days, High within 30 days, and Medium within 90 days of identification.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "quote": "Vulnerabilities are fixed within the following timelines, counted from the date they are identified:\n- Critical: 7 days",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q28",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q28",
+              "score": 0.7778
+            },
+            {
+              "chunk": "01-information-security-policy.md#5.2",
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "score": 0.7426
+            },
+            {
+              "chunk": "05-incident-response-policy.md#7.1",
+              "document": "05-incident-response-policy.md",
+              "location": "7.1",
+              "score": 0.6075
+            },
+            {
+              "chunk": "05-incident-response-policy.md#3",
+              "document": "05-incident-response-policy.md",
+              "location": "3",
+              "score": 0.5869
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q25",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q25",
+              "score": 0.5862
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q26",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q26",
+              "score": 0.5855
+            },
+            {
+              "chunk": "01-information-security-policy.md#4.2",
+              "document": "01-information-security-policy.md",
+              "location": "4.2",
+              "score": 0.5662
+            },
+            {
+              "chunk": "05-incident-response-policy.md#5.4",
+              "document": "05-incident-response-policy.md",
+              "location": "5.4",
+              "score": 0.565
+            }
+          ],
+          "usage": {
+            "input_tokens": 2434,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 166
+          },
+          "seconds": 1.35,
+          "error": null
+        },
+        {
+          "text": "High vulnerabilities are fixed within 30 days.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q28",
+              "quote": "Critical vulnerabilities are fixed within 7 days, High within 30 days, and Medium within 90 days of identification.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "quote": "Vulnerabilities are fixed within the following timelines, counted from the date they are identified:",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q28",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q28",
+              "score": 0.7958
+            },
+            {
+              "chunk": "01-information-security-policy.md#5.2",
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "score": 0.749
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q26",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q26",
+              "score": 0.6211
+            },
+            {
+              "chunk": "05-incident-response-policy.md#7.1",
+              "document": "05-incident-response-policy.md",
+              "location": "7.1",
+              "score": 0.6182
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q25",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q25",
+              "score": 0.6138
+            },
+            {
+              "chunk": "05-incident-response-policy.md#3",
+              "document": "05-incident-response-policy.md",
+              "location": "3",
+              "score": 0.6077
+            },
+            {
+              "chunk": "05-incident-response-policy.md#5.4",
+              "document": "05-incident-response-policy.md",
+              "location": "5.4",
+              "score": 0.5808
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q22",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q22",
+              "score": 0.5793
+            }
+          ],
+          "usage": {
+            "input_tokens": 2489,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 155
+          },
+          "seconds": 1.48,
+          "error": null
+        },
+        {
+          "text": "Medium vulnerabilities are fixed within 90 days.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "quote": "- Medium: 90 days",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q28",
+              "quote": "Critical vulnerabilities are fixed within 7 days, High within 30 days, and Medium within 90 days of identification.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q28",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q28",
+              "score": 0.7496
+            },
+            {
+              "chunk": "01-information-security-policy.md#5.2",
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "score": 0.7011
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q25",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q25",
+              "score": 0.6048
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q26",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q26",
+              "score": 0.6031
+            },
+            {
+              "chunk": "05-incident-response-policy.md#5.4",
+              "document": "05-incident-response-policy.md",
+              "location": "5.4",
+              "score": 0.6011
+            },
+            {
+              "chunk": "05-incident-response-policy.md#3",
+              "document": "05-incident-response-policy.md",
+              "location": "3",
+              "score": 0.598
+            },
+            {
+              "chunk": "05-incident-response-policy.md#7.1",
+              "document": "05-incident-response-policy.md",
+              "location": "7.1",
+              "score": 0.5944
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#6.1",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "6.1",
+              "score": 0.5808
+            }
+          ],
+          "usage": {
+            "input_tokens": 2457,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 135
+          },
+          "seconds": 1.38,
+          "error": null
+        },
+        {
+          "text": "Low-severity vulnerabilities are fixed at the system owner's discretion.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "quote": "Low: at the system owner's discretion",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "01-information-security-policy.md#5.2",
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "score": 0.6716
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q28",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q28",
+              "score": 0.6544
+            },
+            {
+              "chunk": "06-ai-and-third-party-model-providers-policy.md#5.1",
+              "document": "06-ai-and-third-party-model-providers-policy.md",
+              "location": "5.1",
+              "score": 0.5947
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q1",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q1",
+              "score": 0.5726
+            },
+            {
+              "chunk": "05-incident-response-policy.md#1.2",
+              "document": "05-incident-response-policy.md",
+              "location": "1.2",
+              "score": 0.5688
+            },
+            {
+              "chunk": "05-incident-response-policy.md#5.4",
+              "document": "05-incident-response-policy.md",
+              "location": "5.4",
+              "score": 0.5651
+            },
+            {
+              "chunk": "01-information-security-policy.md#5.1",
+              "document": "01-information-security-policy.md",
+              "location": "5.1",
+              "score": 0.5648
+            },
+            {
+              "chunk": "02-access-control-policy.md#2.1",
+              "document": "02-access-control-policy.md",
+              "location": "2.1",
+              "score": 0.5611
+            }
+          ],
+          "usage": {
+            "input_tokens": 2385,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 60
+          },
+          "seconds": 0.92,
+          "error": null
+        },
+        {
+          "text": "Exceptions to the remediation timelines must be approved by the Head of Security and recorded in the risk register.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "supporting": [
+            {
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "quote": "Exceptions to these timelines must be approved by the Head of Security and recorded in the risk register.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "01-information-security-policy.md#5.2",
+              "document": "01-information-security-policy.md",
+              "location": "5.2",
+              "score": 0.7799
+            },
+            {
+              "chunk": "01-information-security-policy.md#6.2",
+              "document": "01-information-security-policy.md",
+              "location": "6.2",
+              "score": 0.7185
+            },
+            {
+              "chunk": "05-incident-response-policy.md#5.3",
+              "document": "05-incident-response-policy.md",
+              "location": "5.3",
+              "score": 0.6576
+            },
+            {
+              "chunk": "05-incident-response-policy.md#header",
+              "document": "05-incident-response-policy.md",
+              "location": "header",
+              "score": 0.6479
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q2",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q2",
+              "score": 0.6432
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q1",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q1",
+              "score": 0.6429
+            },
+            {
+              "chunk": "05-incident-response-policy.md#5.1",
+              "document": "05-incident-response-policy.md",
+              "location": "5.1",
+              "score": 0.6383
+            },
+            {
+              "chunk": "02-access-control-policy.md#2.3",
+              "document": "02-access-control-policy.md",
+              "location": "2.3",
+              "score": 0.6323
+            }
+          ],
+          "usage": {
+            "input_tokens": 2417,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 78
+          },
+          "seconds": 0.93,
+          "error": null
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The 2025 questionnaire answer (Q28) listed only Critical, High and Medium timelines; the current policy (SF-POL-001 section 5.2) adds Low at system owner's discretion and the exception process. No contradiction in the timelines themselves.",
+        "The sources give no fixed timeline for Low vulnerabilities, so the customer may want a firmer commitment.",
+        "The question did not specify whether scanning frequency is also wanted; it is not included in this answer."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 14625,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14195,
+        "output_tokens": 1263
+      },
+      "calls": 7,
+      "seconds": 6.64,
+      "step_usage": {
+        "answer": {
+          "input_tokens": 24,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 14195,
+          "output_tokens": 514
+        },
+        "sources": {
+          "input_tokens": 14601,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 749
+        }
+      },
+      "completeness": null
+    },
+    {
+      "id": "18",
+      "question": "Is data encrypted in transit?",
+      "understanding": "The customer asks whether data is encrypted in transit, and we answer with the protocol, versions, and scope of the encryption.",
+      "answer": "Yes. We encrypt all data in transit over public networks using TLS 1.2 or higher, and TLS 1.0 and 1.1 are disabled on all public endpoints. Traffic between internal services within the production environment is also encrypted with TLS.",
+      "claims": [
+        {
+          "text": "All data in transit over public networks is encrypted using TLS 1.2 or higher.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.2",
+              "quote": "All data in transit over public networks is encrypted using TLS 1.2 or higher.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q18",
+              "quote": "We use TLS 1.2 or higher for all traffic over public networks, and TLS 1.0 and 1.1 are disabled.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.2",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.2",
+              "score": 0.9078
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q18",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q18",
+              "score": 0.8651
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q17",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q17",
+              "score": 0.703
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.1",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.1",
+              "score": 0.6834
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#1.2",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "1.2",
+              "score": 0.6441
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#1.1",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "1.1",
+              "score": 0.6402
+            },
+            {
+              "chunk": "01-information-security-policy.md#3.2",
+              "document": "01-information-security-policy.md",
+              "location": "3.2",
+              "score": 0.6337
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.4",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.4",
+              "score": 0.6215
+            }
+          ],
+          "usage": {
+            "input_tokens": 2478,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 162
+          },
+          "seconds": 1.46,
+          "error": null
+        },
+        {
+          "text": "TLS 1.0 and 1.1 are disabled on all public endpoints.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.2",
+              "quote": "TLS 1.0 and 1.1 are disabled on all public endpoints.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q18",
+              "quote": "We use TLS 1.2 or higher for all traffic over public networks, and TLS 1.0 and 1.1 are disabled.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.2",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.2",
+              "score": 0.7163
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q18",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q18",
+              "score": 0.673
+            },
+            {
+              "chunk": "01-information-security-policy.md#2.3",
+              "document": "01-information-security-policy.md",
+              "location": "2.3",
+              "score": 0.599
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q12",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q12",
+              "score": 0.5942
+            },
+            {
+              "chunk": "02-access-control-policy.md#3.1",
+              "document": "02-access-control-policy.md",
+              "location": "3.1",
+              "score": 0.577
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q9",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q9",
+              "score": 0.5725
+            },
+            {
+              "chunk": "02-access-control-policy.md#4.1",
+              "document": "02-access-control-policy.md",
+              "location": "4.1",
+              "score": 0.5719
+            },
+            {
+              "chunk": "02-access-control-policy.md#3.5",
+              "document": "02-access-control-policy.md",
+              "location": "3.5",
+              "score": 0.5688
+            }
+          ],
+          "usage": {
+            "input_tokens": 2549,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 161
+          },
+          "seconds": 1.55,
+          "error": null
+        },
+        {
+          "text": "Traffic between internal services within the production environment is also encrypted with TLS.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.2",
+              "quote": "Traffic between internal services within the production environment is also encrypted with TLS.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q18",
+              "quote": "Traffic between internal services is also encrypted.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.2",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.2",
+              "score": 0.7963
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q18",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q18",
+              "score": 0.7706
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.1",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.1",
+              "score": 0.6353
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q17",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q17",
+              "score": 0.634
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q13",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q13",
+              "score": 0.6272
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#2.4",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "2.4",
+              "score": 0.6239
+            },
+            {
+              "chunk": "01-information-security-policy.md#3.2",
+              "document": "01-information-security-policy.md",
+              "location": "3.2",
+              "score": 0.6239
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q11",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q11",
+              "score": 0.6173
+            }
+          ],
+          "usage": {
+            "input_tokens": 2554,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 131
+          },
+          "seconds": 1.46,
+          "error": null
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The policy scope covers data classified as Confidential or Restricted; encryption in transit for Public or Internal data is not explicitly stated.",
+        "The policy does not specify the traffic path to LLM providers (Bedrock, Azure OpenAI) beyond the public-network TLS requirement; no separate statement on that.",
+        "The 2025 questionnaire answer (Q18) is consistent with the current policy; the policy adds that TLS 1.0/1.1 are disabled specifically on public endpoints and internal traffic is within the production environment."
+      ],
+      "warnings": [],
+      "strength": "strong",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 7598,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14195,
+        "output_tokens": 880
+      },
+      "calls": 4,
+      "seconds": 5.81,
+      "step_usage": {
+        "answer": {
+          "input_tokens": 17,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 14195,
+          "output_tokens": 426
+        },
+        "sources": {
+          "input_tokens": 7581,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 454
+        }
+      },
+      "completeness": null
+    },
+    {
+      "id": "20",
+      "question": "How quickly will you notify us of a data breach affecting our data?",
+      "understanding": "The customer asks about the time frame in which SuperFiction will notify them if a data breach affects their data.",
+      "answer": "If a data breach affects your data, we notify your designated security contact within 48 hours of confirming the breach. The notification includes the nature of the breach, the data affected, and the steps we have taken. We then send updates at least every 24 hours until the incident is resolved.",
+      "claims": [
+        {
+          "text": "SuperFiction notifies the affected customer's designated security contact within 48 hours of confirming a data breach affecting the customer's data.",
+          "strength": "strong",
+          "reason": "2 sources, no contradiction",
+          "supporting": [
+            {
+              "document": "05-incident-response-policy.md",
+              "location": "5.2",
+              "quote": "If a data breach affects a customer's data, SuperFiction notifies the customer's designated security contact within 48 hours of confirming the breach.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            },
+            {
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q25",
+              "quote": "We will notify your designated security contact within 48 hours of confirming a breach affecting your data",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "05-incident-response-policy.md#5.2",
+              "document": "05-incident-response-policy.md",
+              "location": "5.2",
+              "score": 0.908
+            },
+            {
+              "chunk": "05-incident-response-policy.md#5.3",
+              "document": "05-incident-response-policy.md",
+              "location": "5.3",
+              "score": 0.8124
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#4.4",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "4.4",
+              "score": 0.8025
+            },
+            {
+              "chunk": "01-information-security-policy.md#1.2",
+              "document": "01-information-security-policy.md",
+              "location": "1.2",
+              "score": 0.7609
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#5.2",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "5.2",
+              "score": 0.7568
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#header",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "header",
+              "score": 0.7492
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q25",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q25",
+              "score": 0.7349
+            },
+            {
+              "chunk": "01-information-security-policy.md#header",
+              "document": "01-information-security-policy.md",
+              "location": "header",
+              "score": 0.7309
+            }
+          ],
+          "usage": {
+            "input_tokens": 2489,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 160
+          },
+          "seconds": 1.33,
+          "error": null
+        },
+        {
+          "text": "The notification includes the nature of the breach, the data affected, and the steps taken.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "supporting": [
+            {
+              "document": "05-incident-response-policy.md",
+              "location": "5.2",
+              "quote": "The notification includes the nature of the breach, the data affected, and the steps taken.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "05-incident-response-policy.md#5.2",
+              "document": "05-incident-response-policy.md",
+              "location": "5.2",
+              "score": 0.6849
+            },
+            {
+              "chunk": "05-incident-response-policy.md#1.3",
+              "document": "05-incident-response-policy.md",
+              "location": "1.3",
+              "score": 0.6437
+            },
+            {
+              "chunk": "05-incident-response-policy.md#5.3",
+              "document": "05-incident-response-policy.md",
+              "location": "5.3",
+              "score": 0.6431
+            },
+            {
+              "chunk": "2025-brightwater-security-questionnaire.xlsx#Q25",
+              "document": "2025-brightwater-security-questionnaire.xlsx",
+              "location": "Q25",
+              "score": 0.6302
+            },
+            {
+              "chunk": "05-incident-response-policy.md#4.2",
+              "document": "05-incident-response-policy.md",
+              "location": "4.2",
+              "score": 0.6123
+            },
+            {
+              "chunk": "01-information-security-policy.md#3.2",
+              "document": "01-information-security-policy.md",
+              "location": "3.2",
+              "score": 0.6104
+            },
+            {
+              "chunk": "02-access-control-policy.md#6",
+              "document": "02-access-control-policy.md",
+              "location": "6",
+              "score": 0.6043
+            },
+            {
+              "chunk": "01-information-security-policy.md#revision history",
+              "document": "01-information-security-policy.md",
+              "location": "revision history",
+              "score": 0.5944
+            }
+          ],
+          "usage": {
+            "input_tokens": 2487,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 73
+          },
+          "seconds": 0.92,
+          "error": null
+        },
+        {
+          "text": "SuperFiction sends updates at least every 24 hours until the incident is resolved.",
+          "strength": "medium",
+          "reason": "one source (policy), no contradiction",
+          "supporting": [
+            {
+              "document": "05-incident-response-policy.md",
+              "location": "5.2",
+              "quote": "Updates are sent at least every 24 hours until the incident is resolved.",
+              "found": true,
+              "in_location": true,
+              "problem": null,
+              "punctuation_trimmed": false,
+              "citation_corrected": false,
+              "original_document": null,
+              "original_location": null
+            }
+          ],
+          "contradicting": [],
+          "retrieved": [
+            {
+              "chunk": "05-incident-response-policy.md#5.2",
+              "document": "05-incident-response-policy.md",
+              "location": "5.2",
+              "score": 0.7605
+            },
+            {
+              "chunk": "05-incident-response-policy.md#5.3",
+              "document": "05-incident-response-policy.md",
+              "location": "5.3",
+              "score": 0.702
+            },
+            {
+              "chunk": "05-incident-response-policy.md#header",
+              "document": "05-incident-response-policy.md",
+              "location": "header",
+              "score": 0.6746
+            },
+            {
+              "chunk": "04-backup-and-disaster-recovery-policy.md#header",
+              "document": "04-backup-and-disaster-recovery-policy.md",
+              "location": "header",
+              "score": 0.6717
+            },
+            {
+              "chunk": "05-incident-response-policy.md#1.2",
+              "document": "05-incident-response-policy.md",
+              "location": "1.2",
+              "score": 0.6666
+            },
+            {
+              "chunk": "05-incident-response-policy.md#1.1",
+              "document": "05-incident-response-policy.md",
+              "location": "1.1",
+              "score": 0.6644
+            },
+            {
+              "chunk": "01-information-security-policy.md#1.2",
+              "document": "01-information-security-policy.md",
+              "location": "1.2",
+              "score": 0.6551
+            },
+            {
+              "chunk": "03-encryption-and-data-protection-policy.md#4.4",
+              "document": "03-encryption-and-data-protection-policy.md",
+              "location": "4.4",
+              "score": 0.6457
+            }
+          ],
+          "usage": {
+            "input_tokens": 2415,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 71
+          },
+          "seconds": 1.07,
+          "error": null
+        }
+      ],
+      "claims_discarded": [],
+      "gaps": [
+        "The 48-hour period runs from confirmation of the breach, not from its occurrence or from suspicion; the customer may want a different starting point.",
+        "The policy defines a data breach as a confirmed incident; suspected breaches (SEV2) have no stated customer notification time.",
+        "Notification goes to the customer's designated security contact, so the customer should confirm that contact is on file.",
+        "The policy also covers breaches at subprocessors such as LLM providers; those providers must report incidents to SuperFiction within 24 hours, which is not included in the answer since it was not asked.",
+        "The answer is consistent with the 2025-11-18 questionnaire (Q25); no contradiction found."
+      ],
+      "warnings": [],
+      "strength": "medium",
+      "model_no_source_found": false,
+      "error": null,
+      "usage": {
+        "input_tokens": 7417,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 14195,
+        "output_tokens": 781
+      },
+      "calls": 4,
+      "seconds": 6.56,
+      "step_usage": {
+        "answer": {
+          "input_tokens": 26,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 14195,
+          "output_tokens": 477
+        },
+        "sources": {
+          "input_tokens": 7391,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 304
+        }
+      },
+      "completeness": null
+    }
+  ]
+}
