@@ -6,7 +6,12 @@ All company data in this project is fictional and was created for learning.
 
 ## How to run
 
-Run everything from the repository root, with the repo's `.venv` active and `ANTHROPIC_API_KEY` set. The packages needed are `anthropic`, `openpyxl` and `pydantic`.
+Run everything from the repository root, with the repo's `.venv` active and one of these ways of signing in:
+
+- `ANTHROPIC_API_KEY` set; or
+- a CLI sign-in with `ant auth login`, and no `ANTHROPIC_API_KEY` set. The SDK then uses the active `ant` profile.
+
+If both are present, the API key is used. The packages needed are `anthropic`, `openpyxl` and `pydantic`.
 
 **Answer a questionnaire**
 

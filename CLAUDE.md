@@ -19,7 +19,7 @@ Work happens on feature branches merged to `main` via PRs.
 
 - Use the repo-root `.venv` (Python 3.15). There is no requirements file; the final project needs `anthropic`, `openpyxl`, `pydantic` (and `07-math-numpy/` needs `numpy`).
 - Run all commands **from the repository root**. Scripts in `06-final-project/src/` use flat imports (`import config`), so they are run by path rather than as a package; `scripts/` and `tests/` add `src/` to `sys.path` themselves.
-- API calls need `ANTHROPIC_API_KEY`.
+- API calls need either `ANTHROPIC_API_KEY`, or a CLI sign-in (`ant auth login`) with no key set. The SDK uses the key first, then the active `ant` profile in `~/.config/anthropic`.
 
 ## Final project: security questionnaire assistant (`06-final-project/`)
 
