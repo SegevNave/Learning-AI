@@ -3,7 +3,7 @@ name: answer-questionnaire
 description: Draft answers to a customer security questionnaire (.xlsx with exactly the columns ID and Question) using the 06-final-project assistant, then list which answers need human review.
 argument-hint: <questions.xlsx> [-o answers.xlsx]
 disable-model-invocation: true
-allowed-tools: Bash(.venv/bin/python 06-final-project/src/main.py:*), Bash(.venv/bin/python .claude/skills/answer-questionnaire/summarize.py:*), Bash(.venv/bin/python .claude/skills/answer-questionnaire/check_auth.py)
+allowed-tools: Bash(.venv/bin/python 06-final-project/src/main.py *), Bash(.venv/bin/python .claude/skills/answer-questionnaire/summarize.py *), Bash(.venv/bin/python .claude/skills/answer-questionnaire/check_auth.py)
 ---
 
 # Answer a security questionnaire
